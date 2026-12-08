@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Planning Sprint J-12 (02 Dec - 17 Dec) - 3Y BBA</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+  :root {
+    --accent: #38bdf8;
+    --bg: #0b1120;
+    --bg-2: #111827;
+    --card: #162033;
+    --border: #263449;
+    --text: #e2e8f0;
+    --heading: #f8fafc;
+    --muted: #94a3b8;
+    --code-bg: #0f172a;
+    --table-hover: rgba(56, 189, 248, 0.08);
+    --quote-bg: rgba(56, 189, 248, 0.08);
+  }
+  [data-theme="light"] {
+    --bg: #f8fafc;
+    --bg-2: #ffffff;
+    --card: #ffffff;
+    --border: #e2e8f0;
+    --text: #334155;
+    --heading: #0f172a;
+    --muted: #64748b;
+    --code-bg: #f1f5f9;
+    --table-hover: #f1f5f9;
+    --quote-bg: #eff6ff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 16px;
+  }
+  #read-bar {
+    position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+    background: linear-gradient(90deg, var(--accent), #818cf8);
+    z-index: 100; transition: width 0.08s;
+  }
+  header {
+    position: sticky; top: 0; z-index: 40;
+    background: color-mix(in srgb, var(--bg-2) 88%, transparent);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 20px;
+  }
+  .nav-inner {
+    max-width: 1320px; margin: 0 auto;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .nav-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .brand-link {
+    text-decoration: none; color: var(--heading); font-weight: 800; font-size: 0.98rem;
+    padding: 6px 12px; border-radius: 10px; background: var(--card); border: 1px solid var(--border);
+  }
+  .brand-link:hover { border-color: var(--accent); }
+  .badge {
+    padding: 4px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 800;
+    background: color-mix(in srgb, var(--accent) 18%, transparent);
+    color: var(--accent); letter-spacing: 0.04em;
+  }
+  .nav-links { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .nav-pill {
+    text-decoration: none; color: var(--text); font-size: 0.84rem; font-weight: 600;
+    padding: 6px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--card);
+    cursor: pointer; transition: 0.15s;
+  }
+  .nav-pill:hover { border-color: var(--accent); color: var(--heading); }
+  .nav-pill.game {
+    background: linear-gradient(135deg, #06b6d4, #6366f1); color: #fff; border-color: transparent;
+  }
+  .search-input {
+    background: var(--code-bg); border: 1px solid var(--border); color: var(--text);
+    padding: 6px 12px; border-radius: 10px; font-size: 0.85rem; width: 190px;
+  }
+  .search-input:focus { outline: none; border-color: var(--accent); }
+
+  .layout {
+    max-width: 1320px; margin: 24px auto 80px; padding: 0 20px;
+    display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 28px;
+  }
+  @media (max-width: 960px) {
+    .layout { grid-template-columns: 1fr; }
+    aside { display: none; }
+  }
+  aside {
+    position: sticky; top: 76px; align-self: start;
+    max-height: calc(100vh - 96px); overflow-y: auto;
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px;
+  }
+  aside h4 {
+    font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.06em;
+    color: var(--muted); margin-bottom: 10px;
+  }
+  .toc-list { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+  .toc-list a {
+    display: block; text-decoration: none; color: var(--muted); font-size: 0.84rem;
+    padding: 5px 8px; border-radius: 8px; line-height: 1.35; transition: 0.12s;
+  }
+  .toc-list a:hover { color: var(--heading); background: var(--table-hover); }
+  .toc-list a.sub { padding-left: 18px; font-size: 0.8rem; }
+
+  article {
+    background: var(--card); border: 1px solid var(--border); border-radius: 20px;
+    padding: 36px 42px; box-shadow: 0 12px 32px rgba(0,0,0,0.18);
+    min-width: 0;
+  }
+  @media (max-width: 640px) { article { padding: 22px 18px; } }
+
+  article h1 {
+    font-size: 2rem; font-weight: 800; color: var(--heading);
+    letter-spacing: -0.025em; line-height: 1.25; margin-bottom: 18px;
+    padding-bottom: 14px; border-bottom: 2px solid var(--border);
+  }
+  article h2 {
+    font-size: 1.42rem; font-weight: 800; color: var(--heading);
+    margin: 34px 0 14px; padding-left: 12px; border-left: 4px solid var(--accent);
+    scroll-margin-top: 84px;
+  }
+  article h3 {
+    font-size: 1.12rem; font-weight: 700; color: var(--accent);
+    margin: 24px 0 10px; scroll-margin-top: 84px;
+  }
+  article h4 { font-size: 1rem; font-weight: 700; color: var(--heading); margin: 16px 0 8px; }
+  article p { margin: 10px 0 14px; }
+  article ul, article ol { margin: 10px 0 16px 22px; }
+  article li { margin: 6px 0; }
+  article strong { color: var(--heading); font-weight: 700; }
+  article hr { border: none; border-top: 1px solid var(--border); margin: 28px 0; }
+  article blockquote {
+    background: var(--quote-bg); border-left: 4px solid var(--accent);
+    padding: 14px 18px; border-radius: 0 12px 12px 0; margin: 16px 0;
+  }
+  article code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    background: var(--code-bg); border: 1px solid var(--border);
+    padding: 2px 6px; border-radius: 6px; font-size: 0.88em; color: var(--accent);
+  }
+  article pre {
+    background: var(--code-bg); border: 1px solid var(--border);
+    padding: 16px; border-radius: 12px; overflow-x: auto; margin: 16px 0;
+  }
+  article pre code { border: none; padding: 0; background: transparent; color: var(--text); }
+  .tbl-wrap { overflow-x: auto; margin: 18px 0; border-radius: 12px; border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+  th {
+    background: var(--code-bg); color: var(--heading); font-weight: 700;
+    text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--border);
+  }
+  td { padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: var(--table-hover); }
+
+  article a { color: var(--accent); font-weight: 600; text-decoration: none; }
+  article a:hover { text-decoration: underline; }
+  a.yt-btn {
+    display: inline-block; padding: 6px 12px; border-radius: 9px;
+    background: rgba(239, 68, 68, 0.18); border: 1px solid #ef4444;
+    color: #fca5a5 !important; font-size: 0.84rem; font-weight: 700; white-space: nowrap;
+  }
+  [data-theme="light"] a.yt-btn { color: #b91c1c !important; background: #fee2e2; }
+  a.yt-btn:hover { background: rgba(239, 68, 68, 0.34); text-decoration: none; }
+
+  .chk-item { list-style: none; margin-left: -18px; display: flex; align-items: flex-start; gap: 9px; }
+  .chk-item input { margin-top: 5px; width: 16px; height: 16px; accent-color: #22c55e; cursor: pointer; }
+  .chk-item.done { text-decoration: line-through; color: var(--muted); }
+  mark { background: #f59e0b; color: #0f172a; padding: 0 3px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<div id="read-bar"></div>
+<header>
+  <div class="nav-inner">
+    <div class="nav-left">
+      <a class="brand-link" href="../INDEX_PORTAIL_REVISION.html">🏠 Portail 3Y BBA</a>
+      <span class="badge">🗓️ PLANNING</span>
+    </div>
+    <div class="nav-links">
+      <input class="search-input" id="search-box" type="search" placeholder="🔍 Chercher dans la page...">
+      <a class="nav-pill" href="07_PLAYLISTS_YOUTUBE_EN.html">🎬 Vidéos EN</a>
+      <a class="nav-pill game" href="Jeux_Revision_3YBBA.html">🎮 Arcade Jeux</a>
+      <a class="nav-pill" href="Reviser_Interactif.html">🗂️ Flashcards & QCM</a>
+      <button class="nav-pill" id="theme-btn">☀️ / 🌙</button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside>
+    <h4>Sommaire rapide</h4>
+    <ul class="toc-list" id="toc"></ul>
+  </aside>
+  <article id="content"></article>
+</div>
+
+<script id="raw-md" type="text/plain"># Plan de Révision - Finance (18 Déc), FOM & Performance Management (17 Déc)
+
+> Horizon : Du dimanche 6 décembre au vendredi 18 décembre 2026.  
+> Dates officielles : **FOM & Performance Management le jeudi 17 décembre** | **Finance, Accounting & Tax le vendredi 18 décembre**.  
+> Point de départ : **Finance à 0 %** (remise à niveau quotidienne dès aujourd'hui + soirée de verrouillage le 17 décembre après FOM/Perf).
+
+---
+
+## 1. Cartographie du Pack de Révision (`REVISION_PARTIELS/`)
+
+| Fichier | Matière / Usage | Format Examen | Date & Priorité |
+| :--- | :--- | :--- | :---: |
+| `03_Finance_Comptabilite_Fiscalite.md` | International Accounting, Consolidation & Taxation | 100 % rédigé (0 QCM), formules non fournies, calculatrice simple | **18 Déc • Maximale (part de 0)** |
+| `04_FOM_Operations_Management.md` | Operations Management, Forecasting, Stocks, MRP, LP | 90 min, 100 % QCM (>= 80 % calculs 4-5 min), formules fournies, calc. scientifique mémoire OFF | **17 Déc • Maximale** |
+| `05_Performance_Management.md` | Contrôle de gestion, Budgets, Écarts & Leading/Lagging | Papier, closed book (0 formule), exos + narratif court sur chaque exo, Leading/Lagging, 2-3 questions ouvertes | **17 Déc • Maximale** |
+| `Jeux_Revision_3YBBA.html` | Exam Arcade : Finance Reflex, FOM Drills (4m30), Perf Mgmt Boss (F/U) & Speed Match-Up | Entraînement actif | Maximale |
+| `Reviser_Interactif.html` | Flashcards + QCM sourcés slides + QCM infinis + Banque d'erreurs + Simulateur FOM 90 min | Entraînement actif | Maximale |
+| `06_FORMULAIRE_ET_FICHES_FLASH.md` | Formules par coeur (Finance & Perf Mgmt) + rappels FOM + Top pièges | Relecture J-2 / J-1 | Verrouillage |
+
+---
+
+## 2. Règles du Sprint (Méthode Active)
+
+1. Finance en priorité quotidienne : partir de zéro impose de traiter un bloc de Finance chaque jour (en écrivant formules et calculs intermédiaires sur papier) avant la simulation blanche du 12 décembre.
+2. Correction immédiate à la source : dès qu'une réponse est fausse dans `Reviser_Interactif.html` ou `Jeux_Revision_3YBBA.html`, lire le renvoi **Chapitre & Slide** et vider `My Mistake Bank`.
+3. Conditions réelles d'examen : calculatrice simple sans formules pour **Finance** et **Performance Management** (+ narratif anglais systématique en fin de chaque exo Perf Mgmt) ; calculatrice scientifique mémoire OFF + rythme 4 min 30/calcul pour **FOM**.
+
+---
+
+## 3. Planning Jour par Jour (Dim 6 Déc -> Ven 18 Déc 2026)
+
+### PHASE 1 - Remise à niveau Finance (de 0) & Socle FOM / Perf Mgmt (Dim 6 Déc -> Ven 11 Déc | 6 jours)
+
+| Date | Jour | Bloc Principal (1h45-2h) | Bloc Secondaire (1h-1h15) | Rituel Soir (20 min) |
+| :--- | :---: | :--- | :--- | :--- |
+| Dim 6 déc | J-11 | **Finance Blocs 1 & 2 (départ 0)** : Mondialisation, MNI, Diversité comptable (« probable »), Tableau IFRS vs US GAAP (`03_Finance` + `Finance Reflex`) | **Perf Mgmt Sec 0 & 2.6** : Modalités d'examen, Leading vs Lagging indicators, connexion objectifs-indicateurs, méthode du *short narrative* | 20 Flashcards + 15 QCM Finance |
+| Lun 7 déc | J-10 | **Finance Bloc 3** : Opérations en devises French GAAP (`476` Actif + `1515` Provision vs `477` Passif, contre-passation, `Korean purchase` sur papier) | **FOM Modules 1 & 2** : Line Balancing, Capacity, TOC, M/M/1, M/D/1, Little, Forecasting (`OM_Exercises` + Arcade FOM Drills 4m30) | 25 QCM FOM + réécriture écritures `476/477/1515` |
+| Mar 8 déc | J-9 | **Finance Bloc 4** : Consolidation (`% contrôle` vs `% intérêt`, Capital consolidé = Mère, Réserves consolidées, NCI + `Oswald` sur papier) | **Perf Mgmt Chap 1 & 2** : 5 Centres, Segmented P&L, ROI, Variable vs Absorption, Cost-Plus Pricing + narratifs courts | 25 QCM Perf Mgmt + 15 Flashcards Finance |
+| Mer 9 déc | J-8 | **Finance Blocs 5 & 6** : TVA (`÷ 1,2` TTC->HT, Collectée/Déductible) + Résultat fiscal / IS (`476 - / 477 + / Prov N + / Prov N-1 -`, `Calculate VAT` & `Corporate Tax` sur papier) | **FOM Module 3 Stocks** : EOQ (`h=rC`), EPQ, Quantity Discounts, ROP 3 cas, Periodic `(T,S)`, Newsvendor (`INV_Exercises` + Arcade) | 25 QCM FOM Stocks + tableau IS de tête |
+| Jeu 10 déc | J-7 | **Finance Bloc 7 & Exposés** : 5 ratios par coeur (DSO 2 formules, Gross Margin & %, ROA Avg Assets, ROE, DuPont) + exposés IFRS/US GAAP & Pillar Two | **Perf Mgmt Chap 3 & 4** : High-Low Method, CVP/BEP, Master Budget, WAUC, TVA, Cash Budget TTC sans amortissements (`Budgex`/`Wellbeing`) | 25 QCM Finance + 15 QCM Perf Mgmt |
+| Ven 11 déc | J-6 | **Perf Mgmt Chap 6** : Variance Analysis F/U, EBIT Bridge, interdépendances Prix/Usage/MOD (`Powerchip`, `Cittadoro`, `Miramar`, `Wheeler` + narratifs EN) | **FOM Modules 4 & 5** : Aggregate Planning, MRP (`Projected Balance < SS`), LP & Sensitivity (`Shadow Price` sur `PL_Exercises`) | Arcade `Variance Boss` + vider `My Mistake Bank` |
+
+### PHASE 2 - Simulations Chrono, Mock Exams & Jours J (Sam 12 Déc -> Ven 18 Déc | 7 jours)
+
+| Date | Jour | Programme |
+| :--- | :---: | :--- |
+| Sam 12 déc | J-5 | **Simulation Chrono #1 - Finance (100 % Rédigé, calculatrice simple, 0 formule)** : Sujet Blanc Rédigé complet de `03_Finance_Comptabilite_Fiscalite.md` sur papier + reprise immédiate des erreurs |
+| Dim 13 déc | J-4 | **Simulation Chrono #2 - FOM (90 min papier + calculatrice mémoire OFF + feuille formules)** : `FOM Final Sim (20 QCM • 80% Calc • 90m)` dans `Reviser_Interactif.html` + 20 QCM de `04_FOM` |
+| Lun 14 déc | J-3 | **Simulation Chrono #3 - Performance Management (papier, closed book, 0 formule)** : Sujet Blanc complet de `05_Performance_Management.md` (avec narratif court sur chaque exo) + Mock Exam Brightspace |
+| Mar 15 déc | J-2 | **Consolidation FOM & Perf Mgmt** : vider `My Mistake Bank` (FOM + Perf), mémoriser toutes les formules Perf Mgmt dans `06_FORMULAIRE_ET_FICHES_FLASH.md`, série chrono 15 calculs rapides FOM |
+| Mer 16 déc | J-1 | **Veille FOM & Perf Mgmt (léger)** : relire Top pièges FOM/Perf, Leading vs Lagging, phrases types de narratifs EN, préparer calculatrice mode examen + stylos, dormir 8h |
+| Jeu 17 déc | **JOUR J** | **Partiels FOM & Performance Management**. **Soir (2h calme)** : Verrouillage Finance (`06_FORMULAIRE` Finance, 5 ratios/DuPont, `476/477/1515`, Conso, TVA `÷ 1,2`, IS `Prov N/N-1`, exposés) |
+| Ven 18 déc | **JOUR J** | **Partiel Finance, Accounting & Tax** (100 % rédigé, calculatrice simple, écrire toutes les formules et calculs intermédiaires) |
+
+---
+
+## 4. Checklist de Maîtrise Globale
+
+### Finance, Comptabilité & Fiscalité (`03_Finance_Comptabilite_Fiscalite.md` - 18 Déc, 100 % Rédigé)
+- [ ] Mondialisation (avantages/limites) & MNI (moyenne des 3 ratios)
+- [ ] Diversité comptable (causes, valeurs culturelles, piège du mot « probable ») + Exposés étudiants (IFRS vs US GAAP)
+- [ ] Écritures en devises étrangères (French GAAP : hausse dette = `476` + `1515`, gain = `477`, contre-passation, règlement)
+- [ ] Consolidation (% contrôle vs % intérêt, Capital consolidé = Mère, Réserves consolidées, NCI)
+- [ ] Les 5 ratios par coeur : DSO (2 formules), Gross Margin & %, ROA (Avg Assets `(N+N-1)/2`), ROE, DuPont
+- [ ] TVA France (Collectée vs Déductible sur immo/charges, `÷ 1,2` TTC->HT, Passif vs Actif) + IS France (`476 - / 477 + / Prov N + / Prov N-1 -`)
+- [ ] Sujet Blanc Rédigé (`03_Finance`) fait sur papier en écrivant toutes les formules et étapes
+
+### FOM - Operations Management (`04_FOM_Operations_Management.md` - 17 Déc)
+- [ ] Line Balancing ($C$, $N_{\min}$, Efficiency), Capacity (Utilization vs Efficiency), TOC (5 étapes), Queuing (M/M/1, M/D/1), Little's Law
+- [ ] Forecasting : MA, WMA, SES, Holt, Erreurs (Bias, MAD, MSE, MAPE), Décomposition saisonnière multiplicative
+- [ ] Inventory : EOQ, EPQ, Quantity Discounts, ROP, Periodic Review $(T, S)$, Safety Stock normal, Newsvendor ($CR$)
+- [ ] Aggregate Planning (Chase vs Level), MRP (Projected Balance < SS, Lowest-Level Coding), LP & Sensitivity (Shadow Price)
+
+### Performance Management (`05_Performance_Management.md` - 17 Déc, Closed Book)
+- [ ] PMS, 5 Centres de responsabilité, Segmented Income Statement, ROI
+- [ ] Variable vs Absorption Costing, Absorption Cost-Plus Pricing, High-Low Method, Break-Even Point
+- [ ] Master Budget (Production, RM Purchases, WAUC, Budget TVA, Cash Budget TTC sans amortissements, Annuité emprunt)
+- [ ] Variance Analysis : Static vs Flexible, Sales Volume/Price, CM Volume/Margin, DM Usage/Price, DL Efficiency/Rate, signes F/U
+- [ ] Dernier chapitre : Leading vs Lagging indicators, connexion objectifs-indicateurs et rédaction de performance narratives (EN)
+- [ ] Sujet Blanc format partiel (`05_Performance_Management`) + Mock Exam Brightspace sur papier sans formulaire (avec narratif en fin de chaque exo)
+</script>
+<script>
+// Theme toggle
+const savedTheme = localStorage.getItem("bba_theme") || "dark";
+document.documentElement.setAttribute("data-theme", savedTheme);
+document.getElementById("theme-btn").onclick = () => {
+  const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", next);
+  localStorage.setItem("bba_theme", next);
+};
+
+// Reading progress bar
+window.addEventListener("scroll", () => {
+  const h = document.documentElement;
+  const pct = (h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)) * 100;
+  document.getElementById("read-bar").style.width = pct + "%";
+});
+
+// Clean self-contained Markdown -> HTML renderer (preserves LaTeX $...$ and $$...$$ for KaTeX)
+function escHtml(s) {
+  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+function inlineFmt(s) {
+  // Protect inline code
+  const codes = [];
+  s = s.replace(/`([^`]+)`/g, (_, c) => { codes.push("<code>" + escHtml(c) + "</code>"); return "@@CODE" + (codes.length - 1) + "@@"; });
+  // Protect math $...$
+  const maths = [];
+  s = s.replace(/\$([^$\n]+)\$/g, (m) => { maths.push(m); return "@@MATH" + (maths.length - 1) + "@@"; });
+
+  s = escHtml(s);
+  // Links [text](url)
+  s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, txt, url) => {
+    url = url.replace(/\.md(#|$)/i, ".html$1");
+    if (url.includes("youtube.com")) return `<a class="yt-btn" href="${url}" target="_blank" rel="noopener">${txt}</a>`;
+    const ext = url.startsWith("http") ? ' target="_blank" rel="noopener"' : "";
+    return `<a href="${url}"${ext}>${txt}</a>`;
+  });
+  s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+  s = s.replace(/\*([^*\n]+)\*/g, "<em>$1</em>");
+
+  s = s.replace(/@@MATH(\d+)@@/g, (_, i) => maths[i]);
+  s = s.replace(/@@CODE(\d+)@@/g, (_, i) => codes[i]);
+  return s;
+}
+
+function renderMarkdown(md) {
+  const lines = md.replace(/\r\n/g, "\n").split("\n");
+  let out = [], i = 0, headingId = 0;
+  const pageKey = "chk_" + location.pathname.split("/").pop();
+  const savedChk = JSON.parse(localStorage.getItem(pageKey) || "{}");
+  let chkIdx = 0;
+
+  while (i < lines.length) {
+    const line = lines[i];
+
+    // Fenced code block
+    if (/^```/.test(line.trim())) {
+      let code = [];
+      i++;
+      while (i < lines.length && !/^```/.test(lines[i].trim())) { code.push(lines[i]); i++; }
+      i++;
+      out.push("<pre><code>" + escHtml(code.join("\n")) + "</code></pre>");
+      continue;
+    }
+
+    // Display math $$ ... $$
+    if (/^\$\$/.test(line.trim())) {
+      let mathLines = [line];
+      if (!/\$\$\s*$/.test(line.trim()) || line.trim() === "$$") {
+        i++;
+        while (i < lines.length) {
+          mathLines.push(lines[i]);
+          if (/\$\$\s*$/.test(lines[i].trim())) break;
+          i++;
+        }
+      }
+      i++;
+      out.push('<div class="math-block">' + escHtml(mathLines.join("\n")) + "</div>");
+      continue;
+    }
+
+    // Horizontal rule
+    if (/^---+$/.test(line.trim())) { out.push("<hr>"); i++; continue; }
+
+    // Headings
+    const hm = line.match(/^(#{1,4})\s+(.*)$/);
+    if (hm) {
+      const lvl = hm[1].length;
+      const id = "sec-" + (++headingId);
+      out.push(`<h${lvl} id="${id}">${inlineFmt(hm[2])}</h${lvl}>`);
+      i++; continue;
+    }
+
+    // Blockquote
+    if (/^>\s?/.test(line)) {
+      let bq = [];
+      while (i < lines.length && /^>\s?/.test(lines[i])) { bq.push(lines[i].replace(/^>\s?/, "")); i++; }
+      out.push("<blockquote>" + bq.map(x => "<p>" + inlineFmt(x) + "</p>").join("") + "</blockquote>");
+      continue;
+    }
+
+    // Table
+    if (line.includes("|") && i + 1 < lines.length && /^\s*\|?[\s:-]+\|[\s|:-]+$/.test(lines[i + 1])) {
+      const parseRow = r => r.trim().replace(/^\||\|$/g, "").split("|").map(c => c.trim());
+      const headers = parseRow(line);
+      i += 2;
+      let rows = [];
+      while (i < lines.length && lines[i].includes("|") && lines[i].trim() !== "") {
+        rows.push(parseRow(lines[i]));
+        i++;
+      }
+      let th = "<thead><tr>" + headers.map(h => `<th>${inlineFmt(h)}</th>`).join("") + "</tr></thead>";
+      let tb = "<tbody>" + rows.map(r => "<tr>" + r.map(c => `<td>${inlineFmt(c)}</td>`).join("") + "</tr>").join("") + "</tbody>";
+      out.push('<div class="tbl-wrap"><table>' + th + tb + "</table></div>");
+      continue;
+    }
+
+    // Lists (unordered & checkboxes)
+    if (/^\s*[-*]\s+/.test(line)) {
+      let items = [];
+      while (i < lines.length && /^\s*[-*]\s+/.test(lines[i])) {
+        const raw = lines[i].replace(/^\s*[-*]\s+/, "");
+        const cm = raw.match(/^\[([ xX])\]\s+(.*)$/);
+        if (cm) {
+          const cid = chkIdx++;
+          const checked = savedChk[cid] !== undefined ? savedChk[cid] : (cm[1].toLowerCase() === "x");
+          items.push(`<li class="chk-item${checked ? " done" : ""}"><input type="checkbox" data-cid="${cid}" ${checked ? "checked" : ""}><span>${inlineFmt(cm[2])}</span></li>`);
+        } else {
+          items.push(`<li>${inlineFmt(raw)}</li>`);
+        }
+        i++;
+      }
+      out.push("<ul>" + items.join("") + "</ul>");
+      continue;
+    }
+
+    // Ordered lists
+    if (/^\s*\d+\.\s+/.test(line)) {
+      let items = [];
+      while (i < lines.length && /^\s*\d+\.\s+/.test(lines[i])) {
+        items.push(`<li>${inlineFmt(lines[i].replace(/^\s*\d+\.\s+/, ""))}</li>`);
+        i++;
+      }
+      out.push("<ol>" + items.join("") + "</ol>");
+      continue;
+    }
+
+    if (line.trim() === "") { i++; continue; }
+
+    // Paragraph
+    let p = [];
+    while (i < lines.length && lines[i].trim() !== "" && !/^(#{1,4}\s|>|```|\$\$|---+$|\s*[-*]\s+|\s*\d+\.\s+)/.test(lines[i])) {
+      if (lines[i].includes("|") && i + 1 < lines.length && /^\s*\|?[\s:-]+\|/.test(lines[i + 1])) break;
+      p.push(lines[i]);
+      i++;
+    }
+    out.push("<p>" + inlineFmt(p.join(" ")) + "</p>");
+  }
+
+  return { html: out.join("\n"), pageKey, savedChk };
+}
+
+const rawMd = document.getElementById("raw-md").textContent;
+const rendered = renderMarkdown(rawMd);
+const art = document.getElementById("content");
+art.innerHTML = rendered.html;
+
+// Interactive checkboxes persistence
+art.querySelectorAll('input[type="checkbox"][data-cid]').forEach(cb => {
+  cb.addEventListener("change", () => {
+    rendered.savedChk[cb.dataset.cid] = cb.checked;
+    localStorage.setItem(rendered.pageKey, JSON.stringify(rendered.savedChk));
+    cb.closest("li").classList.toggle("done", cb.checked);
+  });
+});
+
+// Build Sidebar TOC
+const toc = document.getElementById("toc");
+art.querySelectorAll("h2, h3").forEach(h => {
+  const li = document.createElement("li");
+  const a = document.createElement("a");
+  a.href = "#" + h.id;
+  a.textContent = h.textContent;
+  if (h.tagName === "H3") a.className = "sub";
+  li.appendChild(a);
+  toc.appendChild(li);
+});
+
+// Live search jump
+document.getElementById("search-box").addEventListener("input", e => {
+  const q = e.target.value.trim().toLowerCase();
+  art.querySelectorAll("mark").forEach(m => m.replaceWith(document.createTextNode(m.textContent)));
+  if (q.length < 2) return;
+  const walker = document.createTreeWalker(art, NodeFilter.SHOW_TEXT);
+  let first = null, node;
+  const nodes = [];
+  while ((node = walker.nextNode())) {
+    if (node.parentElement && !["SCRIPT","STYLE","CODE"].includes(node.parentElement.tagName)) nodes.push(node);
+  }
+  nodes.forEach(n => {
+    const idx = n.nodeValue.toLowerCase().indexOf(q);
+    if (idx !== -1) {
+      const span = document.createElement("span");
+      span.innerHTML = escHtml(n.nodeValue.slice(0, idx)) + "<mark>" + escHtml(n.nodeValue.slice(idx, idx + q.length)) + "</mark>" + escHtml(n.nodeValue.slice(idx + q.length));
+      n.replaceWith(span);
+      if (!first) first = span;
+    }
+  });
+  if (first) first.scrollIntoView({ behavior: "smooth", block: "center" });
+});
+
+// Render KaTeX math if online
+window.addEventListener("load", () => {
+  if (window.renderMathInElement) {
+    renderMathInElement(art, {
+      delimiters: [
+        { left: "$$", right: "$$", display: true },
+        { left: "$", right: "$", display: false }
+      ],
+      throwOnError: false
+    });
+  }
+});
+</script>
+<script src="../sync.js"></script>
+</body>
+</html>

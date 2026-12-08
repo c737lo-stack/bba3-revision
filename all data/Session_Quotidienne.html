@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="BBA Révision">
+<meta name="theme-color" content="#070d19">
+<link rel="manifest" href="../manifest.json">
+<link rel="apple-touch-icon" href="../icons/icon-180.png">
+<title>Ma Session du Jour - Objectif 11-12/20 (Socle Vital)</title>
+<style>
+  :root {
+    --bg: #070d19;
+    --card: #111b2e;
+    --card-2: #16233b;
+    --border: #24334d;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --cyan: #22d3ee;
+    --indigo: #818cf8;
+    --amber: #f59e0b;
+    --green: #10b981;
+    --pink: #ec4899;
+    --red: #ef4444;
+    --orange: #fb923c;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    background: radial-gradient(ellipse at top, #152245 0%, #070d19 62%);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 24px 18px 70px;
+    line-height: 1.55;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+
+  .topbar {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+    margin-bottom: 18px;
+  }
+  .back-link {
+    text-decoration: none; color: var(--text); font-weight: 700; font-size: 0.9rem;
+    padding: 8px 14px; border-radius: 10px; background: var(--card); border: 1px solid var(--border);
+  }
+  .back-link:hover { border-color: var(--cyan); }
+  .day-picker {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  }
+  select, button { font-family: inherit; }
+  .day-select {
+    background: var(--card); color: var(--text); border: 1px solid var(--border);
+    padding: 8px 12px; border-radius: 10px; font-size: 0.9rem; font-weight: 600; cursor: pointer;
+  }
+  .day-select:focus { outline: none; border-color: var(--cyan); }
+
+  .hero {
+    background: linear-gradient(135deg, rgba(34,211,238,0.10), rgba(129,140,248,0.14));
+    border: 1px solid rgba(129, 140, 248, 0.35);
+    border-radius: 20px; padding: 24px 26px; margin-bottom: 14px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px;
+  }
+  .hero h1 { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 4px; }
+  .hero p { color: var(--muted); font-size: 0.92rem; max-width: 680px; }
+  .score-box {
+    background: #0b1120; border: 1px solid var(--cyan); border-radius: 14px;
+    padding: 12px 20px; text-align: center; min-width: 185px;
+  }
+  .score-box .lbl { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 700; }
+  .score-box .val { font-size: 1.65rem; font-weight: 800; color: var(--cyan); margin-top: 2px; }
+  .score-box .sub { font-size: 0.74rem; font-weight: 700; color: var(--muted); margin-top: 3px; }
+  .score-box .sub.ok { color: #86efac; }
+
+  .skip-banner {
+    background: rgba(16,185,129,0.08); border: 1px solid rgba(16,185,129,0.35);
+    border-radius: 14px; padding: 12px 18px; margin-bottom: 14px;
+    font-size: 0.87rem; color: #cbd5e1;
+  }
+  .skip-banner strong { color: #86efac; }
+
+  .yesterday-banner {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    padding: 16px 20px; margin-bottom: 18px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;
+  }
+  .yesterday-banner.has-carry { border-color: rgba(245,158,11,0.55); background: linear-gradient(135deg, rgba(245,158,11,0.10), var(--card)); }
+  .yb-title { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 800; color: #fcd34d; }
+  .yb-text { font-size: 0.9rem; color: var(--text); margin-top: 3px; }
+  .yb-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+  .pill {
+    font-size: 0.74rem; font-weight: 800; padding: 4px 10px; border-radius: 999px;
+    background: rgba(255,255,255,0.07); color: var(--cyan); border: 1px solid rgba(255,255,255,0.08);
+  }
+  .pill.warn { color: #fcd34d; border-color: rgba(245,158,11,0.4); background: rgba(245,158,11,0.12); }
+  .pill.ok { color: #86efac; border-color: rgba(16,185,129,0.4); background: rgba(16,185,129,0.12); }
+  .pill.err { color: #fca5a5; border-color: rgba(239,68,68,0.4); background: rgba(239,68,68,0.12); }
+
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .tab-btn {
+    background: var(--card); color: var(--muted); border: 1px solid var(--border);
+    padding: 10px 16px; border-radius: 12px; font-size: 0.88rem; font-weight: 700; cursor: pointer;
+    transition: 0.15s;
+  }
+  .tab-btn:hover { color: var(--text); border-color: var(--cyan); }
+  .tab-btn.active {
+    background: linear-gradient(135deg, rgba(34,211,238,0.18), rgba(129,140,248,0.18));
+    color: var(--text); border-color: var(--cyan);
+  }
+
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+    padding: 22px; margin-bottom: 16px;
+  }
+  .card h2 { font-size: 1.12rem; font-weight: 800; margin-bottom: 12px; }
+  .sub-muted { color: var(--muted); font-size: 0.86rem; margin-bottom: 14px; }
+
+  .task-item {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+    padding: 11px 14px; border-radius: 12px; background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+    margin-bottom: 8px;
+  }
+  .task-left {
+    display: flex; align-items: flex-start; gap: 10px; flex: 1; min-width: 240px; cursor: pointer;
+  }
+  .task-left input { margin-top: 4px; width: 17px; height: 17px; accent-color: var(--green); cursor: pointer; }
+  .task-item.done .task-left span { text-decoration: line-through; color: var(--muted); }
+  .task-link {
+    text-decoration: none; padding: 7px 13px; border-radius: 10px; font-size: 0.82rem; font-weight: 700;
+    background: rgba(34,211,238,0.14); border: 1px solid var(--cyan); color: #a5f3fc; white-space: nowrap;
+  }
+  .exo-wrap {
+    width: 100%; margin-top: 8px; padding: 14px 16px; border-radius: 12px;
+    background: #0b1324; border: 1px solid var(--border); font-size: 0.89rem;
+  }
+  .exo-enonce {
+    padding: 10px 12px; border-radius: 9px; background: rgba(34,211,238,0.07);
+    border-left: 3px solid var(--cyan); margin-bottom: 10px; color: #e2e8f0; white-space: pre-line;
+  }
+  .exo-q-list { margin: 0 0 12px 20px; color: var(--text); }
+  .exo-q-list li { margin-bottom: 5px; }
+  .exo-sol-btn {
+    padding: 7px 13px; border-radius: 9px; border: 1px solid var(--green);
+    background: rgba(16,185,129,0.14); color: #86efac; font-weight: 700; font-size: 0.82rem; cursor: pointer;
+  }
+  .exo-sol-btn:hover { background: rgba(16,185,129,0.26); }
+  .exo-sol-box {
+    display: none; margin-top: 10px; padding: 12px 14px; border-radius: 10px;
+    background: rgba(16,185,129,0.08); border: 1px solid rgba(16,185,129,0.4);
+  }
+  .exo-sol-box.show { display: block; }
+  .exo-sol-box ol { margin: 0 0 0 20px; color: #d1fae5; }
+  .exo-sol-box li { margin-bottom: 5px; }
+  .task-link:hover { background: rgba(34,211,238,0.28); }
+
+  .vid-row {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+    padding: 12px 14px; border-radius: 12px; background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+    margin-bottom: 10px;
+  }
+  .vid-row.done { border-color: rgba(16,185,129,0.4); opacity: 0.82; }
+  .vid-left { display: flex; align-items: flex-start; gap: 10px; flex: 1; min-width: 240px; }
+  .vid-left input { margin-top: 4px; width: 17px; height: 17px; accent-color: var(--green); cursor: pointer; }
+  .vid-title { font-weight: 700; font-size: 0.94rem; }
+  .vid-meta { font-size: 0.82rem; color: var(--muted); }
+  .yt-btn {
+    text-decoration: none; padding: 7px 13px; border-radius: 10px; font-size: 0.82rem; font-weight: 700;
+    background: rgba(239,68,68,0.18); border: 1px solid #ef4444; color: #fca5a5; white-space: nowrap;
+  }
+  .yt-btn:hover { background: rgba(239,68,68,0.32); }
+
+  .fc-box {
+    background: var(--card-2); border: 1px solid var(--border); border-radius: 16px;
+    padding: 26px 24px; min-height: 210px; cursor: pointer; transition: border-color 0.15s;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+  }
+  .fc-box:hover { border-color: var(--indigo); }
+  .fc-q { font-size: 1.08rem; font-weight: 700; }
+  .fc-a {
+    margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border);
+    color: #cbd5e1; white-space: pre-line; font-size: 0.94rem; display: none;
+  }
+  .fc-box.flipped .fc-a { display: block; }
+  .fc-actions { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-top: 14px; }
+
+  .btn {
+    padding: 9px 15px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--card-2); color: var(--text); font-weight: 700; font-size: 0.86rem; cursor: pointer;
+  }
+  .btn:hover { border-color: var(--cyan); }
+  .btn-ok { background: rgba(16,185,129,0.18); border-color: var(--green); color: #86efac; }
+  .btn-warn { background: rgba(245,158,11,0.18); border-color: var(--amber); color: #fde68a; }
+  .btn-primary { background: rgba(34,211,238,0.18); border-color: var(--cyan); color: #a5f3fc; }
+  .btn-danger { background: rgba(239,68,68,0.14); border-color: var(--red); color: #fca5a5; font-size: 0.8rem; }
+
+  .feeling-bar {
+    display: flex; align-items: center; gap: 10px;
+    padding: 11px 14px; margin: 12px 0; border-radius: 12px;
+    background: rgba(245,158,11,0.10); border: 1px dashed rgba(245,158,11,0.55);
+    cursor: pointer; user-select: none;
+  }
+  .feeling-bar input { width: 18px; height: 18px; accent-color: var(--amber); cursor: pointer; }
+  .feeling-bar strong { color: #fde68a; font-size: 0.92rem; }
+  .feeling-bar span { color: var(--muted); font-size: 0.82rem; }
+
+  .options { display: flex; flex-direction: column; gap: 9px; margin-top: 10px; }
+  .opt-btn {
+    text-align: left; padding: 12px 15px; border-radius: 12px;
+    background: var(--card-2); border: 1px solid var(--border); color: var(--text);
+    font-size: 0.93rem; font-weight: 600; cursor: pointer; transition: 0.14s;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--cyan); background: #1c2c4a; }
+  .opt-btn.correct { border-color: var(--green); background: rgba(16,185,129,0.18); color: #bbf7d0; }
+  .opt-btn.feeling-correct { border-color: var(--amber); background: rgba(245,158,11,0.20); color: #fef08a; }
+  .opt-btn.wrong { border-color: var(--red); background: rgba(239,68,68,0.18); color: #fecaca; }
+
+  .q-explain {
+    display: none; margin-top: 14px; padding: 14px 16px; border-radius: 12px;
+    border: 1px solid var(--border); background: rgba(15,23,42,0.7); font-size: 0.9rem;
+  }
+  .q-explain.show { display: block; }
+  .q-explain.ok-box { border-color: rgba(16,185,129,0.5); }
+  .q-explain.feel-box { border-color: rgba(245,158,11,0.55); }
+  .q-explain.err-box { border-color: rgba(239,68,68,0.55); }
+
+  .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 14px 0; }
+  .stat-card {
+    background: var(--card-2); border: 1px solid var(--border); border-radius: 14px; padding: 14px;
+  }
+  .stat-card .lbl { font-size: 0.74rem; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+  .stat-card .num { font-size: 1.45rem; font-weight: 800; margin-top: 4px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="back-link" href="../INDEX_PORTAIL_REVISION.html">← Retour au Portail</a>
+    <div class="day-picker">
+      <label for="day-select" style="font-size:0.84rem;color:var(--muted);font-weight:700">Jour affiché :</label>
+      <select id="day-select" class="day-select"></select>
+      <button class="btn btn-danger" id="reset-day-btn">Réinitialiser ce jour</button>
+    </div>
+  </div>
+
+  <div class="hero">
+    <div>
+      <div class="yb-pills" style="margin-bottom:8px">
+        <span class="pill" id="day-badge">...</span>
+        <span class="pill ok">OBJECTIF 11-12/20 • SOCLE VITAL</span>
+        <span class="pill warn" id="carry-badge" style="display:none">0 rattrapage veille</span>
+      </div>
+      <h1 id="day-title">Chargement de la session...</h1>
+      <p id="day-summary"></p>
+    </div>
+    <div class="score-box">
+      <div class="lbl">Note du jour</div>
+      <div class="val" id="day-score">0,0 / 20</div>
+      <div class="sub" id="day-score-sub">Objectif : >= 12/20</div>
+    </div>
+  </div>
+
+  <div class="skip-banner" id="day-skip-box">
+    <strong>Impasse assumée (hors-scope 11-12/20) :</strong> <span id="day-skip">...</span>
+  </div>
+
+  <div class="yesterday-banner" id="yesterday-banner">
+    <div>
+      <div class="yb-title" id="yb-title">Bilan de la veille</div>
+      <div class="yb-text" id="yb-text">Chargement...</div>
+    </div>
+    <div class="yb-pills" id="yb-pills"></div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="tasks">1. Exercices Papier &amp; Vidéos <span id="tab-cnt-tasks"></span></button>
+    <button class="tab-btn" data-tab="fc">2. Flashcards Vitales <span id="tab-cnt-fc"></span></button>
+    <button class="tab-btn" data-tab="mcq">3. QCM Essentiels (avec Feeling) <span id="tab-cnt-mcq"></span></button>
+    <button class="tab-btn" data-tab="report">4. Bilan Fin de Journée</button>
+  </div>
+
+  <section class="panel active" id="panel-tasks">
+    <div class="card">
+      <h2>Exercices sur papier &amp; objectifs du jour</h2>
+      <p class="sub-muted">Uniquement les notions primaires certaines de tomber au partiel. Coche une fois fait sur feuille.</p>
+      <div id="paper-tasks-list"></div>
+    </div>
+    <div class="card">
+      <h2>Vidéos YouTube ciblées (max 2/jour)</h2>
+      <p class="sub-muted">Regarde en x1.25 pour comprendre la mécanique puis passe aux Flashcards et QCM.</p>
+      <div id="videos-list"></div>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-fc">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px">
+        <div class="yb-pills">
+          <span class="pill" id="fc-progress">0 / 0</span>
+          <span class="pill" id="fc-topic-pill">...</span>
+          <span class="pill warn" id="fc-carry-pill" style="display:none">Rattrapage veille</span>
+        </div>
+        <span style="font-size:0.8rem;color:var(--muted)">Clique sur la carte pour retourner</span>
+      </div>
+      <div class="fc-box" id="fc-box">
+        <div class="fc-q" id="fc-q">...</div>
+        <div class="fc-a" id="fc-a">...</div>
+      </div>
+      <div class="fc-actions">
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn" id="fc-prev">← Précédente</button>
+          <button class="btn" id="fc-next">Suivante →</button>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-warn" id="fc-review">À revoir (demain)</button>
+          <button class="btn btn-ok" id="fc-known">Maîtrisée ✓</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-mcq">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px">
+        <div class="yb-pills">
+          <span class="pill" id="q-progress">Question 0 / 0</span>
+          <span class="pill" id="q-subj-pill">...</span>
+          <span class="pill warn" id="q-carry-pill" style="display:none">Rattrapage veille</span>
+        </div>
+        <div class="yb-pills">
+          <span class="pill ok" id="q-stat-sure">Sûr : 0</span>
+          <span class="pill warn" id="q-stat-feel">Feeling OK : 0</span>
+          <span class="pill err" id="q-stat-err">Erreurs : 0</span>
+        </div>
+      </div>
+
+      <div id="q-text" style="font-size:1.05rem;font-weight:700;margin:10px 0">...</div>
+
+      <label class="feeling-bar" id="feeling-label">
+        <input type="checkbox" id="q-unsure">
+        <div>
+          <strong>Je ne sais pas (réponse au feeling)</strong><br>
+          <span>Coche avant de répondre si tu tentes à l'intuition. Même si c'est juste, la question reviendra demain pour valider la maîtrise.</span>
+        </div>
+      </label>
+
+      <div class="options" id="q-options"></div>
+      <div class="q-explain" id="q-explain"></div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:16px">
+        <div style="display:flex;gap:8px">
+          <button class="btn" id="q-prev">← Précédente</button>
+          <button class="btn btn-primary" id="q-next-btn">Suivante →</button>
+        </div>
+        <button class="btn btn-warn" id="q-only-pending">Filtrer : non répondues / à revoir</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-report">
+    <div class="card">
+      <h2>Bilan &amp; Score de Fin de Journée</h2>
+      <p class="sub-muted">Pondération : QCM (50 %, dont 1 pt si juste &amp; sûr, 0,5 pt si juste au feeling) + Flashcards maîtrisées (25 %) + Vidéos vues (15 %) + Exercices papier (10 %).</p>
+      <div class="stats-grid" id="report-grid"></div>
+      <div id="report-carry-preview" style="margin-top:14px;padding:14px;border-radius:12px;background:var(--card-2);border:1px solid var(--border);font-size:0.9rem"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+// Banque curatée 11-12/20 : uniquement les notions primaires certaines de tomber au partiel
+const CORE_11_12 = {
+  fin_core_1: {
+    s: "finance",
+    fcs: [
+      { id: "fc_fin1_1", s: "finance", ref: "IFRS vs US GAAP - Stocks (IAS 2)", q: "Stocks (Inventory) : quelles sont les 2 différences IFRS vs US GAAP ?", a: "1. LIFO : INTERDIT en IFRS / AUTORISÉ en US GAAP.\n2. Reprise de dépréciation (write-down reversal) : AUTORISÉE en IFRS / INTERDITE en US GAAP." },
+      { id: "fc_fin1_2", s: "finance", ref: "IFRS vs US GAAP - R&D & Provisions", q: "R&D (IAS 38) et Provisions (IAS 37) : IFRS vs US GAAP ?", a: "• R&D : IFRS = Recherche en charges, Développement qualifié CAPITALISÉ. US GAAP = Toute R&D en charges.\n• Provisions (fourchette équiprobable) : IFRS = Midpoint (milieu). US GAAP = Minimum." },
+      { id: "fc_fin1_3", s: "finance", ref: "Devises French GAAP - 476 & 1515", q: "Clôture 31/12 en French GAAP : que faire en cas de PERTE latente de change ?", a: "1. Écrire l'Écart de conversion Actif (476).\n2. Enregistrer une Provision obligatoire (Dr 686500 / Cr 1515) -> impact NÉGATIF au P&L." },
+      { id: "fc_fin1_4", s: "finance", ref: "Devises French GAAP - 477", q: "Clôture 31/12 en French GAAP : que faire en cas de GAIN latent de change ?", a: "Écrire l'Écart de conversion Passif (477).\nAUCUN impact au P&L (principe de prudence), et INTERDICTION de compenser 476 et 477." },
+      { id: "fc_fin1_5", s: "finance", ref: "Devises French GAAP - 01/01 & Règlement", q: "Que se passe-t-il au 01/01 (ouverture N+1) et au règlement final ?", a: "• 01/01 : Contre-passation (reversal) des comptes 476 et 477.\n• Règlement : Constater le gain réel (766) ou la perte réelle (666), et reprendre la provision (Dr 1515 / Cr 786500) si une provision existait." }
+    ],
+    mcqs: [
+      { id: "mcq_fin1_1", s: "finance", calc: false, ref: "IFRS vs US GAAP - IAS 2", q: "Under IFRS (IAS 2), which inventory rule applies?", opts: ["LIFO is permitted and write-downs cannot be reversed", "LIFO is prohibited and inventory write-downs can be reversed", "FIFO is prohibited and LIFO is mandatory", "Both LIFO and reversals are prohibited"], ans: 1, exp: "En IFRS, le LIFO est interdit et la reprise de dépréciation de stock est autorisée (exact inverse des US GAAP)." },
+      { id: "mcq_fin1_2", s: "finance", calc: false, ref: "IFRS vs US GAAP - IAS 38", q: "How are Research & Development (R&D) costs treated under IFRS?", opts: ["All R&D is expensed immediately", "Research is expensed, while qualified Development is capitalized", "Research is capitalized and Development is expensed", "All R&D is capitalized as Goodwill"], ans: 1, exp: "En IFRS (IAS 38), la phase Recherche passe en charges et le Développement (si critères techniques/commerciaux remplis) est activé." },
+      { id: "mcq_fin1_3", s: "finance", calc: false, ref: "IFRS vs US GAAP - IAS 37", q: "A lawsuit has an equally likely loss range between 100k and 300k. What amount is accrued under IFRS vs US GAAP?", opts: ["IFRS: 100k | US GAAP: 200k", "IFRS: 200k (midpoint) | US GAAP: 100k (minimum)", "IFRS: 300k | US GAAP: 300k", "IFRS: 0 | US GAAP: 200k"], ans: 1, exp: "Fourchette équiprobable : IFRS prend le midpoint (200k), US GAAP prend le minimum (100k)." },
+      { id: "mcq_fin1_4", s: "finance", calc: true, ref: "Devises French GAAP - 31/12", q: "A French company owes USD 10,000. At year-end 31/12, the debt increases by 3,000 EUR (unrealized FX loss). Under French GAAP, what is the P&L impact?", opts: ["0 EUR impact on P&L", "+3,000 EUR financial income", "-3,000 EUR via provision (Dr 686500 / Cr 1515)", "-3,000 EUR directly in 666 without 476"], ans: 2, exp: "Perte latente -> compte 476 (Actif) + provision obligatoire Dr 686500 / Cr 1515 de 3 000 EUR, qui réduit le P&L." },
+      { id: "mcq_fin1_5", s: "finance", calc: true, ref: "Devises French GAAP - 31/12", q: "At 31/12, an unrealized FX gain of 2,500 EUR appears on a receivable in French GAAP. What is recorded?", opts: ["477 (Liability) and +2,500 EUR in P&L", "477 (Liability) and 0 EUR impact on P&L", "476 (Asset) and provision 1515", "766 (Financial income) immediately"], ans: 1, exp: "Gain latent = compte 477 (Passif), avec ZERO impact au P&L par principe de prudence." },
+      { id: "mcq_fin1_6", s: "finance", calc: false, ref: "Devises French GAAP - Règlement", q: "When the foreign currency invoice is settled in N+1 after a 1515 provision was booked at 31/12, what must you do?", opts: ["Keep the 1515 provision forever", "Reverse the 1515 provision (Dr 1515 / Cr 786500) and record actual gain/loss (766/666)", "Compensate it with account 477", "Capitalize the difference in inventory"], ans: 1, exp: "Au règlement, on constate le gain/perte réel (766/666) et on reprend la provision 1515 (Dr 1515 / Cr 786500)." }
+    ]
+  },
+
+  fin_core_2: {
+    s: "finance",
+    fcs: [
+      { id: "fc_fin2_1", s: "finance", ref: "Consolidation - % Contrôle vs % Intérêt", q: "Consolidation : différence entre % droits de vote (% contrôle) et % capital (% intérêt) ?", a: "• % droits de vote -> détermine la MÉTHODE : Full (> 50 %), Proportional (contrôle conjoint), Equity (20-50 %).\n• % capital (x%) -> détermine le PARTAGE financier Groupe (x%) vs NCI (1 - x%)." },
+      { id: "fc_fin2_2", s: "finance", ref: "Consolidation - Capital & Réserves", q: "Comment calculer le Capital consolidé et les Réserves consolidées ?", a: "• Capital consolidé = Capital de la société MÈRE uniquement (jamais celui de la filiale).\n• Réserves consolidées = Réserves Mère + x% * (Capital Filiale + Réserves Filiale) - Titres de participation (Equity Securities)." },
+      { id: "fc_fin2_3", s: "finance", ref: "TVA France - Base & Solde", q: "TVA : comment passer de TTC à HT (20 %) et comment interpréter le solde ?", a: "• HT = TTC / 1,2 (ex: 12 000 TTC / 1,2 = 10 000 HT).\n• Solde = TVA Collectée - TVA Déductible.\n• Si > 0 -> Passif (TVA à décaisser). Si < 0 -> Actif (Crédit de TVA)." },
+      { id: "fc_fin2_4", s: "finance", ref: "TVA France - Exigibilité", q: "TVA : quand la TVA est-elle exigible sur les Biens vs les Services ?", a: "• Biens (goods) : à la FACTURATION (livraison).\n• Services : à l'ENCAISSEMENT / DÉCAISSEMENT (paiement), sauf option pour les débits." },
+      { id: "fc_fin2_5", s: "finance", ref: "TVA France - Non déductible", q: "Citer les 4 dépenses où la TVA est NON déductible en France :", a: "1. Voitures de tourisme (passenger cars).\n2. Transport de personnes.\n3. Hôtels des salariés.\n4. Cadeaux > 73 EUR TTC (et essence déductible à 80 %)." }
+    ],
+    mcqs: [
+      { id: "mcq_fin2_1", s: "finance", calc: false, ref: "Consolidation - Méthodes", q: "A parent company holds 35% of voting rights (significant influence) in an associate. Which consolidation method applies?", opts: ["Full consolidation", "Equity method (mise en équivalence)", "Proportional consolidation", "No consolidation"], ans: 1, exp: "Entre 20 % et 50 % des droits de vote (influence notable), on applique l'Equity Method. Full consolidation = > 50 %." },
+      { id: "mcq_fin2_2", s: "finance", calc: true, ref: "Consolidation - Capital & NCI", q: "Parent (Capital 500k) owns 60% of Sub (Capital 100k). What is Consolidated Capital and NCI %?", opts: ["Consolidated Capital = 600k | NCI = 40%", "Consolidated Capital = 500k (Parent only) | NCI = 40%", "Consolidated Capital = 560k | NCI = 60%", "Consolidated Capital = 100k | NCI = 40%"], ans: 1, exp: "Le capital consolidé est toujours celui de la société mère uniquement (500k). Les NCI représentent 100% - 60% = 40%." },
+      { id: "mcq_fin2_3", s: "finance", calc: true, ref: "Consolidation - Réserves", q: "Parent Reserves = 200k, Equity Securities = 90k. Parent owns 80% of Sub (Capital 50k, Reserves 50k). What are Consolidated Reserves?", opts: ["200k + 0.8*(100k) - 90k = 190k", "200k + 100k - 90k = 210k", "200k + 0.8*(50k) = 240k", "200k - 90k = 110k"], ans: 0, exp: "Formule : Réserves Mère (200k) + 80% * (Capital Filiale 50k + Réserves Filiale 50k) - Titres (90k) = 200 + 80 - 90 = 190k." },
+      { id: "mcq_fin2_4", s: "finance", calc: true, ref: "TVA France - TTC -> HT", q: "A French company sells goods for 12,000 EUR TTC (20% VAT). What is the Revenue (HT) and Collected VAT?", opts: ["Revenue = 9,600 EUR | VAT = 2,400 EUR", "Revenue = 10,000 EUR | VAT = 2,000 EUR", "Revenue = 12,000 EUR | VAT = 2,400 EUR", "Revenue = 10,200 EUR | VAT = 1,800 EUR"], ans: 1, exp: "HT = 12 000 / 1,2 = 10 000 EUR. TVA collectée = 10 000 * 20% = 2 000 EUR." },
+      { id: "mcq_fin2_5", s: "finance", calc: true, ref: "TVA France - Solde", q: "Collected VAT = 18,000 EUR, Deductible VAT = 13,000 EUR. What appears on the Balance Sheet?", opts: ["5,000 EUR Asset (VAT credit)", "5,000 EUR Liability (VAT payable / à décaisser)", "5,000 EUR Revenue in P&L", "31,000 EUR Liability"], ans: 1, exp: "Collectée (18k) - Déductible (13k) = +5 000 EUR > 0 -> Passif (TVA à décaisser). Neutre au P&L." },
+      { id: "mcq_fin2_6", s: "finance", calc: false, ref: "TVA France - Exclusions", q: "On which expense is French VAT NOT deductible?", opts: ["Factory machine", "Raw materials", "Company passenger car (voiture de tourisme)", "Commercial truck (véhicule utilitaire)"], ans: 2, exp: "La TVA sur les voitures de tourisme, hôtels des salariés et cadeaux > 73 EUR TTC n'est pas déductible." }
+    ]
+  },
+
+  fin_core_3: {
+    s: "finance",
+    fcs: [
+      { id: "fc_fin3_1", s: "finance", ref: "IS France - Formule & Taux", q: "IS France : formule du Résultat Fiscal et taux d'imposition ?", a: "Résultat Fiscal = Résultat Comptable + Réintégrations - Déductions.\n• Taux normal : 25 %.\n• Taux réduit PME : 15 % jusqu'à 42 500 EUR de bénéfice." },
+      { id: "fc_fin3_2", s: "finance", ref: "IS France - Piège FX & Provisions", q: "IS France : quel signe (+ Réintégration / - Déduction) pour 476, 477, Prov N et Prov N-1 ?", a: "• 476 (Actif, perte latente) : DÉDUCTION (-)\n• 477 (Passif, gain latent) : RÉINTÉGRATION (+)\n• Provision change N : RÉINTÉGRATION (+)\n• Provision change N-1 : DÉDUCTION (-)" },
+      { id: "fc_fin3_3", s: "finance", ref: "IS France - Amendes & Dividendes", q: "IS France : traitement des amendes et des dividendes de filiales ?", a: "• Amendes / pénalités : RÉINTÉGRATION (+), jamais déductibles.\n• Dividendes de filiales (régime mère-fille) : 95 % EXONÉRÉS (Déduction -95 %), quote-part de 5 % imposable." },
+      { id: "fc_fin3_4", s: "finance", ref: "5 Ratios par coeur", q: "Écrire de mémoire : Gross Margin %, ROA, ROE et DSO :", a: "• Gross Margin % = (Sales - COGS) / Sales\n• ROA = Net Income / Avg Assets  [Avg = (N + N-1)/2]\n• ROE = Net Income / Avg Equity\n• DSO = (Avg AR / Sales) * 365  (ou 365 / AR Turnover)" },
+      { id: "fc_fin3_5", s: "finance", ref: "DuPont Analysis", q: "Écrire l'équation complète de DuPont (décomposition du ROE) :", a: "ROE = ROS * Asset Turnover * Financial Leverage\n= (Net Income / Sales) * (Sales / Avg Assets) * (Avg Assets / Avg Equity)" }
+    ],
+    mcqs: [
+      { id: "mcq_fin3_1", s: "finance", calc: true, ref: "IS France - Calcul complet", q: "Accounting profit = 100,000 EUR. Fines = 4,000, 477 = 2,000, 476 = 1,000, FX Prov N = 1,000, FX Prov N-1 = 3,000. What is Taxable Income?", opts: ["103,000 EUR", "97,000 EUR", "105,000 EUR", "101,000 EUR"], ans: 0, exp: "100 000 + 4 000 (amendes) + 2 000 (477) - 1 000 (476) + 1 000 (Prov N) - 3 000 (Prov N-1) = 103 000 EUR." },
+      { id: "mcq_fin3_2", s: "finance", calc: false, ref: "IS France - Taux PME & Dividendes", q: "What is the French corporate tax rate for eligible SMEs up to 42,500 EUR, and how are parent-subsidiary dividends taxed?", opts: ["15% SME rate; 95% of dividends are tax-exempt (5% taxable)", "25% SME rate; 100% of dividends are tax-exempt", "15% SME rate; 50% of dividends are tax-exempt", "20% SME rate; 95% of dividends are taxable"], ans: 0, exp: "Taux réduit PME = 15 % jusqu'à 42 500 EUR (sinon 25 %). Dividendes filiales : 95 % exonérés (quote-part 5 % imposable)." },
+      { id: "mcq_fin3_3", s: "finance", calc: true, ref: "Ratios - Gross Margin %", q: "Sales = 200,000 EUR, COGS = 120,000 EUR, OpEx = 50,000 EUR. What is Gross Margin %?", opts: ["15%", "40%", "60%", "25%"], ans: 1, exp: "Gross Margin = 200 000 - 120 000 = 80 000 EUR. Gross Margin % = 80 000 / 200 000 = 40 %." },
+      { id: "mcq_fin3_4", s: "finance", calc: true, ref: "Ratios - ROA (Avg Assets)", q: "Net Income = 30,000 EUR. Total Assets N-1 = 180,000 EUR, Total Assets N = 220,000 EUR. What is ROA?", opts: ["13.6%", "15.0%", "16.7%", "12.0%"], ans: 1, exp: "Avg Assets = (180 000 + 220 000) / 2 = 200 000 EUR. ROA = 30 000 / 200 000 = 15,0 %." },
+      { id: "mcq_fin3_5", s: "finance", calc: true, ref: "Ratios - DSO", q: "Average Accounts Receivable = 40,000 EUR, Annual Credit Sales = 365,000 EUR. What is DSO?", opts: ["10 days", "40 days", "9.1 days", "45 days"], ans: 1, exp: "DSO = (Avg AR / Sales) * 365 = (40 000 / 365 000) * 365 = 40 jours." },
+      { id: "mcq_fin3_6", s: "finance", calc: false, ref: "Ratios - DuPont", q: "In the DuPont decomposition, ROE equals:", opts: ["Gross Margin * DSO * ROA", "ROS * Asset Turnover * Financial Leverage", "ROA + DPO - DIO", "EBIT / Sales * Equity / Assets"], ans: 1, exp: "DuPont : ROE = ROS (Net Income/Sales) * Asset Turnover (Sales/Avg Assets) * Financial Leverage (Avg Assets/Avg Equity)." }
+    ]
+  },
+
+  fom_core_1: {
+    s: "fom",
+    fcs: [
+      { id: "fc_fom1_1", s: "fom", ref: "Line Balancing", q: "Line Balancing : formules de Cycle Time (C), N_min et Efficiency ?", a: "• C = Temps disponible / Unités requises\n• N_min = arrondi AU SUPÉRIEUR de (Somme des temps t_i / C)\n• Efficiency = Somme t_i / (N_actual * C)" },
+      { id: "fc_fom1_2", s: "fom", ref: "Capacity", q: "Capacity : différence entre Utilization et Efficiency ?", a: "• Utilization = Actual Output / Design Capacity\n• Efficiency = Actual Output / Effective Capacity" },
+      { id: "fc_fom1_3", s: "fom", ref: "Little's Law", q: "Loi de Little : formule et piège d'unités ?", a: "L = lambda * W (ou I = R * T).\nPiège : lambda et W doivent être dans la MÊME unité de temps (ex: clients/heure et heures)." },
+      { id: "fc_fom1_4", s: "fom", ref: "Files d'attente M/M/1", q: "M/M/1 : condition de stabilité et formules de rho, L_q et W_q (fournies le jour J) :", a: "• Stabilité obligatoire : lambda < mu (sinon file infinie).\n• rho = lambda / mu.\n• L_q = lambda^2 / (mu * (mu - lambda)).\n• W_q = L_q / lambda = lambda / (mu * (mu - lambda))." },
+      { id: "fc_fom1_5", s: "fom", ref: "Piège M/D/1", q: "Quel est le réflexe immédiat pour passer de M/M/1 à M/D/1 (temps de service constant) ?", a: "En M/D/1, L_q et W_q sont DIVISÉS PAR 2 par rapport à M/M/1.\nAttention : W = W_q + 1/mu et L = L_q + rho." }
+    ],
+    mcqs: [
+      { id: "mcq_fom1_1", s: "fom", calc: true, ref: "Line Balancing - C & N_min", q: "480 min available/day, required output = 120 units/day, sum of task times = 13 min. What are Cycle Time C and N_min?", opts: ["C = 4 min | N_min = 3", "C = 4 min | N_min = 4", "C = 3.25 min | N_min = 4", "C = 4 min | N_min = 3.25"], ans: 1, exp: "C = 480 / 120 = 4 min. N_min = 13 / 4 = 3,25 -> arrondi au supérieur = 4 postes." },
+      { id: "mcq_fom1_2", s: "fom", calc: true, ref: "Capacity - Utilization vs Efficiency", q: "Design capacity = 100 units/h, Effective capacity = 80 units/h, Actual output = 60 units/h. What are Utilization and Efficiency?", opts: ["Utilization = 75% | Efficiency = 60%", "Utilization = 60% | Efficiency = 75%", "Utilization = 80% | Efficiency = 60%", "Utilization = 60% | Efficiency = 80%"], ans: 1, exp: "Utilization = 60 / 100 = 60 %. Efficiency = 60 / 80 = 75 %." },
+      { id: "mcq_fom1_3", s: "fom", calc: true, ref: "Little's Law", q: "Customers arrive at lambda = 12/hour and spend an average of W = 15 minutes in the shop. What is average WIP (L)?", opts: ["180 customers", "3 customers", "4 customers", "0.8 customers"], ans: 1, exp: "Convertir 15 min = 0,25 h. L = lambda * W = 12 * 0,25 = 3 clients." },
+      { id: "mcq_fom1_4", s: "fom", calc: true, ref: "M/M/1 - L_q & W_q", q: "In an M/M/1 queue, lambda = 6/hour and mu = 10/hour. What is L_q (avg customers in queue)?", opts: ["0.60", "0.90", "1.50", "0.45"], ans: 1, exp: "L_q = lambda^2 / (mu * (mu - lambda)) = 36 / (10 * 4) = 36 / 40 = 0,90 clients." },
+      { id: "mcq_fom1_5", s: "fom", calc: true, ref: "M/D/1 - Division par 2", q: "Same parameters (lambda = 6/hour, mu = 10/hour) but deterministic service time (M/D/1). What is L_q?", opts: ["0.90", "0.45", "1.80", "0.30"], ans: 1, exp: "En M/D/1, L_q = L_q(M/M/1) / 2 = 0,90 / 2 = 0,45 clients." },
+      { id: "mcq_fom1_6", s: "fom", calc: false, ref: "M/M/1 - Stabilité", q: "In an M/M/1 system, what happens if arrival rate lambda >= service rate mu?", opts: ["Utilization rho stays below 1", "The queue is unstable and grows infinitely", "Waiting time W_q equals 0", "It becomes an M/D/1 queue"], ans: 1, exp: "Si lambda >= mu (rho >= 1), la file est instable et tend vers l'infini." }
+    ]
+  },
+
+  fom_core_2: {
+    s: "fom",
+    fcs: [
+      { id: "fc_fom2_1", s: "fom", ref: "Forecasting - SES & MAD", q: "SES (Simple Exponential Smoothing) et erreur MAD :", a: "• F_{t+1} = F_t + alpha * (A_t - F_t) = alpha * A_t + (1 - alpha) * F_t.\n• Erreur E_t = A_t - F_t.\n• MAD = moyenne des |E_t| (en valeur absolue)." },
+      { id: "fc_fom2_2", s: "fom", ref: "Inventory - EOQ", q: "EOQ : formule de Q* et pièges d'unités ?", a: "Q* = sqrt(2 * A * D / h), avec h = r * C.\nÀ Q*, coût de commande = coût de stockage.\nPiège : D (demande) et h (coût de stockage) doivent être sur la MÊME période (ex: par an)." },
+      { id: "fc_fom2_3", s: "fom", ref: "Inventory - ROP & Safety Stock", q: "ROP (Reorder Point) avec demande variable :", a: "ROP = d_bar * L_bar + Z * sigma_d * sqrt(L).\n(Demande moyenne pendant le délai + Stock de sécurité)." },
+      { id: "fc_fom2_4", s: "fom", ref: "Newsvendor - CR & Z", q: "Newsvendor : formule du Critical Ratio (CR) et piège du signe de Z ?", a: "c_s = P - C (pénurie) ; c_o = C - Salvage (surstock).\nCR = c_s / (c_s + c_o) ; Q* = mu + Z * sigma.\nPiège : si CR < 0,50, alors Z est NÉGATIF !" },
+      { id: "fc_fom2_5", s: "fom", ref: "MRP - Règle de déclenchement", q: "MRP : quand déclenche-t-on une commande et comment place-t-on Planned Order Release ?", a: "On lance une commande UNIQUEMENT si Projected Balance < Safety Stock (strictement inférieur, pas si égal).\nPuis on décale de Lead Time vers la gauche pour Planned Order Release." },
+      { id: "fc_fom2_6", s: "fom", ref: "Linear Programming - Shadow Price", q: "LP Sensitivity : que vaut le Shadow Price et quand est-il valide ?", a: "• Shadow Price = 0 si la contrainte est NON saturée (slack > 0).\n• Sinon, il mesure le gain sur l'objectif pour +1 unité de RHS dans l'intervalle [RHS - Allowable Dec, RHS + Allowable Inc]." }
+    ],
+    mcqs: [
+      { id: "mcq_fom2_1", s: "fom", calc: true, ref: "Forecasting - SES", q: "Using SES with alpha = 0.3, F_t = 100 and A_t = 120. What is F_{t+1}?", opts: ["106", "114", "110", "103"], ans: 0, exp: "F_{t+1} = 100 + 0,3 * (120 - 100) = 100 + 6 = 106." },
+      { id: "mcq_fom2_2", s: "fom", calc: true, ref: "Inventory - EOQ", q: "Annual demand D = 1,000 units, ordering cost A = 50 EUR, unit cost C = 40 EUR, holding rate r = 25%/year. What is EOQ (Q*)?", opts: ["50 units", "100 units", "200 units", "158 units"], ans: 1, exp: "h = r * C = 0,25 * 40 = 10 EUR/an. Q* = sqrt(2 * 50 * 1000 / 10) = sqrt(10 000) = 100 unités." },
+      { id: "mcq_fom2_3", s: "fom", calc: true, ref: "Inventory - ROP", q: "Daily demand d = 20 (sigma_d = 5), fixed lead time L = 4 days, Z = 1.65. What is ROP?", opts: ["88.25", "96.50", "113.00", "80.00"], ans: 1, exp: "ROP = 20 * 4 + 1,65 * 5 * sqrt(4) = 80 + 1,65 * 5 * 2 = 80 + 16,5 = 96,50." },
+      { id: "mcq_fom2_4", s: "fom", calc: true, ref: "Newsvendor - CR < 0.50", q: "Price P = 15 EUR, Cost C = 10 EUR, Salvage = 0 EUR. What is CR and the sign of Z?", opts: ["CR = 0.67, Z > 0", "CR = 0.33, Z < 0 (negative)", "CR = 0.50, Z = 0", "CR = 0.33, Z > 0"], ans: 1, exp: "c_s = 15 - 10 = 5 ; c_o = 10 - 0 = 10 ; CR = 5 / 15 = 0,33. Comme CR < 0,50, Z est NÉGATIF." },
+      { id: "mcq_fom2_5", s: "fom", calc: false, ref: "MRP - Trigger Rule", q: "In an MRP table, Safety Stock = 50 and Projected Balance before ordering = 50. Should you trigger a Planned Order Receipt?", opts: ["Yes, because Projected Balance <= Safety Stock", "No, you only trigger if Projected Balance < Safety Stock (strictly less)", "Yes, always order every period", "Only if Lead Time = 0"], ans: 1, exp: "Règle MRP stricte : on ne déclenche que si Projected Balance < Safety Stock (pas si égal)." },
+      { id: "mcq_fom2_6", s: "fom", calc: false, ref: "LP - Shadow Price", q: "In a Solver sensitivity report, a machine-hours constraint has Slack = 25 hours. What is its Shadow Price?", opts: ["25", "0", "Equal to the objective coefficient", "Cannot be determined without RHS"], ans: 1, exp: "Contrainte non saturée (slack > 0) => Shadow Price = 0 (ajouter de la ressource inutile n'augmente pas le profit)." }
+    ]
+  },
+
+  pm_core_1: {
+    s: "perf",
+    fcs: [
+      { id: "fc_pm1_1", s: "perf", ref: "5 Centres de Responsabilité", q: "Les 5 Centres de responsabilité et leur critère d'évaluation :", a: "1. Investment Center -> ROI / Residual Income\n2. Profit Center -> Contribution / Segment Margin\n3. Standard Cost Center -> Coût unitaire & qualité\n4. Discretionary Cost Center -> Respect du budget + service\n5. Revenue Center -> Chiffre d'affaires (Sales)" },
+      { id: "fc_pm1_2", s: "perf", ref: "Segmented P&L", q: "Structure du Segmented Income Statement et ligne d'évaluation du manager :", a: "Sales - Variable Costs = Contribution Margin\n- Traceable Fixed Costs = SEGMENT MARGIN (évaluation du manager)\n- Common Fixed Costs = Net Operating Income (EBIT)" },
+      { id: "fc_pm1_3", s: "perf", ref: "ROI", q: "Formule du ROI (Return on Investment) :", a: "ROI = Net Operating Income (EBIT) / Average Operating Assets\n(Peut aussi s'écrire Margin * Turnover = EBIT/Sales * Sales/Assets)." },
+      { id: "fc_pm1_4", s: "perf", ref: "High-Low Method", q: "High-Low Method (séparer coûts fixes F et variables v) :", a: "1. v = (Cost_High - Cost_Low) / (Vol_High - Vol_Low) [choisir les points sur le VOLUME, pas le coût]\n2. F = Total Cost_High - v * Vol_High" },
+      { id: "fc_pm1_5", s: "perf", ref: "Break-Even Point (CVP)", q: "Formules du Break-Even Point (en unités et en EUR) :", a: "• BEP (units) = Total Fixed Costs / Unit Contribution Margin (P - v)\n• BEP (EUR) = Total Fixed Costs / CM Ratio  [avec CM Ratio = UCM / P]" }
+    ],
+    mcqs: [
+      { id: "mcq_pm1_1", s: "perf", calc: false, ref: "Responsibility Centers", q: "A division manager controls revenues, costs, AND operating assets. What type of responsibility center is this?", opts: ["Profit Center", "Investment Center", "Standard Cost Center", "Discretionary Cost Center"], ans: 1, exp: "Contrôle des revenus + coûts + actifs opérationnels = Investment Center (évalué au ROI ou Residual Income)." },
+      { id: "mcq_pm1_2", s: "perf", calc: true, ref: "Segmented P&L", q: "Sales = 500, Variable Costs = 300, Traceable Fixed Costs = 80, Common Fixed Costs = 50. On which amount should the division manager be evaluated?", opts: ["EBIT = 70", "Segment Margin = 120", "Contribution Margin = 200", "Sales = 500"], ans: 1, exp: "CM = 500 - 300 = 200. Segment Margin = 200 - 80 = 120 (on n'impute pas les Common Fixed Costs au manager)." },
+      { id: "mcq_pm1_3", s: "perf", calc: true, ref: "ROI", q: "Division EBIT = 45,000 EUR, Average Operating Assets = 300,000 EUR. What is the ROI?", opts: ["12%", "15%", "18%", "6.7%"], ans: 1, exp: "ROI = EBIT / Average Operating Assets = 45 000 / 300 000 = 15 %." },
+      { id: "mcq_pm1_4", s: "perf", calc: true, ref: "High-Low Method", q: "High activity: 1,000 units for 14,000 EUR. Low activity: 400 units for 8,000 EUR. What are variable cost v and fixed cost F?", opts: ["v = 10 EUR/unit | F = 4,000 EUR", "v = 14 EUR/unit | F = 0 EUR", "v = 10 EUR/unit | F = 6,000 EUR", "v = 12 EUR/unit | F = 2,000 EUR"], ans: 0, exp: "v = (14 000 - 8 000) / (1 000 - 400) = 6 000 / 600 = 10 EUR/u. F = 14 000 - 10 * 1 000 = 4 000 EUR." },
+      { id: "mcq_pm1_5", s: "perf", calc: true, ref: "Break-Even Point (units)", q: "Fixed Costs = 60,000 EUR, Selling Price = 50 EUR, Variable Cost = 30 EUR/unit. What is BEP in units?", opts: ["1,200 units", "2,000 units", "3,000 units", "1,500 units"], ans: 2, exp: "UCM = 50 - 30 = 20 EUR. BEP = 60 000 / 20 = 3 000 unités." },
+      { id: "mcq_pm1_6", s: "perf", calc: true, ref: "Break-Even Point (EUR)", q: "With Fixed Costs = 60,000 EUR and CM Ratio = 40%, what is BEP in EUR?", opts: ["100,000 EUR", "150,000 EUR", "24,000 EUR", "120,000 EUR"], ans: 1, exp: "BEP (EUR) = Fixed Costs / CM Ratio = 60 000 / 0,40 = 150 000 EUR." }
+    ]
+  },
+
+  pm_core_2: {
+    s: "perf",
+    fcs: [
+      { id: "fc_pm2_1", s: "perf", ref: "Production Budget", q: "Formule du Production Budget (unités à produire) :", a: "Production = Budgeted Sales + Desired Ending FG - Beginning FG." },
+      { id: "fc_pm2_2", s: "perf", ref: "Cash Budget - 2 Pièges", q: "Quels sont les 2 pièges absolus du Cash Budget ?", a: "1. JAMAIS d'amortissements (Depreciation = charge non décaissable).\n2. Toujours en TTC (ventes/achats), et la TVA due du mois M est payée en M+1." },
+      { id: "fc_pm2_3", s: "perf", ref: "Variances - Règle F vs U", q: "Règle infaillible Favorable (F) vs Unfavorable (U) :", a: "• F = augmente le profit (Actual > Budget pour Revenus/Marge ; Actual < Budget pour Coûts).\n• U = réduit le profit.\n• Toujours comparer le Réel au FLEXIBLE BUDGET (au volume réel Q_A)." },
+      { id: "fc_pm2_4", s: "perf", ref: "4 Formules d'écarts vitales", q: "Écrire de mémoire : Sales Vol, Sales Price, DM Usage, DM Price :", a: "• Sales Volume = (Q_A - Q_B) * P_B\n• Sales Price = (P_A - P_B) * Q_A\n• DM Usage = Q_A * (u_B - u_A) * c_B\n• DM Price = Q_A * u_A * (c_B - c_A)\n(Idem DL : remplacer u par h et c par r)." },
+      { id: "fc_pm2_5", s: "perf", ref: "Leading vs Lagging", q: "Différence entre Leading et Lagging indicator :", a: "• Leading : opérationnel, actionnable AVANT la clôture (ex: taux de rebut, maintenance préventive, livraison à l'heure, CSAT).\n• Lagging : financier, constaté APRÈS coup (ex: CA, EBIT, ROI)." },
+      { id: "fc_pm2_6", s: "perf", ref: "Mini-Narratif EN (4 étapes)", q: "Template du Short Performance Narrative en fin d'exercice :", a: "1. Facts (above/below target)\n2. Figures (Actual vs Budget)\n3. Drivers (Volume vs Price/Usage/Rate)\n4. Action ('may indicate...', 1 action concrète)." },
+      { id: "fc_pm2_7", s: "perf", ref: "Mock Exam Q4 - Configurability", q: "Why does Configurability matter in budget elaboration?", a: "Configurability separates input assumptions/drivers (volumes, prices, unit usages, step thresholds) from calculation formulas. It lets managers update budgets (V1 -> V2, e.g. Big Blue Diving) and run 'what-if' simulations rapidly without rebuilding formulas." },
+      { id: "fc_pm2_8", s: "perf", ref: "Mock Exam Ex 5 - Little Spark Games", q: "Little Spark Games: why is KPI C (Distributor satisfaction) a LEADING indicator for Objective 1 (Increase sales)?", a: "Dissatisfied physical retailers (3.6 vs 4.2) will cut shelf space, POS visibility, and future reorders, which will hurt future physical sales. (Note: relative to KPI D on-time delivery, C is a lagging outcome.)" },
+      { id: "fc_pm2_9", s: "perf", ref: "Mock Exam Ex 3 - Navajo Interdependence", q: "Navajo Chocolate Bars: how do Volume, Price, and Efficiency variances interact?", a: "Cheaper chocolate (22 EUR/kg vs 25 EUR -> 2,268 F Price) may have lowered quality or increased scrap/waste (0.27 vs 0.25 kg/bar -> 1,400 U Efficiency). Also, producing 200 fewer bars gave a 1,250 F Volume saving on total cost." }
+    ],
+    mcqs: [
+      { id: "mcq_pm2_1", s: "perf", calc: true, ref: "Production Budget", q: "Budgeted Sales = 1,000 units, Desired Ending FG = 250 units, Beginning FG = 150 units. How many units must be produced?", opts: ["900 units", "1,100 units", "1,400 units", "1,250 units"], ans: 1, exp: "Prod = 1 000 + 250 - 150 = 1 100 unités." },
+      { id: "mcq_pm2_2", s: "perf", calc: true, ref: "Cash Budget - TTC & Depreciation", q: "Cash sales (excl. VAT) = 10,000 EUR (20% VAT) and monthly Depreciation = 2,000 EUR. What is the Cash Inflow / Outflow impact in the Cash Budget?", opts: ["+10,000 EUR inflow and -2,000 EUR outflow", "+12,000 EUR inflow and 0 EUR for depreciation", "+12,000 EUR inflow and -2,000 EUR outflow", "+10,000 EUR inflow and 0 EUR for depreciation"], ans: 1, exp: "Cash Budget = TTC (10 000 * 1,2 = 12 000 EUR) et exclut toujours les amortissements (0 EUR)." },
+      { id: "mcq_pm2_3", s: "perf", calc: true, ref: "DM Usage Variance", q: "Actual output Q_A = 100 units. Standard DM = 3 kg/unit at 5 EUR/kg. Actual DM used = 2.8 kg/unit. What is DM Usage Variance?", opts: ["100 EUR Favorable (F)", "100 EUR Unfavorable (U)", "140 EUR Favorable (F)", "140 EUR Unfavorable (U)"], ans: 0, exp: "100 * (3 - 2,8) * 5 = +100 EUR Favorable (F), car moins de matière consommée que le standard." },
+      { id: "mcq_pm2_4", s: "perf", calc: true, ref: "Sales Price Variance", q: "Actual volume Q_A = 500 units. Budgeted price P_B = 20 EUR, Actual price P_A = 18 EUR. What is Sales Price Variance?", opts: ["1,000 EUR Favorable (F)", "1,000 EUR Unfavorable (U)", "2,000 EUR Unfavorable (U)", "500 EUR Favorable (F)"], ans: 1, exp: "(P_A - P_B) * Q_A = (18 - 20) * 500 = -1 000 EUR -> 1 000 EUR Unfavorable (U)." },
+      { id: "mcq_pm2_5", s: "perf", calc: false, ref: "Leading vs Lagging", q: "Which of the following is a LEADING indicator?", opts: ["Annual Net Income", "Quarterly ROI", "Preventive maintenance hours completed this month", "Year-end EBIT margin"], ans: 2, exp: "La maintenance préventive est opérationnelle et actionnable en avance (leading), les autres sont des résultats financiers passés (lagging)." },
+      { id: "mcq_pm2_6", s: "perf", calc: false, ref: "Short Narrative", q: "In a short performance narrative at the end of a Perf Mgmt exercise, what 4 elements must be included?", opts: ["Only raw numbers", "Facts -> Figures (vs target) -> Drivers -> Cautious Action", "Static budget -> Depreciation -> Tax -> Cash", "Only favorable variances"], ans: 1, exp: "Méthode en 4 temps : Facts, Figures (Actual vs Target), Drivers (Price/Volume/Usage), Action." },
+      { id: "mcq_pm2_7", s: "perf", calc: false, ref: "Mock Exam Ex 4 - Configurability", q: "Why does configurability matter in budget elaboration?", opts: ["It removes the need for a sales forecast", "It separates input drivers/assumptions from formulas so budgets (e.g. V1 -> V2) and what-if scenarios update automatically", "It forces all costs to be purely fixed", "It replaces responsibility accounting"], ans: 1, exp: "Mock Exam Ex 4 : séparer les hypothèses/inducteurs des formules permet de générer V2 et des scénarios what-if sans reconstruire le modèle." },
+      { id: "mcq_pm2_8", s: "perf", calc: false, ref: "Mock Exam Ex 5 - Little Spark Games", q: "In Little Spark Games, distributor satisfaction (KPI C) fell to 3.6 vs 4.2 target while sales growth hit +12% vs +8%. Relative to Objective 1 (Increase sales), KPI C is:", opts: ["A lagging indicator", "A leading indicator warning of lower future physical reorders", "A discretionary cost", "Irrelevant to sales"], ans: 1, exp: "Mock Exam Ex 5 : des distributeurs mécontents réduiront l'espace rayon et les réassorts futurs -> KPI C est un leading indicator des ventes futures." },
+      { id: "mcq_pm2_9", s: "perf", calc: true, ref: "Mock Exam Ex 3 - Navajo", q: "Navajo budgeted 750 kg at 25 EUR/kg for 3,000 bars (0.25 kg/bar). Actual: 756 kg for 2,800 bars at 22 EUR/kg. What is the Efficiency (Usage) variance?", opts: ["1,400 EUR Favorable", "1,400 EUR Unfavorable", "2,268 EUR Favorable", "1,250 EUR Favorable"], ans: 1, exp: "Mock Exam Ex 3 : 2 800 * (0,25 - 0,27) * 25 = (700 - 756) * 25 = 1 400 EUR Unfavorable (56 kg consommés en trop)." }
+    ]
+  }
+};
+
+const VIDEOS_CATALOG = {
+  fin_ifrs_inv: { id: "fin_ifrs_inv", s: "finance", title: "IFRS vs US GAAP - Inventory (LIFO & Write-Downs)", ch: "Farhat / Edspira", note: "LIFO interdit en IFRS ; reprise de dépréciation autorisée en IFRS", url: "https://www.youtube.com/results?search_query=Farhat+IFRS+vs+US+GAAP+inventory+LIFO+reversal" },
+  fin_fx: { id: "fin_fx", s: "finance", title: "Foreign Currency Transactions (Spot, Year-End, Settlement)", ch: "Farhat / Edspira", note: "Cours spot, clôture 31/12 (+ règle French GAAP 476/477/1515)", url: "https://www.youtube.com/results?search_query=Edspira+foreign+currency+transactions+journal+entries" },
+  fin_conso: { id: "fin_conso", s: "finance", title: "Consolidation - Full Consolidation, Goodwill & NCI", ch: "Edspira / Farhat", note: "% contrôle vs % intérêt, Capital mère seul, NCI", url: "https://www.youtube.com/results?search_query=Edspira+consolidated+financial+statements+non+controlling+interest+goodwill" },
+  fin_vat: { id: "fin_vat", s: "finance", title: "VAT (Value Added Tax) Accounting Mechanics", ch: "Accounting Stuff", note: "TVA collectée vs déductible, ÷ 1,2 TTC->HT", url: "https://www.youtube.com/results?search_query=Accounting+Stuff+VAT+accounting+journal+entries+explained" },
+  fin_ratios: { id: "fin_ratios", s: "finance", title: "Financial Ratios - DuPont Analysis & DSO/ROA/ROE", ch: "Accounting Stuff / Edspira", note: "DSO, ROA (Avg Assets), ROE = ROS x Asset Turnover x Leverage", url: "https://www.youtube.com/results?search_query=Edspira+DuPont+analysis+ROE+cash+conversion+cycle" },
+  fom_line: { id: "fom_line", s: "fom", title: "Assembly-Line Balancing (Cycle Time, N_min, Efficiency)", ch: "Joshua Emmanuel", note: "C = Avail / Req, arrondir N_min au supérieur", url: "https://www.youtube.com/results?search_query=Joshua+Emmanuel+assembly+line+balancing+cycle+time+efficiency" },
+  fom_queue: { id: "fom_queue", s: "fom", title: "Queuing Theory (M/M/1, M/D/1) & Little's Law", ch: "Joshua Emmanuel", note: "L_q, W_q, M/D/1 divise L_q et W_q par 2", url: "https://www.youtube.com/results?search_query=Joshua+Emmanuel+M%2FM%2F1+queuing+theory+Little%27s+law" },
+  fom_eoq: { id: "fom_eoq", s: "fom", title: "Inventory - EOQ (Q* = sqrt(2AD/h))", ch: "Joshua Emmanuel", note: "h = r * C et mêmes unités de temps", url: "https://www.youtube.com/results?search_query=Joshua+Emmanuel+EOQ+EPQ+quantity+discounts+inventory" },
+  fom_rop: { id: "fom_rop", s: "fom", title: "Reorder Point (ROP), Safety Stock & Newsvendor", ch: "Joshua Emmanuel", note: "ROP = d*L + Z*sigma*sqrt(L) et Critical Ratio", url: "https://www.youtube.com/results?search_query=Joshua+Emmanuel+reorder+point+safety+stock+normal+distribution" },
+  pm_centers: { id: "pm_centers", s: "perf", title: "Responsibility Centers, Segmented P&L & ROI", ch: "Edspira", note: "Traceable vs Common Fixed Costs, ROI = EBIT / Avg Assets", url: "https://www.youtube.com/results?search_query=Edspira+segmented+income+statement+responsibility+centers+ROI" },
+  pm_cvp: { id: "pm_cvp", s: "perf", title: "High-Low Method & Break-Even (CVP)", ch: "Edspira", note: "v = dCost/dVol, BEP unités/EUR", url: "https://www.youtube.com/results?search_query=Edspira+high+low+method+break+even+point+cost+plus+pricing" },
+  pm_budget: { id: "pm_budget", s: "perf", title: "Master Budget & Cash Budget (No Depreciation)", ch: "Edspira / Farhat", note: "Cash Budget en TTC, TVA(M) payée en M+1, 0 amortissement", url: "https://www.youtube.com/results?search_query=Edspira+cash+budget+managerial+accounting+example" },
+  pm_var: { id: "pm_var", s: "perf", title: "Flexible Budget & DM/DL Variance Analysis (F/U)", ch: "Edspira / Farhat", note: "Formules Price/Usage/Rate/Efficiency + signes F vs U", url: "https://www.youtube.com/results?search_query=Edspira+direct+materials+direct+labor+variances+favorable+unfavorable" }
+};
+
+const DAILY_PROGRAM = [
+  {
+    date: "2026-12-07", label: "Lun 7 Déc (J-10)", badge: "SOCLE FINANCE 1 • IFRS & DEVISES",
+    title: "Finance : IFRS vs US GAAP & Devises (476/477/1515)",
+    summary: "Apprendre les 4 différences IFRS/US GAAP et le réflexe French GAAP sur les pertes/gains latents de change.",
+    skip: "Ricardo (1817), The Triad, Big Bang 1986, modèles culturels Nobes/Gray, Leases ASC 842 détaillés.",
+    packs: [{ key: "fin_core_1", mcqCap: 6, fcCap: 5 }],
+    videos: ["fin_ifrs_inv", "fin_fx"],
+    paperTasks: [
+      {
+        text: "Écrire de mémoire les 3 règles IFRS vs US GAAP (Stocks, R&D, Provisions)",
+        href: "06_FORMULAIRE_ET_FICHES_FLASH.html", btn: "Ouvrir Formulaire ↗",
+        exo: {
+          enonce: "Sans regarder le cours, réponds sur papier aux 3 questions suivantes (comparatif IFRS vs US GAAP) :",
+          questions: [
+            "Stocks : où le LIFO est-il autorisé, et où la reprise de dépréciation est-elle autorisée ?",
+            "R&D : comment sont traités la Recherche et le Développement en IFRS vs US GAAP ?",
+            "Provisions (fourchette équiprobable de 100k à 300k) : quel montant enregistre-t-on en IFRS vs US GAAP ?"
+          ],
+          solution: [
+            "Stocks : IFRS = LIFO interdit, reprise de dépréciation autorisée. US GAAP = LIFO autorisé, reprise interdite.",
+            "R&D : IFRS = Recherche en charge, Développement qualifié capitalisé. US GAAP = Toute R&D en charges.",
+            "Provisions : IFRS = Midpoint (200k). US GAAP = Minimum (100k)."
+          ]
+        }
+      },
+      {
+        text: "Faire l'exercice Korean Purchase (476 / 1515 / 477, contre-passation) sur papier",
+        href: "03_Finance_Comptabilite_Fiscalite.html", btn: "Ouvrir Finance ↗",
+        exo: {
+          enonce: "Achat de marchandises en Corée pour 649 350 649 WON le 3 décembre N. Paiement le 31 janvier N+1.\nCours : 3 déc. (1 WON = 0,00077 EUR) | 31 déc. (1 WON = 0,00088 EUR) | 31 janv. N+1 (1 EUR = 1 410,67 WON).",
+          questions: [
+            "Calculer la dette initiale au 3 décembre N en EUR.",
+            "Calculer la valeur de la dette à la clôture du 31 décembre N en EUR.",
+            "Calculer l'écart de conversion au 31/12 : est-ce une perte ou un gain latent ? Quel compte utiliser (476 ou 477) ?",
+            "Faut-il enregistrer une provision en French GAAP ? Donner l'écriture et l'impact sur le résultat N.",
+            "Quel est le montant réellement payé en EUR le 31 janvier N+1 (après contre-passation du 01/01) ?",
+            "Calculer le gain ou la perte de change réel (766/666), la reprise de provision (1515), et l'impact total sur le P&L de N+1."
+          ],
+          solution: [
+            "Dette initiale (3/12) : 649 350 649 x 0,00077 = 500 000,00 EUR.",
+            "Dette au 31/12 : 649 350 649 x 0,00088 = 571 428,57 EUR.",
+            "Écart = 571 428,57 - 500 000 = +71 428,57 EUR. La dette augmente -> Perte latente -> Compte 476 (Écart de conversion Actif).",
+            "OUI, provision obligatoire : Dr 686500 / Cr 1515 pour 71 428,57 EUR. Impact P&L N = -71 428,57 EUR.",
+            "Paiement le 31/01/N+1 : 649 350 649 / 1 410,67 = 460 313,64 EUR.",
+            "Gain réel (766) = 500 000 - 460 313,64 = +39 686,36 EUR + Reprise provision (Dr 1515 / Cr 786500) = +71 428,57 EUR -> Impact P&L N+1 = +111 114,93 EUR."
+          ]
+        }
+      }
+    ]
+  },
+  {
+    date: "2026-12-08", label: "Mar 8 Déc (J-9)", badge: "SOCLE FOM 1 • PROCESS & FILES",
+    title: "FOM : Line Balancing, Capacity, Little & M/M/1",
+    summary: "Maîtriser les calculs rapides (formules fournies le jour J) : C, N_min arrondi sup, Utilization/Efficiency, Little, M/M/1 et M/D/1 (÷ 2).",
+    skip: "TOC détaillé, files multi-serveurs M/M/c.",
+    packs: [{ key: "fom_core_1", mcqCap: 6, fcCap: 5 }],
+    videos: ["fom_line", "fom_queue"],
+    paperTasks: [
+      {
+        text: "Faire 3 calculs rapides sur papier : Line Balancing, Little, M/M/1 + M/D/1",
+        href: "04_FOM_Operations_Management.html", btn: "Ouvrir FOM ↗",
+        exo: {
+          enonce: "(A) Line Balancing : 420 min disponibles/jour, demande = 60 unités/jour, somme des tâches = 25 min.\n(B) Loi de Little : 15 clients/heure entrent et restent en moyenne 12 min.\n(C) File d'attente : lambda = 8 clients/heure, mu = 10 clients/heure.",
+          questions: [
+            "(A) Calculer le Cycle Time C et le nombre minimum de postes N_min.",
+            "(B) Calculer le nombre moyen de clients dans le système L.",
+            "(C) En M/M/1 : calculer rho, L_q et W_q (en heures et minutes).",
+            "(C) En M/D/1 (temps de service constant) : que deviennent L_q et W_q ?"
+          ],
+          solution: [
+            "C = 420 / 60 = 7 min/unité. N_min = arrondi sup de (25 / 7) = arrondi sup(3,57) = 4 postes.",
+            "Convertir 12 min = 0,20 h. L = lambda x W = 15 x 0,20 = 3 clients.",
+            "M/M/1 : rho = 8/10 = 0,80. L_q = 8^2 / (10 x (10 - 8)) = 64 / 20 = 3,2 clients. W_q = 3,2 / 8 = 0,40 h = 24 min.",
+            "M/D/1 : on divise par 2 -> L_q = 1,6 clients et W_q = 12 min."
+          ]
+        }
+      }
+    ]
+  },
+  {
+    date: "2026-12-09", label: "Mer 9 Déc (J-8)", badge: "SOCLE FINANCE 2 • CONSO & TVA",
+    title: "Finance : Consolidation (base) & TVA France",
+    summary: "Distinguer % contrôle vs % intérêt, Capital mère seul, Réserves consolidées, et calculer la TVA (÷ 1,2 TTC->HT).",
+    skip: "Goodwill complexe, sous-consolidations en cascade, régimes de TVA intra-UE complexes.",
+    packs: [{ key: "fin_core_2", mcqCap: 6, fcCap: 5 }],
+    videos: ["fin_conso", "fin_vat"],
+    paperTasks: [
+      {
+        text: "Faire l'exercice Consolidation (H détient 45 % de B) sur papier",
+        href: "03_Finance_Comptabilite_Fiscalite.html", btn: "Ouvrir Finance ↗",
+        exo: {
+          enonce: "En kEUR : Société Mère H (Capital = 3, Reserves = 6,5, Profit = 1,5, Equity B = 2). Filiale B (Capital = 4,4, Reserves = 1,4, Profit = 1,7). H détient x = 45 % du capital de B.",
+          questions: [
+            "Quelle méthode s'applique si : (1) contrôle conjoint 45/45/10 ? (2) un tiers a 55 % ? (3) H nomme la majorité des dirigeants ?",
+            "Calculer le Capital consolidé (Group Capital).",
+            "Calculer les Réserves consolidées (Group Reserves).",
+            "Calculer le Group Profit et les Intérêts Minoritaires (NCI) en intégration globale (55 % des capitaux propres de B = 4,4 + 1,4 + 1,7 = 7,5)."
+          ],
+          solution: [
+            "(1) Intégration proportionnelle (45 %) ; (2) Mise en équivalence (Equity Method) ; (3) Intégration globale (Full Consolidation).",
+            "Group Capital = 3,00 kEUR (capital de H uniquement).",
+            "Group Reserves = 6,5 + 45 % x (4,4 + 1,4) - 2 = 6,5 + 2,61 - 2 = 7,11 kEUR.",
+            "Group Profit = 1,5 + 45 % x 1,7 = 2,265 kEUR. NCI = 55 % x 7,5 = 4,125 kEUR."
+          ]
+        }
+      },
+      {
+        text: "Faire l'exercice Calculate VAT (TVA 20 %, biens vs services) sur papier",
+        href: "03_Finance_Comptabilite_Fiscalite.html", btn: "Ouvrir Finance ↗",
+        exo: {
+          enonce: "TVA = 20 % (montants en kEUR) :\n1. Vente biens à crédit : 400 HT\n2. Vente service à crédit : 100 HT\n3. Encaissement service : 24 TTC\n4. Achat matériel indus. à crédit : 100 HT\n5. Achat biens à crédit : 200 HT\n6. Achat service à crédit : 20 HT (sans option) et 5 HT (option débits)\n7. Décaissement service : 60 TTC",
+          questions: [
+            "Pour chaque opération, calculer la TVA et indiquer si elle va en Collectée normale, Déductible normale, ou compte temporaire.",
+            "Calculer le total TVA Collectée normale et le total TVA Déductible normale.",
+            "Calculer le solde de TVA : est-ce une dette (Passif) ou un crédit (Actif) ?"
+          ],
+          solution: [
+            "Collectée normale : (1) 80 + (3) 24/1,2 x 0,2 = 4 -> 84 kEUR. (Op. 2 = 20 en Collectée temporaire).",
+            "Déductible normale : (4) 20 + (5) 40 + (6b option débits) 1 + (7) 60/1,2 x 0,2 = 10 -> 71 kEUR. (Op. 6a = 4 en Déductible temporaire).",
+            "Solde = 84 - 71 = +13 kEUR > 0 -> Passif (TVA à décaisser / Fiscal liability)."
+          ]
+        }
+      }
+    ]
+  },
+  {
+    date: "2026-12-10", label: "Jeu 10 Déc (J-7)", badge: "SOCLE PERF MGMT 1 • CENTRES & CVP",
+    title: "Perf Mgmt : 5 Centres, Segmented P&L, ROI, High-Low & BEP",
+    summary: "Connaître par coeur les formules de base (Segment Margin, ROI, High-Low, Break-Even) pour l'examen closed book.",
+    skip: "Absorption Cost-Plus Pricing complexe, spirale de prix.",
+    packs: [{ key: "pm_core_1", mcqCap: 6, fcCap: 5 }],
+    videos: ["pm_centers", "pm_cvp"],
+    paperTasks: [
+      { text: "Écrire de mémoire : Segmented P&L, ROI, High-Low (v et F) et Break-Even (unités & EUR)", href: "06_FORMULAIRE_ET_FICHES_FLASH.html", btn: "Ouvrir Formulaire ↗" },
+      {
+        text: "Faire l'exercice Segmented P&L + ROI + High-Low + Break-Even sur papier",
+        href: "05_Performance_Management.html", btn: "Ouvrir Perf Mgmt ↗",
+        exo: {
+          enonce: "(A) Division : Sales = 400k, Variable Costs = 240k, Traceable Fixed = 70k, Common Fixed = 40k, Avg Operating Assets = 500k.\n(B) High-Low : 600 h = 9 000 EUR | 200 h = 5 000 EUR.\n(C) CVP : Prix = 40 EUR, Coût var = 24 EUR, Coûts fixes = 80 000 EUR.",
+          questions: [
+            "(A) Calculer Contribution Margin, Segment Margin, EBIT et ROI (sur Segment Margin = 90k).",
+            "(B) Trouver le coût variable unitaire v et le coût fixe F par la méthode High-Low.",
+            "(C) Calculer le Break-Even Point en unités et en EUR."
+          ],
+          solution: [
+            "CM = 400k - 240k = 160k. Segment Margin = 160k - 70k = 90k. EBIT = 90k - 40k = 50k. ROI (division) = 90k / 500k = 18 %.",
+            "v = (9 000 - 5 000) / (600 - 200) = 4 000 / 400 = 10 EUR/h. F = 9 000 - (10 x 600) = 3 000 EUR.",
+            "UCM = 40 - 24 = 16 EUR (CM Ratio = 16/40 = 40 %). BEP (u) = 80 000 / 16 = 5 000 unités. BEP (EUR) = 80 000 / 0,40 = 200 000 EUR."
+          ]
+        }
+      }
+    ]
+  },
+  {
+    date: "2026-12-11", label: "Ven 11 Déc (J-6)", badge: "SOCLE FINANCE 3 • IS & 5 RATIOS",
+    title: "Finance : IS France (476/477/Prov) & 5 Ratios par coeur",
+    summary: "Verrouiller le tableau IS (476 -, 477 +, Prov N +, Prov N-1 -) et apprendre par coeur les 5 ratios (GM%, ROA, ROE, DSO, DuPont).",
+    skip: "Pillar Two (IIR/UTPR/DMTT), Transfer Pricing avancé, formule MNI.",
+    packs: [{ key: "fin_core_3", mcqCap: 6, fcCap: 5 }],
+    videos: ["fin_ratios"],
+    paperTasks: [
+      {
+        text: "Faire l'exercice Corporate Tax (IS France : 476/477/Prov + amendes + dividendes) sur papier",
+        href: "03_Finance_Comptabilite_Fiscalite.html", btn: "Ouvrir Finance ↗",
+        exo: {
+          enonce: "Résultat comptable = 200 000 EUR. Éléments de l'année :\n- Amendes fiscales : 3 000 EUR\n- Dividendes reçus d'une filiale : 20 000 EUR (régime mère-fille, 95 % exonérés)\n- Écart de conversion Actif (476) N : 2 000 EUR | Passif (477) N : 5 000 EUR\n- Provision change N : 2 000 EUR | Reprise provision change N-1 : 4 000 EUR\nTaux normal IS = 25 %.",
+          questions: [
+            "Classer chaque élément en Réintégration (+) ou Déduction (-).",
+            "Calculer le Résultat Fiscal.",
+            "Calculer l'IS dû à 25 %."
+          ],
+          solution: [
+            "Réintégrations (+) : Amendes (+3 000) + 477 N (+5 000) + Prov N (+2 000) = +10 000 EUR. Déductions (-) : Dividendes 95% (-19 000) + 476 N (-2 000) + Prov N-1 (-4 000) = -25 000 EUR.",
+            "Résultat Fiscal = 200 000 + 10 000 - 25 000 = 185 000 EUR.",
+            "IS à 25 % = 185 000 x 0,25 = 46 250 EUR."
+          ]
+        }
+      },
+      {
+        text: "Écrire et calculer de mémoire les 5 ratios (GM%, DSO, ROA, ROE, DuPont)",
+        href: "06_FORMULAIRE_ET_FICHES_FLASH.html", btn: "Ouvrir Formulaire ↗",
+        exo: {
+          enonce: "Sales = 500k, COGS = 300k, Net Income = 50k, Avg AR = 50k, Assets N-1 = 350k, Assets N = 450k, Avg Equity = 200k.",
+          questions: [
+            "Calculer Gross Margin %.",
+            "Calculer DSO (en jours, base 365).",
+            "Calculer ROA (avec Avg Assets).",
+            "Calculer ROE.",
+            "Vérifier ROE via les 3 facteurs de DuPont (ROS x Asset Turnover x Leverage)."
+          ],
+          solution: [
+            "GM% = (500 - 300) / 500 = 40 %.",
+            "DSO = (50 / 500) x 365 = 36,5 jours.",
+            "Avg Assets = (350 + 450) / 2 = 400k. ROA = 50 / 400 = 12,5 %.",
+            "ROE = 50 / 200 = 25 %.",
+            "DuPont : ROS (50/500 = 10 %) x Asset Turnover (500/400 = 1,25) x Leverage (400/200 = 2) = 25 %."
+          ]
+        }
+      }
+    ]
+  },
+  {
+    date: "2026-12-12", label: "Sam 12 Déc (J-5)", badge: "SOCLE FOM 2 • STOCKS, MRP & LP",
+    title: "FOM : SES, EOQ, ROP, Newsvendor, MRP & Shadow Price",
+    summary: "Maîtriser les questions les plus fréquentes de FOM (formules fournies) en évitant les 4 pièges classiques (h=r*C, Z<0, < SS, slack>0).",
+    skip: "Décomposition saisonnière multiplicative, Holt à 3 équations, EPQ, Quantity Discounts longs, Periodic (T,S).",
+    packs: [{ key: "fom_core_2", mcqCap: 6, fcCap: 6 }],
+    videos: ["fom_eoq", "fom_rop"],
+    paperTasks: [
+      {
+        text: "Résoudre 1 SES, 1 EOQ, 1 ROP et 1 Newsvendor CR sur papier",
+        href: "04_FOM_Operations_Management.html", btn: "Ouvrir FOM ↗",
+        exo: {
+          enonce: "(A) SES : F_t = 200, A_t = 240, alpha = 0,25.\n(B) EOQ : D = 2 000/an, A = 40 EUR, C = 20 EUR, r = 20 %/an.\n(C) ROP : d = 30/j, sigma_d = 4, L = 9 j, Z = 1,65.\n(D) Newsvendor : Prix P = 30 EUR, Coût C = 20 EUR, Salvage = 5 EUR.",
+          questions: [
+            "(A) Calculer F_{t+1}.",
+            "(B) Calculer h puis EOQ (Q*).",
+            "(C) Calculer le point de commande ROP.",
+            "(D) Calculer CR et indiquer le signe de Z."
+          ],
+          solution: [
+            "F_{t+1} = 200 + 0,25 x (240 - 200) = 210.",
+            "h = 0,20 x 20 = 4 EUR/an. Q* = sqrt(2 x 40 x 2 000 / 4) = sqrt(40 000) = 200 unités.",
+            "ROP = 30 x 9 + 1,65 x 4 x sqrt(9) = 270 + 19,8 = 289,8 unités.",
+            "c_s = 30 - 20 = 10 ; c_o = 20 - 5 = 15 ; CR = 10 / 25 = 0,40 (< 0,50 -> Z est NÉGATIF)."
+          ]
+        }
+      }
+    ]
+  },
+  {
+    date: "2026-12-13", label: "Dim 13 Déc (J-4)", badge: "SOCLE PERF MGMT 2 • BUDGETS & ÉCARTS",
+    title: "Perf Mgmt : Budgets, Écarts F/U, Leading/Lagging & Narratif",
+    summary: "Verrouiller Production Budget, Cash Budget (TTC, 0 amortissement), les 4 écarts de base et le mini-narratif EN en 4 étapes.",
+    skip: "WAUC (CUMP), annuité constante d'emprunt, Absorption vs Variable détaillé.",
+    packs: [{ key: "pm_core_2", mcqCap: 9, fcCap: 9 }],
+    videos: ["pm_budget", "pm_var"],
+    paperTasks: [
+      {
+        text: "Faire 1 calcul d'écarts (Sales Vol/Price + DM Usage/Price) + 1 mini-narratif EN",
+        href: "05_Performance_Management.html", btn: "Ouvrir Perf Mgmt ↗",
+        exo: {
+          enonce: "Budget : Q_B = 1 000 u, Prix P_B = 50 EUR, Standard DM = 2 kg/u à 4 EUR/kg.\nRéel : Q_A = 1 100 u, Prix P_A = 48 EUR, DM réel = 2,2 kg/u à 3,80 EUR/kg.",
+          questions: [
+            "Calculer Sales Volume Variance et Sales Price Variance (avec F ou U).",
+            "Calculer DM Usage Variance et DM Price Variance (avec F ou U).",
+            "Rédiger un mini-narratif en anglais en 4 étapes (Facts, Figures, Drivers, Action)."
+          ],
+          solution: [
+            "Sales Vol = (1 100 - 1 000) x 50 = +5 000 EUR (F). Sales Price = (48 - 50) x 1 100 = -2 200 EUR -> 2 200 EUR (U).",
+            "DM Usage = 1 100 x (2 - 2,2) x 4 = -880 EUR -> 880 EUR (U). DM Price = 1 100 x 2,2 x (4 - 3,80) = +484 EUR (F).",
+            "Facts: Sales revenue beat static budget, but DM efficiency worsened. Figures: Sales +2,800 EUR net (+5,000 F vol / -2,200 U price); DM -396 EUR net (-880 U usage / +484 F price). Drivers: Lower price boosted volume, while cheaper raw material may have caused extra scrap. Action: Audit material quality before keeping the new supplier."
+          ]
+        }
+      },
+      { text: "Relire la règle Cash Budget (TTC, TVA M+1, jamais de Depreciation)", href: "06_FORMULAIRE_ET_FICHES_FLASH.html", btn: "Ouvrir Formulaire ↗" }
+    ]
+  },
+  {
+    date: "2026-12-14", label: "Lun 14 Déc (J-3)", badge: "ENTRAÎNEMENT • FOM SOCLE VITAL",
+    title: "Mini-Entraînement FOM (Calculs de base chronométrés)",
+    summary: "Consolidation uniquement sur les bases FOM (Line Balancing, Little, M/M/1, SES, EOQ, ROP, MRP, Shadow Price).",
+    skip: "Tout exercice hors-socle (Holt, Seasonal, EPQ, Discounts complexes).",
+    packs: [{ key: "fom_core_1", mcqCap: 4, fcCap: 3 }, { key: "fom_core_2", mcqCap: 4, fcCap: 3 }],
+    videos: [],
+    paperTasks: [
+      { text: "Faire 8 calculs de base FOM en 40 min avec calculatrice mémoire OFF et feuille de formules", href: "04_FOM_Operations_Management.html", btn: "Ouvrir FOM ↗" }
+    ]
+  },
+  {
+    date: "2026-12-15", label: "Mar 15 Déc (J-2)", badge: "ENTRAÎNEMENT • PERF MGMT SOCLE",
+    title: "Mini-Entraînement Perf Mgmt (Closed Book)",
+    summary: "Réciter les formules vitales de Perf Mgmt sans support et rédiger 2 mini-narratifs EN propres.",
+    skip: "WAUC, annuité emprunt, Cost-Plus avancé.",
+    packs: [{ key: "pm_core_1", mcqCap: 4, fcCap: 3 }, { key: "pm_core_2", mcqCap: 5, fcCap: 5 }],
+    videos: [],
+    paperTasks: [
+      { text: "Faire le Mock Exam officiel BBA3 (Big Blue Diving, Rick, Navajo, Q4, Little Spark Games) sur papier — corrigé complet dans 05_Performance_Management", href: "05_Performance_Management.html", btn: "Ouvrir Mock Exam ↗" },
+      { text: "Réciter par écrit : Segmented P&L, ROI, High-Low, BEP, Prod Budget, 4 écarts F/U", href: "06_FORMULAIRE_ET_FICHES_FLASH.html", btn: "Ouvrir Formulaire ↗" },
+      { text: "Rédiger 2 mini-narratifs EN (Facts -> Figures -> Drivers -> Action) sur papier", href: "05_Performance_Management.html", btn: "Ouvrir Perf Mgmt ↗" }
+    ]
+  },
+  {
+    date: "2026-12-16", label: "Mer 16 Déc (J-1)", badge: "VEILLE J-1 • FOM & PERF MGMT",
+    title: "Veille légère : Top Pièges FOM & Perf Mgmt",
+    summary: "Relecture calme des pièges sûrs (M/D/1 ÷2, < SS, Shadow Price=0, Cash Budget TTC 0 amortissement, F vs U).",
+    skip: "Ne rien apprendre de nouveau aujourd'hui : consolider le socle et dormir 8h.",
+    packs: [{ key: "fom_core_1", mcqCap: 2, fcCap: 2 }, { key: "fom_core_2", mcqCap: 2, fcCap: 2 }, { key: "pm_core_2", mcqCap: 2, fcCap: 2 }],
+    videos: [],
+    paperTasks: [
+      { text: "Relire 1 fois les formules Perf Mgmt + préparer calculatrice mode examen et stylos", href: "06_FORMULAIRE_ET_FICHES_FLASH.html", btn: "Ouvrir Formulaire ↗" }
+    ]
+  },
+  {
+    date: "2026-12-17", label: "Jeu 17 Déc (JOUR J)", badge: "JOUR J FOM & PERF • SOIR FINANCE",
+    title: "Partiels FOM & Perf Mgmt + Soirée Verrouillage Finance",
+    summary: "Après les épreuves FOM & Perf : 1h30 calme pour verrouiller le socle Finance (IFRS/US GAAP, 476/477/1515, Conso, TVA, IS, 5 ratios).",
+    skip: "Pillar Two, MNI, Nobes/Gray, Goodwill avancé.",
+    packs: [{ key: "fin_core_1", mcqCap: 3, fcCap: 2 }, { key: "fin_core_2", mcqCap: 3, fcCap: 2 }, { key: "fin_core_3", mcqCap: 2, fcCap: 2 }],
+    videos: [],
+    paperTasks: [
+      { text: "Réécrire de mémoire les 5 ratios/DuPont + tableau IS (476 - / 477 + / Prov N + / Prov N-1 -)", href: "06_FORMULAIRE_ET_FICHES_FLASH.html", btn: "Ouvrir Formulaire ↗" },
+      { text: "Relire le tableau IFRS vs US GAAP et les écritures 476/477/1515", href: "03_Finance_Comptabilite_Fiscalite.html", btn: "Ouvrir Finance ↗" }
+    ]
+  },
+  {
+    date: "2026-12-18", label: "Ven 18 Déc (JOUR J)", badge: "JOUR J • FINANCE, ACCOUNTING & TAX",
+    title: "Échauffement express Finance (15 min avant l'épreuve)",
+    summary: "Rappel rapide des 5 ratios, TVA ÷ 1,2, IS et 476/477/1515. Sur la copie : toujours écrire la formule littérale et les étapes.",
+    skip: "Tout détail secondaire.",
+    packs: [{ key: "fin_core_1", mcqCap: 2, fcCap: 2 }, { key: "fin_core_2", mcqCap: 2, fcCap: 1 }, { key: "fin_core_3", mcqCap: 2, fcCap: 2 }],
+    videos: [],
+    paperTasks: [
+      { text: "Dernier coup d'oeil sur les 5 ratios et le signe de 476/477/Prov N/N-1", href: "06_FORMULAIRE_ET_FICHES_FLASH.html", btn: "Ouvrir Formulaire ↗" }
+    ]
+  }
+];
+
+const STORAGE_KEY = "daily_coach_core12_v1";
+
+function getStorage() {
+  return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{"days":{}}');
+}
+function saveStorage(data) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+}
+function getDayData(dateStr) {
+  const store = getStorage();
+  if (!store.days[dateStr]) {
+    store.days[dateStr] = { tasks: {}, videos: {}, fc: {}, mcq: {} };
+    saveStorage(store);
+  }
+  return store.days[dateStr];
+}
+function updateDayData(dateStr, updater) {
+  const store = getStorage();
+  if (!store.days[dateStr]) store.days[dateStr] = { tasks: {}, videos: {}, fc: {}, mcq: {} };
+  updater(store.days[dateStr]);
+  saveStorage(store);
+}
+
+function localTodayStr() {
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
+
+function getInitialDate() {
+  const t = localTodayStr();
+  const found = DAILY_PROGRAM.find(p => p.date === t);
+  if (found) return found.date;
+  if (t < DAILY_PROGRAM[0].date) return DAILY_PROGRAM[0].date;
+  return DAILY_PROGRAM[DAILY_PROGRAM.length - 1].date;
+}
+
+function buildBaseSessionForDay(prog) {
+  const seenMcq = {};
+  const seenFc = {};
+  const mcqs = [];
+  const fcs = [];
+
+  (prog.packs || []).forEach(pk => {
+    const pack = CORE_11_12[pk.key];
+    if (!pack) return;
+    pack.mcqs.slice(0, pk.mcqCap).forEach(m => {
+      if (!seenMcq[m.id]) { seenMcq[m.id] = true; mcqs.push({ item: m, carry: false }); }
+    });
+    pack.fcs.slice(0, pk.fcCap).forEach(c => {
+      if (!seenFc[c.id]) { seenFc[c.id] = true; fcs.push({ item: c, carry: false }); }
+    });
+  });
+
+  const videos = (prog.videos || []).map(vid => ({ item: VIDEOS_CATALOG[vid], carry: false })).filter(x => x.item);
+  return { mcqs, fcs, videos };
+}
+
+function computeCarryFromYesterday(dayIdx) {
+  if (dayIdx <= 0) return { hasPrev: false, prevProg: null, prevStats: null, mcqs: [], fcs: [], videos: [] };
+  const prevProg = DAILY_PROGRAM[dayIdx - 1];
+  const store = getStorage();
+  const prevSaved = store.days[prevProg.date];
+  if (!prevSaved) {
+    return { hasPrev: true, prevEmpty: true, prevProg, prevStats: null, mcqs: [], fcs: [], videos: [] };
+  }
+
+  const prevBase = buildBaseSessionForDay(prevProg);
+  const carryMcqs = [];
+  const carryFcs = [];
+  const carryVideos = [];
+
+  prevBase.mcqs.forEach(({ item }) => {
+    const rec = (prevSaved.mcq || {})[item.id];
+    if (!rec || !rec.correct || rec.unsure) {
+      carryMcqs.push({ item, carry: true, reason: !rec ? "non fait" : (rec.correct ? "feeling (chance)" : "erreur") });
+    }
+  });
+
+  prevBase.fcs.forEach(({ item }) => {
+    const st = (prevSaved.fc || {})[item.id];
+    if (st !== "known") {
+      carryFcs.push({ item, carry: true });
+    }
+  });
+
+  prevBase.videos.forEach(({ item }) => {
+    if (!(prevSaved.videos || {})[item.id]) {
+      carryVideos.push({ item, carry: true });
+    }
+  });
+
+  const prevStats = computeScoreStats(prevProg, prevBase.mcqs, prevBase.fcs, prevBase.videos, prevSaved);
+  return {
+    hasPrev: true, prevEmpty: false, prevProg, prevStats,
+    mcqs: carryMcqs.slice(0, 10),
+    fcs: carryFcs.slice(0, 8),
+    videos: carryVideos
+  };
+}
+
+function computeScoreStats(prog, mcqs, fcs, videos, saved) {
+  const mcqMap = saved.mcq || {};
+  let sureOk = 0, feelOk = 0, feelErr = 0, sureErr = 0, mcqPts = 0;
+  mcqs.forEach(({ item }) => {
+    const r = mcqMap[item.id];
+    if (!r) return;
+    if (r.correct && !r.unsure) { sureOk++; mcqPts += 1.0; }
+    else if (r.correct && r.unsure) { feelOk++; mcqPts += 0.5; }
+    else if (!r.correct && r.unsure) { feelErr++; }
+    else { sureErr++; }
+  });
+  const mcqDone = sureOk + feelOk + feelErr + sureErr;
+  const mcqRatio = mcqs.length ? (mcqPts / mcqs.length) : 1;
+
+  const fcMap = saved.fc || {};
+  const fcKnown = fcs.filter(({ item }) => fcMap[item.id] === "known").length;
+  const fcRatio = fcs.length ? (fcKnown / fcs.length) : 1;
+
+  const vidMap = saved.videos || {};
+  const vidDone = videos.filter(({ item }) => !!vidMap[item.id]).length;
+  const vidRatio = videos.length ? (vidDone / videos.length) : 1;
+
+  const taskMap = saved.tasks || {};
+  const tasks = prog.paperTasks || [];
+  const taskDone = tasks.filter((_, i) => !!taskMap[i]).length;
+  const taskRatio = tasks.length ? (taskDone / tasks.length) : 1;
+
+  const score20 = Math.round(((mcqRatio * 0.50) + (fcRatio * 0.25) + (vidRatio * 0.15) + (taskRatio * 0.10)) * 200) / 10;
+  return {
+    score20, sureOk, feelOk, feelErr, sureErr, mcqDone, mcqTotal: mcqs.length,
+    fcKnown, fcTotal: fcs.length, vidDone, vidTotal: videos.length, taskDone, taskTotal: tasks.length
+  };
+}
+
+let activeDate = getInitialDate();
+let activeSession = null;
+let fcIdx = 0;
+let qIdx = 0;
+let qOnlyPending = false;
+
+function buildActiveSession() {
+  const dayIdx = DAILY_PROGRAM.findIndex(p => p.date === activeDate);
+  const prog = DAILY_PROGRAM[dayIdx];
+  const base = buildBaseSessionForDay(prog);
+  const carry = computeCarryFromYesterday(dayIdx);
+
+  const mcqMap = new Map();
+  carry.mcqs.forEach(x => mcqMap.set(x.item.id, x));
+  base.mcqs.forEach(x => { if (!mcqMap.has(x.item.id)) mcqMap.set(x.item.id, x); });
+
+  const fcMap = new Map();
+  carry.fcs.forEach(x => fcMap.set(x.item.id, x));
+  base.fcs.forEach(x => { if (!fcMap.has(x.item.id)) fcMap.set(x.item.id, x); });
+
+  const vidMap = new Map();
+  carry.videos.forEach(x => vidMap.set(x.item.id, x));
+  base.videos.forEach(x => { if (!vidMap.has(x.item.id)) vidMap.set(x.item.id, x); });
+
+  activeSession = {
+    prog, dayIdx, carry,
+    mcqs: Array.from(mcqMap.values()),
+    fcs: Array.from(fcMap.values()),
+    videos: Array.from(vidMap.values())
+  };
+  fcIdx = 0;
+  qIdx = 0;
+}
+
+function subjLabel(s) {
+  if (s === "finance") return "Finance";
+  if (s === "fom") return "FOM";
+  if (s === "perf") return "Perf Mgmt";
+  return s;
+}
+
+function renderHeaderAndStats() {
+  const { prog, carry, mcqs, fcs, videos } = activeSession;
+  const saved = getDayData(activeDate);
+  const st = computeScoreStats(prog, mcqs, fcs, videos, saved);
+
+  updateDayData(activeDate, d => { d.lastScore20 = st.score20; });
+
+  document.getElementById("day-badge").textContent = prog.badge;
+  document.getElementById("day-title").textContent = `${prog.label} - ${prog.title}`;
+  document.getElementById("day-summary").textContent = prog.summary;
+  document.getElementById("day-skip").textContent = prog.skip || "Aucun détail secondaire au programme.";
+  document.getElementById("day-score").textContent = `${st.score20.toFixed(1).replace(".", ",")} / 20`;
+
+  const subEl = document.getElementById("day-score-sub");
+  if (st.score20 >= 12) {
+    subEl.textContent = "Objectif 11-12 atteint !";
+    subEl.className = "sub ok";
+  } else {
+    subEl.textContent = "Objectif : >= 12/20";
+    subEl.className = "sub";
+  }
+
+  const carryTotal = carry.mcqs.length + carry.fcs.length + carry.videos.length;
+  const cb = document.getElementById("carry-badge");
+  if (carryTotal > 0) {
+    cb.style.display = "inline-block";
+    cb.textContent = `${carryTotal} rattrapage(s) de la veille`;
+  } else {
+    cb.style.display = "none";
+  }
+
+  const yb = document.getElementById("yesterday-banner");
+  const ybTitle = document.getElementById("yb-title");
+  const ybText = document.getElementById("yb-text");
+  const ybPills = document.getElementById("yb-pills");
+  ybPills.innerHTML = "";
+  yb.classList.toggle("has-carry", carryTotal > 0);
+
+  if (!carry.hasPrev) {
+    ybTitle.textContent = "Premier jour du programme 11-12/20";
+    ybText.textContent = "Session allégée : uniquement la base et les éléments primaires certains de tomber. Tes erreurs ou réponses au feeling reviendront demain.";
+  } else if (carry.prevEmpty) {
+    ybTitle.textContent = `Veille (${carry.prevProg.label})`;
+    ybText.textContent = "Aucune activité enregistrée sur la journée d'hier.";
+  } else {
+    const ps = carry.prevStats;
+    ybTitle.textContent = `Bilan de la veille (${carry.prevProg.label})`;
+    ybText.textContent = carryTotal > 0
+      ? `Score veille : ${ps.score20.toFixed(1).replace(".", ",")}/20. ${carryTotal} élément(s) manqués ou répondus au feeling ont été ajoutés automatiquement aujourd'hui.`
+      : `Score veille : ${ps.score20.toFixed(1).replace(".", ",")}/20. Aucun manquement à rattraper !`;
+    ybPills.innerHTML = `
+      <span class="pill ok">Sûr : ${ps.sureOk}</span>
+      <span class="pill warn">Feeling OK : ${ps.feelOk}</span>
+      <span class="pill err">Erreurs : ${ps.feelErr + ps.sureErr}</span>
+    `;
+  }
+
+  document.getElementById("tab-cnt-tasks").textContent = `(${st.taskDone + st.vidDone}/${st.taskTotal + st.vidTotal})`;
+  document.getElementById("tab-cnt-fc").textContent = `(${st.fcKnown}/${st.fcTotal})`;
+  document.getElementById("tab-cnt-mcq").textContent = `(${st.mcqDone}/${st.mcqTotal})`;
+  document.getElementById("q-stat-sure").textContent = `Sûr : ${st.sureOk}`;
+  document.getElementById("q-stat-feel").textContent = `Feeling OK : ${st.feelOk}`;
+  document.getElementById("q-stat-err").textContent = `Erreurs : ${st.feelErr + st.sureErr}`;
+}
+
+function renderTasksAndVideos() {
+  const { prog, videos } = activeSession;
+  const saved = getDayData(activeDate);
+
+  const tBox = document.getElementById("paper-tasks-list");
+  tBox.innerHTML = "";
+  prog.paperTasks.forEach((task, idx) => {
+    const tObj = typeof task === "string" ? { text: task, href: "", btn: "" } : task;
+    const checked = !!(saved.tasks || {})[idx];
+    const row = document.createElement("div");
+    row.className = "task-item" + (checked ? " done" : "");
+
+    let exoHtml = "";
+    if (tObj.exo) {
+      const qs = (tObj.exo.questions || []).map(q => `<li>${q}</li>`).join("");
+      const sols = (tObj.exo.solution || []).map(s => `<li>${s}</li>`).join("");
+      exoHtml = `
+        <div class="exo-wrap">
+          <div class="exo-enonce"><strong>Énoncé :</strong>\n${tObj.exo.enonce}</div>
+          <ol class="exo-q-list">${qs}</ol>
+          <button type="button" class="exo-sol-btn">Afficher le corrigé pas à pas</button>
+          <div class="exo-sol-box"><ol>${sols}</ol></div>
+        </div>
+      `;
+    }
+
+    row.innerHTML = `
+      <label class="task-left">
+        <input type="checkbox" ${checked ? "checked" : ""}>
+        <span>${tObj.text}</span>
+      </label>
+      ${tObj.href ? `<a class="task-link" href="${tObj.href}" target="_blank" rel="noopener">${tObj.btn || "Ouvrir ↗"}</a>` : ""}
+      ${exoHtml}
+    `;
+    row.querySelector("input").onchange = e => {
+      updateDayData(activeDate, d => { d.tasks[idx] = e.target.checked; });
+      row.classList.toggle("done", e.target.checked);
+      renderHeaderAndStats();
+      renderReport();
+    };
+    const solBtn = row.querySelector(".exo-sol-btn");
+    if (solBtn) {
+      const solBox = row.querySelector(".exo-sol-box");
+      solBtn.onclick = () => {
+        const shown = solBox.classList.toggle("show");
+        solBtn.textContent = shown ? "Masquer le corrigé" : "Afficher le corrigé pas à pas";
+      };
+    }
+    tBox.appendChild(row);
+  });
+
+  const vBox = document.getElementById("videos-list");
+  vBox.innerHTML = "";
+  if (videos.length === 0) {
+    vBox.innerHTML = '<p class="sub-muted" style="margin:0">Aucune vidéo prévue aujourd\'hui (révision ciblée pure).</p>';
+    return;
+  }
+  videos.forEach(({ item, carry }) => {
+    const watched = !!(saved.videos || {})[item.id];
+    const row = document.createElement("div");
+    row.className = "vid-row" + (watched ? " done" : "");
+    row.innerHTML = `
+      <div class="vid-left">
+        <input type="checkbox" ${watched ? "checked" : ""}>
+        <div>
+          <div class="vid-title">${item.title} ${carry ? '<span class="pill warn" style="margin-left:6px">Rattrapage veille</span>' : ""}</div>
+          <div class="vid-meta">${subjLabel(item.s)} • ${item.ch} - ${item.note}</div>
+        </div>
+      </div>
+      <a class="yt-btn" href="${item.url}" target="_blank" rel="noopener">Regarder sur YouTube ↗</a>
+    `;
+    row.querySelector("input").onchange = e => {
+      const ok = e.target.checked;
+      updateDayData(activeDate, d => { d.videos[item.id] = ok; });
+      const vt = JSON.parse(localStorage.getItem("bba_videos_tracker_v1") || "{}");
+      vt[item.id] = { watched: ok, updated: new Date().toISOString() };
+      localStorage.setItem("bba_videos_tracker_v1", JSON.stringify(vt));
+      row.classList.toggle("done", ok);
+      renderHeaderAndStats();
+      renderReport();
+    };
+    vBox.appendChild(row);
+  });
+}
+
+function renderFlashcard() {
+  const { fcs } = activeSession;
+  const box = document.getElementById("fc-box");
+  box.classList.remove("flipped");
+  if (fcs.length === 0) {
+    document.getElementById("fc-q").textContent = "Aucune flashcard pour ce jour.";
+    document.getElementById("fc-a").textContent = "";
+    return;
+  }
+  if (fcIdx < 0) fcIdx = 0;
+  if (fcIdx >= fcs.length) fcIdx = fcs.length - 1;
+  const entry = fcs[fcIdx];
+  const saved = getDayData(activeDate);
+  const st = (saved.fc || {})[entry.item.id];
+  document.getElementById("fc-progress").textContent = `Carte ${fcIdx + 1} / ${fcs.length}` + (st === "known" ? " • Maîtrisée ✓" : st === "review" ? " • À revoir" : "");
+  document.getElementById("fc-topic-pill").textContent = subjLabel(entry.item.s) + (entry.item.ref ? " • " + entry.item.ref : "");
+  document.getElementById("fc-carry-pill").style.display = entry.carry ? "inline-block" : "none";
+  document.getElementById("fc-q").textContent = entry.item.q;
+  document.getElementById("fc-a").textContent = entry.item.a;
+}
+
+function getFilteredMcqs() {
+  const saved = getDayData(activeDate);
+  if (!qOnlyPending) return activeSession.mcqs;
+  return activeSession.mcqs.filter(({ item }) => {
+    const r = (saved.mcq || {})[item.id];
+    return !r || !r.correct || r.unsure;
+  });
+}
+
+function renderMcq() {
+  const list = getFilteredMcqs();
+  const expEl = document.getElementById("q-explain");
+  const optBox = document.getElementById("q-options");
+  const unsureCb = document.getElementById("q-unsure");
+
+  if (list.length === 0) {
+    document.getElementById("q-progress").textContent = "0 / 0";
+    document.getElementById("q-subj-pill").textContent = "Terminé";
+    document.getElementById("q-carry-pill").style.display = "none";
+    document.getElementById("q-text").textContent = "Toutes les questions vitales du jour sont maîtrisées (sûres et justes) !";
+    optBox.innerHTML = "";
+    expEl.className = "q-explain";
+    return;
+  }
+  if (qIdx < 0) qIdx = 0;
+  if (qIdx >= list.length) qIdx = list.length - 1;
+
+  const entry = list[qIdx];
+  const item = entry.item;
+  const saved = getDayData(activeDate);
+  const prevAns = (saved.mcq || {})[item.id];
+
+  document.getElementById("q-progress").textContent = `Question ${qIdx + 1} / ${list.length}`;
+  document.getElementById("q-subj-pill").textContent = subjLabel(item.s) + (item.calc ? " • Calcul" : "");
+  document.getElementById("q-carry-pill").style.display = entry.carry ? "inline-block" : "none";
+  if (entry.carry && entry.reason) {
+    document.getElementById("q-carry-pill").textContent = `Rattrapage veille (${entry.reason})`;
+  }
+  document.getElementById("q-text").textContent = item.q;
+
+  unsureCb.checked = prevAns ? !!prevAns.unsure : false;
+  unsureCb.disabled = !!prevAns;
+
+  optBox.innerHTML = "";
+  item.opts.forEach((txt, i) => {
+    const b = document.createElement("button");
+    b.className = "opt-btn";
+    b.textContent = `${String.fromCharCode(65 + i)}. ${txt}`;
+    if (prevAns) {
+      b.disabled = true;
+      if (i === item.ans) b.classList.add(prevAns.unsure ? "feeling-correct" : "correct");
+      else if (i === prevAns.choice && !prevAns.correct) b.classList.add("wrong");
+    } else {
+      b.onclick = () => answerMcq(entry, i);
+    }
+    optBox.appendChild(b);
+  });
+
+  if (prevAns) showMcqExplain(item, prevAns.correct, prevAns.unsure);
+  else { expEl.className = "q-explain"; expEl.innerHTML = ""; }
+}
+
+function showMcqExplain(item, isOk, isUnsure) {
+  const expEl = document.getElementById("q-explain");
+  let boxClass = "ok-box";
+  let title = "Juste et maîtrisé (+1,0 pt)";
+  if (isOk && isUnsure) {
+    boxClass = "feel-box";
+    title = "Bon feeling (chance) (+0,5 pt) - Réponse juste, mais ajoutée au rattrapage de demain pour valider la maîtrise.";
+  } else if (!isOk && isUnsure) {
+    boxClass = "err-box";
+    title = "Feeling raté (0 pt) - Lacune identifiée et ajoutée au rattrapage de demain.";
+  } else if (!isOk && !isUnsure) {
+    boxClass = "err-box";
+    title = "Fausse certitude / piège (0 pt) - À revoir en priorité demain.";
+  }
+
+  const refHtml = item.ref ? `<div style="margin-top:8px;font-size:0.84rem;color:var(--muted)">Notions clés : <strong>${item.ref}</strong></div>` : "";
+  expEl.className = `q-explain show ${boxClass}`;
+  expEl.innerHTML = `<strong>${title}</strong><br>${item.exp || ""}${refHtml}`;
+}
+
+function answerMcq(entry, choice) {
+  const item = entry.item;
+  const isUnsure = document.getElementById("q-unsure").checked;
+  const isOk = choice === item.ans;
+
+  updateDayData(activeDate, d => {
+    d.mcq[item.id] = { choice, correct: isOk, unsure: isUnsure, ts: new Date().toISOString() };
+  });
+
+  const rev = JSON.parse(localStorage.getItem("rev_3ybba_en_2026_v1") || '{"fcStatus":{},"seenMcqIds":{},"mistakes":{},"clDone":{}}');
+  rev.seenMcqIds = rev.seenMcqIds || {};
+  rev.mistakes = rev.mistakes || {};
+  rev.seenMcqIds[item.id] = true;
+  if (!isOk) rev.mistakes[item.id] = 2;
+  else if (isUnsure) rev.mistakes[item.id] = 1;
+  else if (rev.mistakes[item.id]) delete rev.mistakes[item.id];
+  localStorage.setItem("rev_3ybba_en_2026_v1", JSON.stringify(rev));
+
+  renderMcq();
+  renderHeaderAndStats();
+  renderReport();
+}
+
+function renderReport() {
+  const { prog, mcqs, fcs, videos } = activeSession;
+  const saved = getDayData(activeDate);
+  const st = computeScoreStats(prog, mcqs, fcs, videos, saved);
+  const feelingTotal = st.feelOk + st.feelErr;
+  const feelingRate = feelingTotal ? Math.round((st.feelOk / feelingTotal) * 100) + " %" : "N/A";
+
+  document.getElementById("report-grid").innerHTML = `
+    <div class="stat-card"><div class="lbl">Note du jour</div><div class="num" style="color:var(--cyan)">${st.score20.toFixed(1).replace(".", ",")} / 20</div></div>
+    <div class="stat-card"><div class="lbl">Justes &amp; sûrs</div><div class="num" style="color:var(--green)">${st.sureOk}</div></div>
+    <div class="stat-card"><div class="lbl">Bons feelings (chance)</div><div class="num" style="color:var(--amber)">${st.feelOk}</div></div>
+    <div class="stat-card"><div class="lbl">Erreurs (sûr + feeling)</div><div class="num" style="color:var(--red)">${st.sureErr + st.feelErr}</div></div>
+    <div class="stat-card"><div class="lbl">Réussite au feeling</div><div class="num" style="color:var(--indigo)">${feelingRate}</div></div>
+    <div class="stat-card"><div class="lbl">Flashcards maîtrisées</div><div class="num">${st.fcKnown} / ${st.fcTotal}</div></div>
+  `;
+
+  const toCarryMcq = mcqs.filter(({ item }) => {
+    const r = (saved.mcq || {})[item.id];
+    return !r || !r.correct || r.unsure;
+  }).length;
+  const toCarryFc = fcs.filter(({ item }) => (saved.fc || {})[item.id] !== "known").length;
+  const toCarryVid = videos.filter(({ item }) => !(saved.videos || {})[item.id]).length;
+
+  document.getElementById("report-carry-preview").innerHTML =
+    `<strong>Aperçu du rattrapage pour demain :</strong> ${toCarryMcq} QCM (non faits, erreurs ou réponses au feeling), ${toCarryFc} flashcard(s) et ${toCarryVid} vidéo(s) seront automatiquement ajoutés à la session de demain si tu termines la journée ainsi.`;
+}
+
+function renderAll() {
+  buildActiveSession();
+  renderHeaderAndStats();
+  renderTasksAndVideos();
+  renderFlashcard();
+  renderMcq();
+  renderReport();
+}
+
+const sel = document.getElementById("day-select");
+DAILY_PROGRAM.forEach(p => {
+  const opt = document.createElement("option");
+  opt.value = p.date;
+  opt.textContent = `${p.label} - ${p.title}`;
+  if (p.date === activeDate) opt.selected = true;
+  sel.appendChild(opt);
+});
+sel.onchange = () => { activeDate = sel.value; renderAll(); };
+
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById("panel-" + btn.dataset.tab).classList.add("active");
+  };
+});
+
+document.getElementById("fc-box").onclick = () => document.getElementById("fc-box").classList.toggle("flipped");
+document.getElementById("fc-prev").onclick = () => { fcIdx--; renderFlashcard(); };
+document.getElementById("fc-next").onclick = () => { fcIdx++; renderFlashcard(); };
+document.getElementById("fc-known").onclick = () => {
+  const entry = activeSession.fcs[fcIdx];
+  if (!entry) return;
+  updateDayData(activeDate, d => { d.fc[entry.item.id] = "known"; });
+  if (fcIdx < activeSession.fcs.length - 1) fcIdx++;
+  renderFlashcard(); renderHeaderAndStats(); renderReport();
+};
+document.getElementById("fc-review").onclick = () => {
+  const entry = activeSession.fcs[fcIdx];
+  if (!entry) return;
+  updateDayData(activeDate, d => { d.fc[entry.item.id] = "review"; });
+  if (fcIdx < activeSession.fcs.length - 1) fcIdx++;
+  renderFlashcard(); renderHeaderAndStats(); renderReport();
+};
+
+document.getElementById("q-prev").onclick = () => { qIdx--; renderMcq(); };
+document.getElementById("q-next-btn").onclick = () => { qIdx++; renderMcq(); };
+document.getElementById("q-only-pending").onclick = e => {
+  qOnlyPending = !qOnlyPending;
+  e.target.textContent = qOnlyPending ? "Afficher toutes les questions" : "Filtrer : non répondues / à revoir";
+  qIdx = 0;
+  renderMcq();
+};
+
+document.getElementById("reset-day-btn").onclick = () => {
+  if (!confirm("Réinitialiser la progression enregistrée pour ce jour ?")) return;
+  const store = getStorage();
+  delete store.days[activeDate];
+  saveStorage(store);
+  renderAll();
+};
+
+renderAll();
+
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  navigator.serviceWorker.register("../sw.js").catch(() => {});
+}
+</script>
+<script src="../sync.js"></script>
+</body>
+</html>

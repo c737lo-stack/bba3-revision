@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📊 Performance Management & Budgeting — 3Y BBA</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+  :root {
+    --accent: #ec4899;
+    --bg: #0b1120;
+    --bg-2: #111827;
+    --card: #162033;
+    --border: #263449;
+    --text: #e2e8f0;
+    --heading: #f8fafc;
+    --muted: #94a3b8;
+    --code-bg: #0f172a;
+    --table-hover: rgba(56, 189, 248, 0.08);
+    --quote-bg: rgba(56, 189, 248, 0.08);
+  }
+  [data-theme="light"] {
+    --bg: #f8fafc;
+    --bg-2: #ffffff;
+    --card: #ffffff;
+    --border: #e2e8f0;
+    --text: #334155;
+    --heading: #0f172a;
+    --muted: #64748b;
+    --code-bg: #f1f5f9;
+    --table-hover: #f1f5f9;
+    --quote-bg: #eff6ff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 16px;
+  }
+  #read-bar {
+    position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+    background: linear-gradient(90deg, var(--accent), #818cf8);
+    z-index: 100; transition: width 0.08s;
+  }
+  header {
+    position: sticky; top: 0; z-index: 40;
+    background: color-mix(in srgb, var(--bg-2) 88%, transparent);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 20px;
+  }
+  .nav-inner {
+    max-width: 1320px; margin: 0 auto;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .nav-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .brand-link {
+    text-decoration: none; color: var(--heading); font-weight: 800; font-size: 0.98rem;
+    padding: 6px 12px; border-radius: 10px; background: var(--card); border: 1px solid var(--border);
+  }
+  .brand-link:hover { border-color: var(--accent); }
+  .badge {
+    padding: 4px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 800;
+    background: color-mix(in srgb, var(--accent) 18%, transparent);
+    color: var(--accent); letter-spacing: 0.04em;
+  }
+  .nav-links { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .nav-pill {
+    text-decoration: none; color: var(--text); font-size: 0.84rem; font-weight: 600;
+    padding: 6px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--card);
+    cursor: pointer; transition: 0.15s;
+  }
+  .nav-pill:hover { border-color: var(--accent); color: var(--heading); }
+  .nav-pill.game {
+    background: linear-gradient(135deg, #06b6d4, #6366f1); color: #fff; border-color: transparent;
+  }
+  .search-input {
+    background: var(--code-bg); border: 1px solid var(--border); color: var(--text);
+    padding: 6px 12px; border-radius: 10px; font-size: 0.85rem; width: 190px;
+  }
+  .search-input:focus { outline: none; border-color: var(--accent); }
+
+  .layout {
+    max-width: 1320px; margin: 24px auto 80px; padding: 0 20px;
+    display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 28px;
+  }
+  @media (max-width: 960px) {
+    .layout { grid-template-columns: 1fr; }
+    aside { display: none; }
+  }
+  aside {
+    position: sticky; top: 76px; align-self: start;
+    max-height: calc(100vh - 96px); overflow-y: auto;
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px;
+  }
+  aside h4 {
+    font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.06em;
+    color: var(--muted); margin-bottom: 10px;
+  }
+  .toc-list { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+  .toc-list a {
+    display: block; text-decoration: none; color: var(--muted); font-size: 0.84rem;
+    padding: 5px 8px; border-radius: 8px; line-height: 1.35; transition: 0.12s;
+  }
+  .toc-list a:hover { color: var(--heading); background: var(--table-hover); }
+  .toc-list a.sub { padding-left: 18px; font-size: 0.8rem; }
+
+  article {
+    background: var(--card); border: 1px solid var(--border); border-radius: 20px;
+    padding: 36px 42px; box-shadow: 0 12px 32px rgba(0,0,0,0.18);
+    min-width: 0;
+  }
+  @media (max-width: 640px) { article { padding: 22px 18px; } }
+
+  article h1 {
+    font-size: 2rem; font-weight: 800; color: var(--heading);
+    letter-spacing: -0.025em; line-height: 1.25; margin-bottom: 18px;
+    padding-bottom: 14px; border-bottom: 2px solid var(--border);
+  }
+  article h2 {
+    font-size: 1.42rem; font-weight: 800; color: var(--heading);
+    margin: 34px 0 14px; padding-left: 12px; border-left: 4px solid var(--accent);
+    scroll-margin-top: 84px;
+  }
+  article h3 {
+    font-size: 1.12rem; font-weight: 700; color: var(--accent);
+    margin: 24px 0 10px; scroll-margin-top: 84px;
+  }
+  article h4 { font-size: 1rem; font-weight: 700; color: var(--heading); margin: 16px 0 8px; }
+  article p { margin: 10px 0 14px; }
+  article ul, article ol { margin: 10px 0 16px 22px; }
+  article li { margin: 6px 0; }
+  article strong { color: var(--heading); font-weight: 700; }
+  article hr { border: none; border-top: 1px solid var(--border); margin: 28px 0; }
+  article blockquote {
+    background: var(--quote-bg); border-left: 4px solid var(--accent);
+    padding: 14px 18px; border-radius: 0 12px 12px 0; margin: 16px 0;
+  }
+  article code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    background: var(--code-bg); border: 1px solid var(--border);
+    padding: 2px 6px; border-radius: 6px; font-size: 0.88em; color: var(--accent);
+  }
+  article pre {
+    background: var(--code-bg); border: 1px solid var(--border);
+    padding: 16px; border-radius: 12px; overflow-x: auto; margin: 16px 0;
+  }
+  article pre code { border: none; padding: 0; background: transparent; color: var(--text); }
+  .tbl-wrap { overflow-x: auto; margin: 18px 0; border-radius: 12px; border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+  th {
+    background: var(--code-bg); color: var(--heading); font-weight: 700;
+    text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--border);
+  }
+  td { padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: var(--table-hover); }
+
+  article a { color: var(--accent); font-weight: 600; text-decoration: none; }
+  article a:hover { text-decoration: underline; }
+  a.yt-btn {
+    display: inline-block; padding: 6px 12px; border-radius: 9px;
+    background: rgba(239, 68, 68, 0.18); border: 1px solid #ef4444;
+    color: #fca5a5 !important; font-size: 0.84rem; font-weight: 700; white-space: nowrap;
+  }
+  [data-theme="light"] a.yt-btn { color: #b91c1c !important; background: #fee2e2; }
+  a.yt-btn:hover { background: rgba(239, 68, 68, 0.34); text-decoration: none; }
+
+  .chk-item { list-style: none; margin-left: -18px; display: flex; align-items: flex-start; gap: 9px; }
+  .chk-item input { margin-top: 5px; width: 16px; height: 16px; accent-color: #22c55e; cursor: pointer; }
+  .chk-item.done { text-decoration: line-through; color: var(--muted); }
+  mark { background: #f59e0b; color: #0f172a; padding: 0 3px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<div id="read-bar"></div>
+<header>
+  <div class="nav-inner">
+    <div class="nav-left">
+      <a class="brand-link" href="../INDEX_PORTAIL_REVISION.html">🏠 Portail 3Y BBA</a>
+      <span class="badge">📊 PERF MGMT</span>
+    </div>
+    <div class="nav-links">
+      <input class="search-input" id="search-box" type="search" placeholder="🔍 Chercher dans la page...">
+      <a class="nav-pill" href="07_PLAYLISTS_YOUTUBE_EN.html">🎬 Vidéos EN</a>
+      <a class="nav-pill game" href="Jeux_Revision_3YBBA.html">🎮 Arcade Jeux</a>
+      <a class="nav-pill" href="Reviser_Interactif.html">🗂️ Flashcards & QCM</a>
+      <button class="nav-pill" id="theme-btn">☀️ / 🌙</button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside>
+    <h4>Sommaire rapide</h4>
+    <ul class="toc-list" id="toc"></ul>
+  </aside>
+  <article id="content"></article>
+</div>
+
+<script id="raw-md" type="text/plain"># Fiche de Révision — Performance Management (Contrôle de gestion & Gestion budgétaire)
+
+> **Cours** : 4M3PM / 4H3PM Performance Management — Claire Ciampi (emlyon business school)  
+> **Sources analysées** : Chapitres 1, 2, 3, 4, 6 ; Extraits manuel Garrison/Noreen/Brewer (*Management Accounting for Managers*, Chap. 8, 9, 11) ; Cas pratiques et corrigés officiels (*Wilson, Motorclick, Wagon Grills, Lawali, Shannon, Martin, Currington, Best Books, BS Muffs, PMR, Budgex, Wellbeing, Tiny House, Powerchip, Pro-Arrow, Cittadoro, Miramar, Rockrider, Wheeler*).
+
+---
+
+## 0. Modalités officielles du partiel final Performance Management
+
+Le professeur a précisé le format exact de l'examen final sur Brightspace :
+
+- **Format & Matériel** : épreuve individuelle, **sur table et sur papier**, **closed book** (aucun document, **aucune feuille de formules fournie** : toutes les formules sont à connaître par coeur). Uniquement une **calculatrice** (**smartphone interdit**).
+- **Entraînement officiel** : un **Mock Exam** sera mis en ligne sur Brightspace en fin de semaine. Les exercices de l'examen reprennent le format des exercices faits en classe et des exercices d'entraînement Brightspace avec corrigés.
+
+| Bloc de l'épreuve | Ce qui est évalué exactement | Réflexe examen |
+| :--- | :--- | :--- |
+| **1. Exercices chiffrés** | Exercices similaires à ceux faits en classe et sur Brightspace (avec solutions). | Poser la formule littérale et détailler chaque étape de calcul sur la copie. |
+| **2. Short ending open question (sur CHAQUE exercice)** | **Chaque exercice** se termine par une courte question ouverte demandant un **short narrative** sur la performance ou les écarts de performance. | Ne jamais laisser un chiffre seul : toujours rédiger 3 à 5 lignes structurées (Faits, Chiffres, Causes/Liens, Recommandation). |
+| **3. Dernier chapitre** | Compréhension des types d'indicateurs (**leading vs lagging**), capacité à **relier les indicateurs aux objectifs de performance** et rédaction de **short performance narratives**. | Distinguer indicateur avancé (levier) et indicateur retardé (résultat), puis tracer le lien causal avec l'objectif. |
+| **4. 2 ou 3 questions ouvertes courtes** | Démontrer la maîtrise d'un ou deux **grands concepts de Performance Management** étudiés en classe. | Définir le concept, expliquer son utilité managériale et citer une limite ou un exemple du cours. |
+
+---
+
+## 1. Vue d'ensemble & Cartographie des chapitres et cas pratiques
+
+Le cours suit le cycle complet du **Performance Management System (PMS)** : **Définir la performance → Déléguer et fixer des objectifs → Budgéter → Contrôler et analyser les écarts**.
+
+| Module / Source | Thèmes centraux | Cas pratiques & exercices associés |
+| :--- | :--- | :--- |
+| **Chap. 1** | Définition de la performance, PMS (traditionnel vs *Lean*), objets (rapports, dashboards, narratifs), acteurs | *French Baker 1 & 2*, *Ross Stores*, *Groupe SEB*, **Wilson** |
+| **Chap. 2** + *Manuel Chap. 11* | Décentralisation, *Responsibility Accounting*, 5 centres de responsabilité, *Segmented Income Statement*, *Variable vs Absorption Costing*, *Target Setting* (ROI/CVP), *Cost-Plus Pricing* | **Motorclick**, *Ikigai*, *FutureHouse*, **Wagon Grills**, **Lawali**, **Shannon**, **Martin**, **Currington** |
+| **Chap. 3** | Rôles & méthodes budgétaires, processus, alternatives (*Beyond Budgeting*, *Rolling Forecasts*), comportement des coûts (V/F/M), CVP et ses limites, inducteurs de complexité | *Slow Flow*, **Best Books**, **BS Bike Handle Muffs**, **PMR** |
+| **Chap. 4** + *Manuel Chap. 8* | Architecture du **Master Budget** (ventes, production, achats, stocks/WAUC, CapEx, TVA, **Cash Budget**, P&L statutaire vs managérial, Bilan prévisionnel) | *Hampton Freeze*, **Budgex**, **Wellbeing**, **Tiny House** |
+| **Chap. 6** + *Manuel Chap. 9* | **Variance Analysis**, cycle d'analyse, *Management by Exception*, *Static vs Flexible Budget*, décomposition Revenus / Marge / MP / MOD, pont d'EBIT (*Bridge*), interdépendances | *Rick's Hairstyling*, **Powerchip**, **Pro-Arrow**, **Cittadoro**, **Miramar**, **Rockrider**, **Wheeler** |
+| **Dernier chapitre** *(annonce examen)* | Types d'indicateurs (**Leading vs Lagging**), connexion indicateurs ↔ objectifs de performance, rédaction de **Performance Narratives** | *Wilson* (KPIs vs P&L), *Groupe SEB*, cas d'indicateurs multi-dimensionnels |
+
+---
+
+## 2. Cours détaillé par chapitre
+
+### 2.1 Chapitre 1 — Performance Management, processus et systèmes d'exécution de la stratégie
+
+#### Définitions clés
+* **Organizational Performance** :
+  * *Eisenhardt & Graebner (2007)* : mesure de l'efficacité (*effectiveness*) avec laquelle une organisation atteint ses **goals & objectives** via une allocation efficiente (*efficiency*) de ses ressources.
+  * *Hampton et al. (2011)* : mesure globale du succès incluant les dimensions **financière, opérationnelle et sociale/ESG**.
+* **Performance Management** (*Weiss & Hartle, 1997*) : processus visant à établir une compréhension partagée de **ce qui doit être atteint** (*what*) et **comment l'atteindre** (*how*), et une approche de management des personnes qui augmente la probabilité de succès.
+* **Leçon de *French Baker*** : la performance est **multidimensionnelle** et **relative**. Un chiffre brut (+30 % de CA) ne veut rien dire sans référentiel : comparaison vs **N-1**, vs **Target/Budget**, et à **périmètre comparable** (*like-for-like / comparable store sales*).
+
+#### Deux approches et une logique commune
+1. **Approche traditionnelle orientée contrôle (*Control-oriented*)** :  
+   `Goals` → `Strategy` → `Mid to Long-Term Plans` → `Short-Term Plans (Budgets)` → `Performance Measurement` + **Feedback loop** vers tous les niveaux.
+2. **Approche « Lean » orientée apprentissage (*Learning-oriented*)** :  
+   Roue de Deming **PDCA** (*Plan – Do – Check – Act*), amélioration continue (*Continuous Improvement*) et consolidation par standardisation (*Standard*).
+3. **Logique commune** :
+   $$\text{Target Setting} \longrightarrow \text{Performance Measurement \& Feedback} \longrightarrow \text{Performance Evaluation \& Rewards}$$
+
+#### Objets et acteurs du Performance Management
+* **6 objets** :
+  1. **Reports** (ex. P&L mensuel comparant *Actual*, *Prior Month*, *Prior Year*, *Latest Approved Budget*).
+  2. **Dashboards** (FP&A, S&OP, Santé/Sécurité, **ESG KPIs** — ex. Scopes 1, 2, 3 liés aux *STI* / *Short-Term Incentives* et *LTI* / *Long-Term Incentives*).
+  3. **References** : Plans, Budgets, Forecasts, Benchmarks, Standards.
+  4. **Narratives** : commentaires managériaux structurés (ex. *Groupe SEB* décomposant la croissance du CA : `Organic growth +5,0%` + `Currency effect -2,6%` + `Scope +0,8%` = `+3,2%`).
+  5. **Interactions & Meetings**.
+  6. **Software** (ERP, EPM, BI).
+* **6 acteurs** :
+  * **Operational managers** : responsables (*accountable*) de leurs résultats.
+  * **General Management (CEO, VPs)** : évaluent, coachent et sont aussi responsables.
+  * **Shareholders** : évaluent et gouvernent (*Corporate Governance*).
+  * **Management accountants / Business analysts (CFO office)** : facilitent et animent (*enable*) le PMS.
+  * **IS department** : support technique.
+  * **HR** : évaluation et rémunération variable (*rewards*).
+
+> **Méthode du *Performance Narrative* (Cas Wilson + Flashcard S1)** : structurer tout commentaire selon 4 piliers : **Facts** (ce qui s'est passé) → **Figures** (chiffres précis vs target) → **Structure** (connecteurs logiques, nuances) → **Inferences** (hypothèses causales prudentes et recommandations). Distinguer **Commercial performance** (croissance du CA, part de marché) et **Financial performance** (rentabilité, création de valeur).
+
+---
+
+### 2.2 Chapitre 2 (+ Manuel Chap. 11) — Délégation, Centres de responsabilité et Fixation d'objectifs
+
+#### Centralisation vs Décentralisation
+* **Avantages de la décentralisation** : (1) réactivité aux besoins locaux, (2) décisions plus rapides, (3) motivation accrue des managers, (4) développement et apprentissage managérial, (5) focus accru des managers opérationnels (la direction générale se concentre sur la stratégie).
+* **Coûts / Risques** : (1) décisions sous-optimales ou dysfonctionnelles (*loss of control*, objectifs divergents), (2) focus sur la sous-unité au détriment du groupe, (3) hausse des coûts de collecte d'information, (4) duplication d'activités et difficulté à diffuser l'innovation.
+* **4 conditions d'une décentralisation efficace** : autorité & responsabilité données et acceptées ; formation & compétences ; existence d'un **PMS** pour guider/coordonner ; design organisationnel adapté (divisionnel, fonctionnel, matriciel, réseau) et réévalué régulièrement.
+
+#### Responsibility Accounting & Typologie des 5 centres de responsabilité
+* **Principe de contrôlabilité (*Controllability principle*)** : un manager ne doit être tenu responsable que des éléments (revenus, coûts, actifs) qu'il peut **effectivement contrôler**.
+* **Performance Contract** : engagement d'un manager sur 1 an liant **Objectives ↔ Means (ressources) ↔ Results**.
+
+| Centre de responsabilité | Ce que le manager contrôle | Indicateurs clés (Objectifs) | Exemples |
+| :--- | :--- | :--- | :--- |
+| **1. Investment Center** | Revenus + Coûts + Actifs investis (Immo + BFR) | **ROI**, ROA, ROCE, *Residual Income*, Cash-flows nets | Groupe, Division autonome, PME |
+| **2. Profit Center** | Revenus + Coûts (pas les investissements) | **Contribution Margin**, **Segment Margin**, Profit / EBIT | Business Unit, Agence, Filiale commerciale |
+| **3. Standard Cost Center** | Coûts unitaires pour un volume donné | Coût standard, **Volume**, Qualité, Délais | Usine / Département Production |
+| **4. Discretionary Cost Center** | Enveloppe budgétaire (lien input/output flou) | **Respect du budget** (*adherence*) + Qualité de service | Comptabilité, RH, R&D, Marketing, Supply Chain |
+| **5. Revenue Center** | Chiffre d'affaires (+ frais commerciaux) | **Sales** (par produit, zone, client, canal) | Département Commercial / *Business Development* |
+
+* **Hiérarchie type (slide 19)** : `Enterprise / Divisions` (*Investment centers*) → `Business Units` (*Profit centers*) → `Business Development` (*Revenue center*), `Production` (*Standard cost center*), `Marketing & Supply Chain` (*Discretionary cost centers*).
+* **Cas Motorclick (organigramme analytique)** : groupe organisé en 2 divisions (*Shutters*, *Other Apps*) et 3 zones (*EMEA*, *America*, *Africa-ROW*) avec 7 filiales de production (*Standard cost centers* ou *Profit centers* selon l'autonomie de prix interne), 12 filiales de distribution (*Revenue* ou *Profit centers*) et une Holding abritant R&D et services support (*Discretionary cost centers*). Les transactions inter-segments sont éliminées en consolidation groupe (cf. exemple *Siemens*).
+
+#### Segmented Income Statement & Méthodes de coûts
+Format par contribution (*Contribution format*) utilisé pour les décisions de **seuil de rentabilité**, **continuation/arrêt d'un segment**, **Make-or-Buy** et **fixation d'objectifs** :
+$$\begin{aligned}
+&\text{Sales Revenues} \\
+-&\text{ Variable Costs} \\
+=&\textbf{ Contribution Margin (CM)} \\
+-&\text{ Traceable Fixed Costs (coûts fixes directs du segment)} \\
+=&\textbf{ Segment Margin (indicateur de performance du segment)} \\
+-&\text{ Common Fixed Costs (coûts fixes communs non alloués au segment)} \\
+=&\textbf{ Net Operating Income (EBIT)}
+\end{aligned}$$
+
+* **Variable Costing vs Absorption Costing** (cf. *Wagon Grills* vs *Lawali*) :
+  * **Variable Costing** : $\text{Unit Product Cost} = \text{DM} + \text{DL} + \text{Variable Mfg Overhead}$. Les *Fixed Mfg Overhead* et les frais *S&A* (variables et fixes) sont passés en charges de la période.
+  * **Absorption Costing** : $\text{Unit Product Cost} = \text{DM} + \text{DL} + \text{Variable Mfg Overhead} + \frac{\text{Fixed Mfg Overhead}}{\text{Units Produced}}$. Seuls les frais *S&A* restent des coûts de période.
+  * *Conséquence sur le résultat* : si $\text{Production} > \text{Ventes}$ (hausse de stock), l'Absorption Costing dégage un résultat **supérieur** au Variable Costing car une partie des coûts fixes de production est stockée au bilan.
+
+#### Target Setting via ROI & Cost-Plus Pricing
+* **Formule du ROI (Chap. 2 & Chap. 11)** :
+  $$\text{ROI} = \frac{\text{Net Operating Income (EBIT)}}{\text{Average Operating Assets (Investment)}}$$
+  * *Attention (Chap. 11 p. 537)* : utiliser l'**EBIT** (avant intérêts et impôts) au numérateur et la moyenne des **actifs d'exploitation** (*Cash, Receivables, Inventory, Net Plant & Equipment* à la valeur nette comptable) au dénominateur. **Exclure** les actifs hors exploitation (*nonoperating assets* : terrain en réserve, titres de participation, immeuble loué).
+  * *Note sur Residual Income (RI), EVA et Transfer Pricing* : le Chapitre 11 mentionne *Residual Income* et *Transfer Pricing* dans ses objectifs pédagogiques, mais les extraits PDF du cours s'arrêtent à la page 537 (ROI). Pour culture générale (non détaillé dans les slides) : $\text{RI} = \text{EBIT} - (\text{Min. Required Rate of Return} \times \text{Average Operating Assets})$. L'EVA n'est pas traitée dans les supports du cours.
+
+* **Target Setting (méthode *Ikigai*)** :
+  1. $\text{Target Segment Margin} = \text{Target ROI} \times \text{Investment}$
+  2. $\text{Contribution Margin Forecast} = \text{Sales Forecast} \times \text{CM\%}$
+  3. $\text{Max Traceable Fixed Costs} = \text{Contribution Margin Forecast} - \text{Target Segment Margin}$
+
+* **Fixation du prix (*Price Setting*)** :
+  * **Price Ceiling** (plafond) : dicté par la valeur perçue par le client et l'**élasticité-prix de la demande** (influencée par les *reference prices* des concurrents).
+  * **Price Floor** (plancher) : dicté par les coûts (coût incrémental minimum).
+  * **3 méthodes** : *Cost-Plus Pricing*, *Value-Based Pricing*, *Target Costing*.
+  * **Formules du *Absorption Cost-Plus Pricing* (5 étapes : *FutureHouse, Martin, Currington*)** :
+    1. Définir la base de coût (*Absorption Cost*).
+    2. Calculer le coût unitaire produit : $\text{Unit Product Cost} = \text{DM} + \text{DL} + \text{Var. Mfg OH} + \frac{\text{Fixed Mfg OH}}{\text{Planned Volume}}$.
+    3. Calculer le **Mark-up %** :
+       $$\text{Mark-up \%} = \frac{(\text{Target ROI} \times \text{Investment}) + \text{Variable S\&A} + \text{Fixed S\&A}}{\text{Unit Product Cost} \times \text{Planned Volume}}$$
+    4. Fixer le prix de vente :
+       $$\text{Selling Price} = \text{Unit Product Cost} \times (1 + \text{Mark-up \%})$$
+    5. Vérifier en reconstruisant le compte de résultat prévisionnel (*Segment Income Statement*).
+  * **Limite majeure (spirale infernale de *Currington*)** : le *Cost-Plus Pricing* suppose le volume connu *avant* le prix et ignore l'élasticité-prix. Si les ventes chutent, les coûts fixes unitaires augmentent → le prix *Cost-Plus* augmente → les ventes chutent encore plus !
+
+---
+
+### 2.3 Chapitre 3 — Budgeting & Sensibilité des résultats aux inducteurs
+
+#### Définition, rôles et élaboration des budgets
+* **Définition** : expression quantitative d'un plan d'action proposé par le management pour une période future, servant d'outil de coordination et de mise en œuvre.
+* **Métaphore de l'iceberg** :
+  * *Partie visible* : états financiers budgétés (P&L, Cash-flow statement, Cash budget, Balance sheet).
+  * *Partie immergée* : plans opérationnels (Demand, Sales, Marketing, Production, Supply, Workforce, CapEx).
+* **6 finalités du budget (Colin Drury)** : (1) **Planning**, (2) **Control** (*management by exception*), (3) **Coordination**, (4) **Communication**, (5) **Motivation** (participation + challenge), (6) **Evaluation** → objectif global : *Organizational consistency*.
+* **Top-down vs Participative (*Self-imposed*) Budgeting (Chap. 8)** :
+  * *Top-down* : rapide et aligné sur la stratégie, mais démoralisant et coupé du terrain.
+  * *Participative* : meilleure précision opérationnelle, motivation et responsabilisation (*ownership*), mais deux limites : manque de vision stratégique globale et risque de **budgetary slack** (matelas budgétaire créé volontairement par les managers pour atteindre plus facilement leurs primes).
+  * *Pratique optimale* : approche **hybride** (négociation/navette) avec des objectifs *challenging but highly achievable*.
+* **Calendrier type** : d'octobre à mi-décembre (7 étapes : directives → budget des ventes → budgets initiaux → négociation → coordination/revue → approbation finale → suivi continu). Outils EPM/FP&A : *SAP Analytics Cloud, Anaplan, Board, Pigment, Jedox, Excel*.
+
+#### Méthodes budgétaires et alternatives modernes
+| Méthode traditionnelle / spécifique | Principe |
+| :--- | :--- |
+| **Incremental Budgeting** | Part des réalisations actuelles (*actuals*) et applique des ajustements (ex. +3 %). |
+| **Zero-Based Budgeting (ZBB)** | Justifie chaque dépense à partir de zéro (*from scratch*), sans reprendre N-1. |
+| **Activity-Based Budgeting (ABB)** | Construit le budget à partir des activités prévues et des ressources nécessaires. |
+| **Driver-Based Budgeting** | Relie les lignes budgétaires aux inducteurs clés (volumes, unités produites, effectifs). |
+| **Hybrid Budgeting** | Combine plusieurs approches selon la nature des coûts. |
+
+* **Alternatives au budget traditionnel** : *Better Budgeting*, *Agile Planning*, **Beyond Budgeting**, **Rolling Forecasts** / **Perpetual Budget** (budget glissant sur 12 mois mis à jour chaque mois/trimestre), *Decoupled Planning* (modèle de Saint-Gall).
+* **Configurability in budget elaboration** *(question du Mock Exam)* : capacité d'un modèle budgétaire à séparer clairement les **hypothèses / paramètres d'entrée** (prix, volumes, taux d'inflation, délais, paliers d'effectifs) des **formules de calcul** (*driver-based*). Cela permet d'actualiser instantanément tout le budget (passer de V1 à V2, cf. *Big Blue Diving*, *Budgex*, *Tiny House*) et de réaliser des analyses de sensibilité (*What-if*) sans reconstruire le modèle.
+
+#### Sensibilité des résultats (CVP), comportement des coûts et autres inducteurs
+* **Séparation des coûts mixtes (*High-Low Method* — ex. *Slow Flow*, *Best Books*)** :
+  $$\text{Variable Cost per Unit } (v) = \frac{\text{Cost}_{\text{High}} - \text{Cost}_{\text{Low}}}{\text{Volume}_{\text{High}} - \text{Volume}_{\text{Low}}}$$
+  $$\text{Fixed Cost } (F) = \text{Total Cost} - (v \times \text{Volume})$$
+* **Formules CVP essentielles** :
+  $$\text{UCM} = \text{Unit Selling Price} - \text{Unit Variable Cost} \qquad ; \qquad \text{CM Ratio} = \frac{\text{CM}}{\text{Sales}}$$
+  $$\text{Break-Even Point (units)} = \frac{\text{Total Fixed Costs}}{\text{UCM}} \qquad ; \qquad \text{Break-Even Point (€)} = \frac{\text{Total Fixed Costs}}{\text{CM Ratio}}$$
+* **7 limites du modèle CVP linéaire (slide 26)** :
+  1. Suppose des revenus et coûts variables strictement linéaires (ignore remises, inflation, courbes d'apprentissage, économies d'échelle).
+  2. Suppose les coûts fixes constants (en réalité, ils évoluent **par paliers / *stepped costs***).
+  3. Suppose un produit unique ou un **mix de ventes constant**.
+  4. Ignore les **contraintes de capacité** (goulots d'étranglement / *bottlenecks*).
+  5. Perspective statique et court terme.
+  6. Suppose **Production = Ventes** (ignore les variations de stocks).
+  7. Traitement déterministe (ignore l'incertitude et la volatilité).
+* **Inducteurs hors volume (*Complexity & Operational Drivers*)** : nombre de *production setups*, *purchase orders*, *customer orders*, *inspections*, *engineering change requests*, *SKU variants*, *suppliers*, *deliveries*. Exemple du cours : deux produits A et B consommant chacun 1 000 heures machine n'ont pas du tout les mêmes frais généraux si B nécessite 20 séries de production, 40 commandes d'achat et 15 modifications techniques contre 1, 2 et 1 pour A.
+
+---
+
+### 2.4 Chapitre 4 (+ Manuel Chap. 8) — Master Budget & Élaboration budgétaire
+
+#### Architecture en cascade du Master Budget (Entreprise industrielle)
+Le **Sales Budget** est toujours la **première étape** : toutes les autres en dépendent.
+
+1. **Sales Budget** (CA HT = Volumes × Prix unitaire) + **Schedule of Expected Cash Collections** (encaissements TTC avec décalages clients).
+2. **Production Budget** (en unités) :
+   $$\text{Required Production} = \text{Budgeted Sales} + \text{Desired Ending FG Inventory} - \text{Beginning FG Inventory}$$
+   *(Pour une entreprise commerciale / Trading company : remplacé par le **Merchandise Purchases Budget**).*
+3. **Direct Materials Purchases Budget** (en quantités puis en € HT) :
+   $$\text{RM Consumption} = \text{Required Production} \times \text{RM per Unit}$$
+   $$\text{RM Purchases} = \text{RM Consumption} + \text{Desired Ending RM Inventory} - \text{Beginning RM Inventory}$$
+   + Valorisation des stocks MP au **WAUC (Weighted Average Unit Cost / CUMP)** (cf. *Budgex*) :
+   $$\text{WAUC} = \frac{\text{Beginning Inventory (€)} + \text{Purchases (€)}}{\text{Beginning Inventory (units)} + \text{Purchases (units)}}$$
+4. **Direct Labor Budget** & **Manufacturing Overhead Budget** → **Cost of Goods Manufactured (COGM)** :
+   $$\text{COGM} = \text{RM Consumed (€)} + \text{Production Salaries} + \text{External Prod. Expenses} + \text{Prod. Depreciation}$$
+5. **Ending Finished Goods Inventory Budget & COGS** (valorisés au WAUC des produits finis dans *Budgex*).
+6. **Selling & Administrative (S&A) Expenses Budget** (variables ex. commissions + fixes).
+7. **Capital Expenditure (CapEx) Budget** (investissements + dotations aux amortissements nouvelles).
+8. **VAT Budget (Budget de TVA)** *(modèle européen / Budgex)* :
+   $$\text{VAT Payable (M)} = \text{Collected VAT (sur ventes M)} - \text{Deductible VAT (sur achats MP, charges externes et CapEx M)}$$
+   $$\text{VAT Paid (M)} = \text{VAT Payable (M-1)} \quad \text{(décalage d'un mois ; le solde M3 va au bilan en Other Payables)}$$
+9. **Cash Budget (Budget de Trésorerie)** :
+   * **Encaissements (TTC)** : ventes comptant + recouvrement créances clients (bilan d'ouverture + ventes à crédit M-1) + nouveaux emprunts.
+   * **Décaissements (TTC)** : paiements fournisseurs MP (bilan d'ouverture + achats M-1) + charges externes TTC + salaires & commissions (sans TVA) + CapEx TTC + remboursement emprunt (capital + intérêts) + TVA payée + impôts/dividendes.
+   * **Règle d'or** : les **dotations aux amortissements (*depreciation*) ne sont JAMAIS dans le Cash Budget** (charges non décaissables).
+   * $\text{Ending Cash Balance} = \text{Beginning Cash Balance} + \text{Total Cash Collections} - \text{Total Cash Payments}$.
+   * *Annuité constante d'emprunt (Wellbeing / Tiny House)* :
+     $$\text{Periodic Payment} = \frac{K \times i}{1 - (1 + i)^{-n}}$$
+     avec $K$ le capital emprunté, $i$ le taux périodique ($\text{taux annuel} / \text{périodes par an}$) et $n$ le nombre total de périodes.
+10. **Budgeted Income Statement** (HT — format *Statutory* par nature vs format *Managerial* par fonction/contribution) et **Budgeted Balance Sheet** (qui doit toujours vérifier $\text{Total Assets} = \text{Total Liabilities \& Equity}$).
+
+---
+
+### 2.5 Chapitre 6 (+ Manuel Chap. 9) — Variance Analysis (Analyse des écarts)
+
+#### Cycle d'analyse et principes fondamentaux
+* **Variance** : écart entre le réel (*Actual*) et le budget (*Budget/Standard*).
+* **Variance Analysis Cycle** : *Prepare performance report → Analyze variances → Raise questions → Identify root causes → Take actions → Conduct next period's operations*.
+* **2 boucles de rétroaction** :
+  * **Regulation loop** : actions correctives immédiates sur les opérations (*Action*).
+  * **Learning loop** : révision des standards, hypothèses et plans futurs (*Planning*).
+* **Management by Exception** : concentrer l'investigation sur les écarts significatifs (en valeur absolue, en % du poste, ou en tendance croissante) — y compris les gros écarts **favorables** (qui peuvent cacher un effet pervers ailleurs, cf. *Miramar*).
+* **Static Planning Budget vs Flexible Budget** :
+  * Le **Static Budget** est figé au volume prévu ($Q_B$). Comparer *Actual* au *Static Budget* mélange l'effet volume et la performance opérationnelle (« comparer des pommes et des poires », cf. *Rick's Hairstyling*).
+  * Le **Flexible Budget (FB)** est le budget **recalculé au volume réel ($Q_A$)** avec les prix, usages et coûts standards budgétés (les coûts fixes restent inchangés).
+
+#### Conventions de signe : Favorable (F) vs Unfavorable (U) / Adverse (A)
+> **RÈGLE ABSOLUE** : un écart est **Favorable (F)** s'il **augmente le résultat (EBIT)**, et **Unfavorable (U) / Adverse (A)** s'il **diminue le résultat (EBIT)**.
+
+| Type de ligne | Favorable (F) | Unfavorable (U) / Adverse (A) |
+| :--- | :--- | :--- |
+| **Revenus / Marge / Profit** | $\text{Actual} > \text{Budget}$ | $\text{Actual} < \text{Budget}$ |
+| **Coûts / Charges** | $\text{Actual} < \text{Budget}$ | $\text{Actual} > \text{Budget}$ |
+
+#### Tableau complet des formules d'écarts (Cours Chap. 6 + Drury)
+
+Notations : $Q_B, Q_A$ = volumes budgété / réel ; $P_B, P_A$ = prix de vente unitaire budgété / réel ; $u_B, u_A$ = usage (quantité de MP ou heures de MOD par unité produite) budgété / réel ; $c_B, c_A$ = coût unitaire de la MP ou taux horaire MOD budgété / réel ; $\text{UCM}_B, \text{UCM}_A$ = marge sur coût variable unitaire budgétée / réelle.
+
+| Niveau d'analyse | Formule (signe positif = Favorable si écrit ainsi) | Interprétation / Responsable |
+| :--- | :--- | :--- |
+| **Total Variance** | $\text{Actual} - \text{Static Budget}$ (Revenus/Marge) ou $\text{Static Budget} - \text{Actual}$ (Coûts) | $= \text{Sales Volume Variance} + \text{Flexible Budget Variance}$ |
+| **Revenue — Volume Variance** | $(Q_A - Q_B) \times P_B$ | Impact de la variation des quantités vendues au prix budgété (Sales) |
+| **Revenue — Price Variance** | $(P_A - P_B) \times Q_A$ | Impact de la variation du prix de vente sur les quantités réelles (Sales) |
+| **CM — Volume Variance** | $(Q_A - Q_B) \times \text{UCM}_B$ | Impact net des volumes sur la marge (Sales) |
+| **CM — Unit Margin Variance** | $(\text{UCM}_A - \text{UCM}_B) \times Q_A$ | Impact prix de vente + coût unitaire sur la marge |
+| **Direct Material — Volume Variance** | $(Q_B - Q_A) \times u_B \times c_B$ | Variation du coût MP due au volume produit (non contrôlé par la prod.) |
+| **Direct Material — Usage (Efficiency) Variance** | $Q_A \times (u_B - u_A) \times c_B$ | Consommation de MP par unité (Production / Atelier) |
+| **Direct Material — Price (Unit Cost) Variance** | $Q_A \times u_A \times (c_B - c_A)$ | Prix d'achat de la MP sur les quantités réellement consommées (Achats) |
+| **Direct Labor — Volume Variance** | $(Q_B - Q_A) \times h_B \times r_B$ | Variation du coût MOD due au volume |
+| **Direct Labor — Efficiency / Productivity Variance** | $Q_A \times (h_B - h_A) \times r_B$ | Temps passé par unité au taux horaire budgété (Production) |
+| **Direct Labor — Wage Rate Variance** | $Q_A \times h_A \times (r_B - r_A)$ | Taux horaire réel vs budgété sur les heures réelles (RH / Production) |
+| **Fixed Overhead — Expenditure Variance** | $\text{Fixed OH}_B - \text{Fixed OH}_A$ | Dépassement ou économie sur coûts fixes |
+
+*Note sur la décomposition du profit global (Drury, slide 20)* :  
+`Profit Variance` = `Total Sales Margin Variance` (Price + Volume) + `Total Production Cost Variance` (DM Price/Usage + DL Rate/Efficiency + Variable OH Expenditure/Efficiency + Fixed OH Expenditure) + `Selling & Distribution Cost Variances`.  
+*(Les écarts algébriques Sales Mix / Sales Quantity ne sont pas formalisés dans le Chap. 6, mais l'effet mix est analysé qualitativement dans le cas Wilson).*
+
+#### Méthode du tableau en cascade & EBIT Reconciliation Bridge (*Powerchip*)
+Pour passer du **Budget EBIT** à l'**Actual EBIT**, on change **un seul paramètre à la fois** de gauche à droite :
+1. **Budget** ($Q_B, P_B, u_B, c_B, F_B$)
+2. **Flexible Budget** (on passe à $Q_A$) → donne **Volume Variance** sur marge ($= \text{Var. Vol. Revenus} + \text{Var. Vol. Coûts}$)
+3. **FB adjusted with actual price** (on passe à $P_A$) → donne **Sales Price Variance**
+4. **FB adjusted with actual usage** (on passe à $u_A$) → donne **Material Usage Variance**
+5. **FB adjusted with actual unit cost** (on passe à $c_A$) → donne **Material Price/Cost Variance**
+6. **Actual** (on passe à $F_A$) → donne **Fixed/Other Costs Variance**
+
+#### Interdépendances clés entre écarts (slide 19)
+Ne jamais analyser un écart de manière isolée !
+* **Price ↔ Volume** : augmenter le prix génère un écart prix F mais peut provoquer un écart volume U (élasticité).
+* **Quality of material ↔ Usage & Cost** : une MP de meilleure qualité coûte plus cher (Price U) mais réduit les rebuts (Usage F) ; inversement, une MP bas de gamme génère un Price F mais un Usage U.
+* **Labor skills ↔ Hourly rate & Productivity** : embaucher moins qualifié donne un Wage Rate F mais dégrade la productivité (Efficiency U) et peut augmenter le gaspillage matière (Usage U).
+
+---
+
+### 2.6 Dernier chapitre — Indicateurs (Leading vs Lagging), Objectifs & Performance Narratives
+
+> *Note de périmètre* : les slides du dernier chapitre ne sont pas encore dans le dossier local ; cette section synthétise les notions exactes annoncées par le professeur pour l'examen (à compléter dès réception des slides et du Mock Exam Brightspace).
+
+#### Leading vs Lagging Indicators
+Un système de pilotage efficace combine des indicateurs de résultat (**lagging**) et des indicateurs avancés (**leading**) qui mesurent les leviers d'action en amont.
+
+| Critère | Leading Indicators (Indicateurs avancés / de pilotage) | Lagging Indicators (Indicateurs retardés / de résultat) |
+| :--- | :--- | :--- |
+| **Orientation temporelle** | **Tournés vers le futur** : prédisent la performance à venir et donnent un signal d'alerte précoce. | **Tournés vers le passé** : constatent le résultat final après coup (*ex-post*). |
+| **Pilotabilité (*Actionability*)** | **Directement actionnables** par les managers au quotidien (on peut agir sur le levier avant la clôture). | **Difficiles à modifier à court terme** : quand le chiffre tombe, il est trop tard pour corriger la période. |
+| **Mesure** | Souvent opérationnels, qualitatifs ou en volume d'activité. | Souvent financiers, comptables ou agrégés. |
+| **Exemples — Financier** | Taux de conversion des devis, carnet de commandes (*backlog*), pipe commercial. | Chiffre d'affaires, EBIT, ROI, Net Income, Cash Balance. |
+| **Exemples — Clients** | NPS / score de satisfaction, taux de réponse aux réclamations, taux d'adoption produit. | Part de marché, taux de rétention / *churn*, CA par client. |
+| **Exemples — Processus / Qualité** | Taux de défauts en cours de ligne, heures de maintenance préventive, taux de livraison à l'heure (*On-time delivery*). | Coût des retours clients, taux de rebut final, pénalités de retard. |
+| **Exemples — RH / Apprentissage** | Heures de formation par salarié, **eNPS** (*employee NPS*), taux de complétion des formations sécurité. | Turnover volontaire, absentéisme, productivité par employé. |
+| **Exemples — ESG** | Part de fournisseurs audités, % d'énergie renouvelable contractée, projets éco-conception lancés. | Émissions CO2 annuelles (Scopes 1, 2, 3), note ESG globale. |
+
+#### Relier les indicateurs aux objectifs de performance
+Un indicateur n'a de sens que s'il est rattaché à un **objectif précis** et à un **centre de responsabilité** via une chaîne causale claire :
+
+$$\text{Performance Objective} \longrightarrow \text{Operational Driver} \longrightarrow \text{Leading Indicator (agir)} \longrightarrow \text{Lagging Indicator (constater)}$$
+
+| Objectif de performance | Leading Indicator (levier) | Lagging Indicator (résultat) | Centre responsable |
+| :--- | :--- | :--- | :--- |
+| **Croissance rentable du CA** | Nombre de nouveaux prospects qualifiés, taux de transformation | Croissance du CA (*Organic growth*), *Contribution Margin* | *Revenue / Profit Center* |
+| **Fidélisation client** | *On-time delivery %*, score de satisfaction (CSAT / NPS) | Taux de rétention client, *Market share* | *Profit / Operations* |
+| **Maîtrise des coûts de production** | Taux de rebuts (*scrap rate*), heures de maintenance préventive | Coût unitaire standard, *DM Usage* et *DL Efficiency variances* | *Standard Cost Center* |
+| **Transition ESG / Bas carbone** | % d'achats locaux, part d'électricité verte, formation équipes | Émissions CO2 (Scopes 1-2-3), part du CA sur produits durables | *Investment / Profit Center* |
+
+*Piège classique (cas Wilson)* : atteindre un **lagging indicator** financier à court terme (ex. CA total > budget) alors que les **leading indicators** (satisfaction client, *on-time delivery*, eNPS, part de marché) sont sous la cible annonce une dégradation future de la performance.
+
+#### Méthode express du Short Performance Narrative (en fin de chaque exercice)
+Comme **chaque exercice** du partiel se termine par une question ouverte demandant un court narratif, utiliser systématiquement cette structure en 4 temps (4 à 6 phrases claires) :
+
+1. **Facts (Constat global)** : résumer le sens général de la performance (au-dessus ou en dessous de l'objectif / du budget, favorable ou défavorable).
+2. **Figures (Chiffres clés comparés)** : citer les montants ou % exacts en les comparant au référentiel (*vs Budget / Target / N-1*).
+3. **Drivers & Interdependencies (Causes et liens)** :
+   - Sur un exercice de **budget / marge / ROI** : expliquer si l'effet vient du **volume**, du **prix**, du **mix produits** ou des **coûts fixes/variables** (et mentionner le décalage *profit vs cash* s'il s'agit d'un *Cash Budget*).
+   - Sur un exercice de **variances** : distinguer l'effet volume (*Sales Volume*) de l'effet opérationnel (*Flexible Budget* : Price, Usage, Efficiency, Wage Rate), relier les écarts interdépendants (ex. taux horaire F mais efficience U ; prix MP F mais usage U), et signaler même un gros écart **F** s'il cache un risque qualité.
+4. **Inferences & Action (Prudence et recommandation)** : formuler une hypothèse causale prudente (*"may indicate / suggests"*) et proposer 1 action managériale concrète.
+
+> **Phrases types en anglais (prêtes pour l'examen)** :  
+> - *Constat* : "Overall performance was below/above target, with [Metric] reaching [Actual] vs [Budget] (a [X] [F/U] variance)."  
+> - *Décomposition* : "This gap was mainly driven by [Main Driver], which more than offset the positive/negative impact of [Secondary Driver]."  
+> - *Interdépendance* : "The favorable [Wage Rate / Material Price] variance may be linked to the unfavorable [Efficiency / Usage] variance, suggesting that lower-cost inputs reduced productivity/quality."  
+> - *Recommandation* : "Management should investigate [root cause] and monitor [leading indicator] before adjusting [standard / pricing / sourcing]."
+
+---
+
+## 3. Synthèse des cas pratiques résolus
+
+| Cas pratique | Concepts illustrés | Calculs clés et enseignements à maîtriser |
+| :--- | :--- | :--- |
+| **Wilson** | *Performance Narrative*, KPI Dashboard vs Segmented P&L, Commercial vs Financial performance | **Dataset 1** : 2 KPIs > target (Sales €2,2M vs €2,0M ; Core Profit 17 % vs 12 %), 6 KPIs < target (On-time delivery 90 % vs 97 %, Satisfaction 1,2 vs 1,3, Market share 18 % vs 19 %, Training & eNPS, Solar 50 % vs 75 %). **Dataset 2** : la hausse globale du CA masque une chute du segment *Core* (€950k vs €1,1M ; part du CA 43 % vs 55 %), compensée par du *Non-Core* moins rentable, et une hausse des coûts fixes (€200k vs €150k) qui fait baisser la marge nette de 1,5 pt. |
+| **Motorclick** | Organigramme analytique, *Responsibility Centers* | 7 usines (filiales prod.), 12 filiales distrib. (3 zones : EMEA, America, Africa-ROW) servant 2 divisions (*Shutters*, *Other Apps*), Holding (R&D + support). Attention : bien séparer la logique analytique de consolidation (qui remonte dans qui) des considérations RH/gouvernance. |
+| **Wagon Grills & Lawali** | *Variable Costing* vs *Absorption Costing*, BEP | **Wagon Grills** (Variable) : Unit product cost = $\$50+\$80+\$20=\$150$ (S&A $\$10$ exclu du stock) ; $\text{UCM}=\$210-\$160=\$50$ ; $\text{BEP}=\$985\,000/\$50=19\,700$ unités ; perte de $-\$35\,000$ à $19\,000$ unités. **Lawali** (Absorption) : Fixed Mfg OH/u = $\$300\,000/25\,000=\$12$ → Unit product cost = $\$18+\$12=\$30$ ; COGS (20k u) = $\$600\,000$ ; EBIT = $\$130\,000$. |
+| **Shannon** | *Segmented Income Statement* | Total Sales $\$500\text{k}$ (CM 46 % = $\$230\text{k}$). North : CM $\$150\text{k}$ à 50 % → Sales = $\$300\text{k}$. Par différence South Sales = $\$200\text{k}$, CM = $\$80\text{k}$ (40 %). Common FC = $\$90\text{k}$, EBIT = $\$10\text{k}$ → Total Segment Margin = $\$100\text{k}$. South Segment Margin = $\$30\text{k}$ → North = $\$70\text{k}$. |
+| **Martin & Currington** | *Absorption Cost-Plus Pricing* + limite volume | **Martin** : Invest $\$200\text{k}$, ROI 18 % (Target EBIT $\$36\text{k}$), 16k u. Unit cost = $\$7+\$5+\$2+(\$116\text{k}/16\text{k})=\$21,25$. Mark-up % = $(\$36\text{k}+\$16\text{k}+\$50\text{k})/\$340\text{k}=30\%$. Prix = $\$27,63$. **Currington** : à 12k u, prix = $\$20,25$ (ROI 16 %). Si ventes réelles = 10k u à $\$20,25$, EBIT chute à $\$1\,500$ (**ROI = 1 %** !). Recalculer le prix à 10k u fait grimper le prix à **$\$22,50$** (+11 %), risquant d'effondrer encore la demande. |
+| **Best Books** | Identification coûts V/F/M (*High-Low Method*), prévision P&L | Entre 1 000 et 2 000 u : DM (4€/u) et DL (3€/u) = V ; Selling OH (1 000€) = F ; Prod. OH passe de 3 500€ à 5 000€ = **Mixed**. $v = (5\,000-3\,500)/1\,000 = 1,5\text{ €/u}$ ; $F = 3\,500 - 1\,500 = 2\,000\text{ €}$. À 3 000 u : Prod. OH = $2\,000 + 3\,000 \times 1,5 = 6\,500\text{ €}$ ; Earnings = **61 500 €**. |
+| **BS Bike Handle Muffs** | Simulation CVP (*What-if*) & BEP | Situation actuelle : 5 000 u, Prix 60€, CM 175k€ → UCM = 35€, UVC = 25€, TFC = 100k€ → EBIT = 75k€. Plan N+1 : UVC −20 % (= 20€, UCM = 40€) et TFC = 115k€ → CM = 200k€, EBIT = 85k€ (+13 %), **BEP = 115 000 / 40 = 2 875 unités**. |
+| **PMR (Parcels & Passengers)** | Budget flexible multi-inducteurs + inflation | Année N : 1 024 passagers, 24 250 kg, coûts totaux £924 400 (70 % var = £647 080 ; 30 % fixes = £277 320). Var passagers (60 %) = £388 248 → **£379,15/pssg** ; Var colis (40 %) = £258 832 → **£10,67/kg**. Prévision 3 mois (209 pssg, 7 200 kg, +3 % sur coûts var, +£10k sur fixes) : Pssg = $209 \times 379,15 \times 1,03 = \mathbf{£81\,619}$ ; Colis = $7\,200 \times 10,67 \times 1,03 = \mathbf{£79\,155}$ ; Fixes = $(277\,320 / 4) + 10\,000 = \mathbf{£79\,330}$ ; Total = £240 104. |
+| **Budgex** | **Master Budget complet** (industriel, M1-M3, WAUC, TVA, Cash, P&L, Bilan) | Ventes M1-M3 : 10k, 12k, 9k u à 70€ HT (M4 = 8k u). SF PF = 50 % des ventes M+1 → Prod M1 = $10\text{k}+6\text{k}-5\text{k}=11\text{k u}$. MP : 5 u/PF, SF MP = 20k u → Achats M1 = $55\text{k}+20\text{k}-22\text{k}=53\text{k u}$ à 3€ HT = 159k€. Valorisation MP et PF au **WAUC** chaque mois. TVA 20 % : TVA à payer M1 = $140\text{k} - 64,2\text{k} = 75,8\text{k}$ (décaissée en M2 ; M1 paie 79,5k€ du bilan M0). Cash M1-M3 : encaissements TTC (50 % comptant / 50 % à 30j), fournisseurs MP payés à 30j, CapEx M2 = 120k€ HT (**144k€ TTC** en cash, TVA déductible 24k€). P&L par nature = P&L par fonction (**EBT trimestre = 131 406,57 €**). |
+| **Wellbeing** | Master Budget **Services** (trimestriel, coûts par paliers, emprunt, IS, P&L par unité) | Coûts par paliers : 1 advisor max / 50 clients (Q1-Q2 : 3 ; Q3-Q4 : 4), 1 open space / 3 advisors (Q1-Q2 : 1 ; Q3-Q4 : 2 → CapEx 15k€ en Q1 et Q3, amorti sur 3 ans = 1 250€/trim/open space), 1 assistant / open space. Emprunt 50k€ à 6 %/an sur 12 trimestres ($i=1,5\%$) → annuité constante = **4 584,00 €**. IS à 33,33 % calculé sur **EBT cumulé** (pertes Q1 reportées sur Q2-Q3). Réconciliation P&L BD (+627 830 €) + A&P (−469 779 €) = Net Income Groupe (**158 051 €**). |
+| **Tiny House** | Master Budget multi-marchés (*Housing* vs *Leisure*), allocation des coûts communs | 2 segments (5 700 Housing à 33k€, 1 180 Leisure à 36k€), canal online (remises 15 %/20 % + commissions) vs traditionnel (incentives 5 %/7 %). Délais : clients 30j, fournisseurs 45j, salaires 0j. Emprunt passé 10M€ avec franchise capital 24 mois (intérêts seuls 22 917€/mois en N+1). Clés de répartition pour P&L par marché : Marketing & G&A au prorata des **heures projet** (40h Housing / 60h Leisure), Ops au **nombre de projets**, Financier **50/50**. |
+| **Powerchip** | Décomposition complète des écarts & **EBIT Bridge** | Budget : 1 000 u, P=2,76, u=2,0, c=1,0, Fixes=672,5 → EBIT=**87,5**. Actual : 800 u, P=3,16, u=1,9, c=1,2, Fixes=683,1 → EBIT=**20,9** (Total Var = **−66,6 U**). Bridge : `87,5` − Volume CM `152 U` (`552 U` rev + `400 F` MP) + Price `320 F` + Usage `80 F` − Cost MP `304 U` − Fixes `10,6 U` = `20,9`. |
+| **Pro-Arrow** | Écart sur Marge sur Coût Variable (Revenus vs Coûts directs) | Budget : 300 u, P=8 000, Cost=6 800 (UCM=1 200) → CM=360k. Actual : 230 u, P=7 950, Cost=6 700 (UCM=1 250) → CM=287,5k (Total Var = **72 500 U**). Par CM : Volume = $(230-300)\times 1\,200 = \mathbf{84\,000\text{ U}}$ ; Unit Margin = $(1\,250-1\,200)\times 230 = \mathbf{11\,500\text{ F}}$ (dont Sales Price 11 500 U et Unit Cost 23 000 F). |
+| **Cittadoro** | Écarts MP (Prix/Usage), MOD (Efficiency/Wage Rate), CM (Volume/Unit Margin) | **Parkas (MP)** : Kit Price = $250\text{k}\times 1\times(1,83-1,90)=\mathbf{17\,500\text{ A}}$ ; Textile Usage = $250\text{k}\times(2,1-2,2)\times 5,34=\mathbf{133\,500\text{ A}}$ (Total 151k A). **Golf shorts (MOD)** : 510k u, 21 min réelles vs 20 min budgétées → Efficiency = $510\text{k}\times\frac{20-21}{60}\times 21,762=\mathbf{184\,977\text{ A}}$ ; Wage Rate = $510\text{k}\times\frac{21}{60}\times(21,762-22)=\mathbf{42\,483\text{ A}}$ (Total 227 460 A). **Tracksuits (CM)** : Volume = $(620\text{k}-640\text{k})\times 6,6=\mathbf{132\,000\text{ A}}$ ; Unit Margin = $(7,1-6,6)\times 620\text{k}=\mathbf{310\,000\text{ F}}$ (Total 178k F). |
+| **Miramar** | **Flexed Budget** (coûts semi-variables & par paliers) + Memo managérial | Volume réel = 60 000 jumelles. Énergie semi-variable : Var = $60\text{k}\times £18 = £1\,080\text{k}$ (+ Fixe £440k). Maintenance **par paliers** : £149k par tranche de 10 000 u → $6 \times £149\text{k} = £894\text{k}$. Flexed Profit = £4 730k vs Actual £2 785k (**£1 945k A**). Baisse de prix (£300 → £275) = **£1 500k A** sur Turnover non compensée. **Leçon** : investiguer aussi le **Labour £260k F** (main-d'œuvre moins qualifiée expliquant potentiellement le gaspillage MP A/B/C ?). |
+| **Rockrider 3S** | Écart de marge N vs N-1 (comparaison temporelle) | N-1 : 11 500 u, P=200, C=75 (UCM=125) → CM=1 437,5k. N : 11 300 u, P=190, C=69 (UCM=121) → CM=1 367,3k (**−70 200 U**). Décomposition CM : Volume = $-200\times 125 = \mathbf{25\,000\text{ U}}$ ; Unit Margin = $-4\times 11\,300 = \mathbf{45\,200\text{ U}}$ (soit Price 113 000 U + Unit Cost 67 800 F). |
+| **Wheeler** | Écarts MP (tout F) vs MOD (tout A sauf volume) | Budget 1 200 u vs Actual 1 100 u. **MP** : Volume 150 F, Usage $1\,100\times(1-0,9)\times 1,5=165\text{ F}$, Cost $1\,100\times 0,9\times(1,5-1,45)=49,5\text{ F}$ (Total 364,5 F). **MOD** : Volume 2 400 F, Productivity $1\,100\times(2-2,2)\times 12=\mathbf{2\,640\text{ A}}$, Wage Rate $1\,100\times 2,2\times(12-12,05)=\mathbf{121\text{ A}}$ (Total 361 A). La perte de productivité annule l'économie de volume. |
+
+---
+
+## 4. Pièges d'examen à éviter absolument
+
+1. **Inversion de signe Favorable (F) vs Unfavorable (U) / Adverse (A)** :
+   * Pour un **coût**, `Actual < Budget` est **F** (on a dépensé moins) ; pour un **revenu/marge**, `Actual < Budget` est **U**.
+   * *Piège classique* : une baisse des ventes ($Q_A < Q_B$) crée un écart de volume **U** sur les revenus, mais **F** sur les coûts variables ! L'effet net sur la marge (CM Volume Variance) est toujours du signe des revenus (si $\text{UCM}_B > 0$).
+2. **Comparer Actual au Static Budget au lieu du Flexible Budget** :
+   * Un dépassement de coût variable quand le volume réel dépasse le budget n'est **pas** forcément une mauvaise gestion (cf. *Rick's Hairstyling*). Il faut d'abord recalculer le **Flexible Budget** au volume réel $Q_A$.
+3. **Se tromper de quantité/prix de référence dans les formules d'écarts MP et MOD** :
+   * **Usage / Efficiency Variance** : valorisée au **coût/taux budgété** ($c_B$ ou $r_B$) sur le **volume réel** ($Q_A$).
+   * **Price / Wage Rate Variance** : appliquée à la **quantité réelle consommée** ($Q_A \times u_A$ ou $Q_A \times h_A$).
+   * *Astuce de vérification* : $\text{Usage Var.} + \text{Price Var.} = \text{Flexible Budget Cost} - \text{Actual Cost}$.
+4. **Pièges du Cash Budget (Trésorerie)** :
+   * **HT vs TTC** : le P&L est **toujours HT**, le Cash Budget est **toujours TTC** pour les ventes, achats MP, charges externes et CapEx. Les **salaires, commissions, intérêts et remboursements d'emprunt** n'ont **pas de TVA**.
+   * **Amortissements (*Depreciation*)** : présents dans le P&L (et dans le COGM en absorption), **JAMAIS** dans le Cash Budget.
+   * **Décalages de paiement** : ne pas oublier d'encaisser les *Receivables* du bilan d'ouverture M0 et de décaisser les *Payables* (fournisseurs et TVA à payer) du bilan M0 dès M1 !
+   * **TVA** : la TVA collectée/déductible de M1 détermine la *VAT Payable* de M1, qui est décaissée en **M2** (et celle de M3 reste au passif du bilan final).
+5. **Coûts fixes unitaires et Cost-Plus Pricing** :
+   * En *Absorption Costing*, on divise les *Fixed Mfg Overhead* par les **unités produites** (et non vendues) pour obtenir le coût produit unitaire.
+   * En *Variable Costing*, les coûts fixes de production ne sont jamais stockés.
+6. **ROI : numérateur et dénominateur** :
+   * Utiliser **Net Operating Income (EBIT)** (pas le résultat net après intérêts et impôts) et **Average Operating Assets** (en excluant les actifs hors exploitation).
+7. **Coûts semi-variables et coûts par paliers (*Stepped costs*)** :
+   * Dans un budget flexible, la part fixe d'un coût mixte ne varie pas avec le volume, seule la part variable varie (cf. *Miramar* énergie, *Best Books* production overhead). Un coût par paliers (maintenance *Miramar*, open spaces *Wellbeing*) saute dès qu'on franchit un seuil.
+
+---
+
+## 5. Sujet Blanc Format Partiel Réel (Closed Book, Papier, Exos + Narratifs + Questions Ouvertes)
+
+Conditions d'entraînement recommandées : **feuille blanche, stylo, calculatrice simple/scientifique (zéro smartphone, zéro formulaire)**. Sur **chaque exercice**, rédiger les formules littérales, les calculs intermédiaires **et la question ouverte finale (short narrative)**.
+
+### Partie A : 3 Questions Ouvertes Courtes (Concepts clés du cours)
+
+1. **Décentralisation & Centres de responsabilité.** Expliquez le *Controllability Principle* et distinguez la façon dont un manager est évalué dans un *Standard Cost Center*, un *Discretionary Cost Center*, un *Profit Center* et un *Investment Center*.
+2. **Budgétisation & Contrôle.** Pourquoi comparer l'*Actual* au *Static Budget* peut-il induire en erreur ? Expliquez le rôle du *Flexible Budget* et du *Management by Exception* dans le cycle de contrôle.
+3. **Processus budgétaire & Fixation de prix.** Comparez *Top-down* et *Participative Budgeting* (en précisant le risque de *budgetary slack*), puis expliquez la limite majeure de l'*Absorption Cost-Plus Pricing* illustrée par l'exercice *Currington*.
+
+---
+
+### Partie B : Dernier chapitre (Leading vs Lagging, Objectifs & Performance Narrative)
+
+Une entreprise industrielle vise deux objectifs stratégiques pour N+1 : **(O1) Améliorer la fidélisation et la croissance rentable du segment B2B** et **(O2) Réduire les coûts de non-qualité en production**.  
+Le tableau de bord trimestriel affiche les 6 indicateurs suivants :
+
+| Indicateur | Cible Q1 | Réel Q1 |
+| :--- | :---: | :---: |
+| 1. Chiffre d'affaires total | 2 000 k€ | 2 120 k€ |
+| 2. Taux de livraison à l'heure (*On-time delivery*) | 96 % | 88 % |
+| 3. Marge d'exploitation (EBIT %) | 12,0 % | 9,8 % |
+| 4. Taux de rebuts sur ligne (*Scrap rate*) | 2,0 % | 4,5 % |
+| 5. Heures de maintenance préventive réalisées | 400 h | 260 h |
+| 6. Score de satisfaction client (CSAT /5) | 4,4 | 3,9 |
+
+**Questions :**
+1. Classez chacun des 6 indicateurs en **Leading** ou **Lagging indicator**.
+2. Reliez chaque indicateur à l'objectif **O1** ou **O2** en expliquant la chaîne causale.
+3. Rédigez un **short performance narrative** (5 à 6 lignes en anglais) évaluant la performance de Q1 et alertant sur les risques pour Q2.
+
+---
+
+### Partie C : 4 Exercices Type Examen (avec Short Ending Open Question sur chaque exercice)
+
+#### Exercice 1 — Segmented P&L, Target ROI & Absorption Cost-Plus Pricing
+Une division prévoit d'investir **400 000 €** pour lancer un produit avec un **ROI cible de 15 %** et un volume prévu de **8 000 unités**. Coûts unitaires variables de production : `DM = 12 €`, `DL = 8 €`, `Var. Mfg OH = 4 €`. Coûts fixes de production = `48 000 €`. Frais S&A : `Var. S&A = 3 €/u`, `Fixed S&A = 36 000 €`.
+1. Calculez le coût produit unitaire en *Absorption Costing*, le *Mark-up %* et le prix de vente *Cost-Plus*.
+2. Reconstruisez le *Segmented Income Statement* prévisionnel (format contribution) pour vérifier le ROI.
+3. Si les ventes réelles tombent à **6 000 unités** au même prix de vente, quels deviennent la *Segment Margin* et le *ROI* ? Quel serait le nouveau prix *Cost-Plus* recalculé à 6 000 unités ?
+4. **Short ending open question :** Rédigez un court narratif (4-5 lignes en anglais) commentant la sensibilité du ROI au volume et le risque stratégique de la méthode *Cost-Plus* dans ce cas.
+
+#### Exercice 2 — High-Low Method & Analyse CVP
+Les frais généraux de production (*Production Overhead*) s'élèvent à **26 000 €** pour **5 000 unités** et à **34 000 €** pour **9 000 unités**. Par ailleurs, le prix de vente est de **25 €/unité**, les coûts variables unitaires hors frais généraux de production sont `DM = 6 €`, `DL = 4 €`, `Var. S&A = 1 €`, et les frais fixes S&A sont de **20 000 €**.
+1. Déterminez la formule de coût des frais généraux de production ($F + v \times Q$) par la *High-Low Method* et calculez leur montant budgété pour **7 000 unités**.
+2. Calculez l'*UCM*, le *CM Ratio*, le seuil de rentabilité (*Break-Even Point*) en unités et en euros, ainsi que l'EBIT à **7 000 unités**.
+3. **Short ending open question :** Rédigez un court narratif (3-4 lignes en anglais) évaluant la structure de coûts, la marge de sécurité à 7 000 unités et l'une des limites du modèle CVP linéaire si la production devait doubler.
+
+#### Exercice 3 — Master Budget : Production, Achats MP, TVA & Cash Budget (M1)
+Ventes prévues : `M1 = 5 000 unités`, `M2 = 6 000 unités` à **40 € HT/unité** (TVA 20 %).  
+Stocks : Stock initial PF (début M1) = `1 000 u`, Stock final souhaité PF = `20 %` des ventes du mois suivant. Chaque unité nécessite `2 kg` de MP. Stock initial MP = `2 400 kg`, Stock final souhaité MP = `3 000 kg`. Prix d'achat MP = **5 € HT/kg** (TVA 20 %).  
+Règles de trésorerie M1 :
+- Clients M1 : `50 %` encaissés comptant en M1, `50 %` en M2. Créances clients au bilan d'ouverture M0 = `90 000 €` (encaissées en M1).
+- Fournisseurs MP : payés à 30 jours (les achats M1 sont payés en M2 ; dettes fournisseurs M0 = `48 000 €` payées en M1).
+- Salaires M1 = `35 000 €` (payés comptant, sans TVA). Charges externes M1 = `12 000 € HT` (TVA 20 %, payées comptant). Dotation aux amortissements M1 = `6 000 €`. TVA à payer de M0 = `18 000 €` (payée en M1). Trésorerie initiale début M1 = `25 000 €`.
+1. Calculez la production requise en M1 (en unités) et les achats de MP en M1 (en kg et en € HT).
+2. Calculez le total des encaissements M1, le total des décaissements M1 et la trésorerie finale fin M1.
+3. Calculez la *VAT Payable* au titre de M1 (qui sera décaissée en M2).
+4. **Short ending open question :** Rédigez un court narratif (4 lignes en anglais) expliquant la santé de trésorerie de M1 et pourquoi le cash généré en M1 diffère du résultat comptable (P&L).
+
+#### Exercice 4 — Variance Analysis complète (Revenus, CM, DM, DL)
+Données pour un produit unique :
+- **Budget** : `1 000 unités`, Prix de vente = `100 €`, MP = `2 kg/u` à `10 €/kg`, MOD = `1,5 h/u` à `20 €/h`.
+- **Réel** : `900 unités`, Prix de vente = `106 €`, MP = `1 980 kg` au total (`2,2 kg/u`) payés `9 €/kg` (`17 820 €`), MOD = `1 260 h` au total (`1,4 h/u`) payées `22 €/h` (`27 720 €`).
+1. Calculez les écarts sur **Revenus** (*Sales Volume Variance*, *Sales Price Variance*) et sur **Contribution Margin** (*CM Volume Variance*, *CM Unit Margin Variance*, *Total CM Variance*).
+2. Calculez les écarts sur **Direct Materials** (*Volume*, *Usage*, *Price*) et vérifiez le *DM Flexible Budget Variance*.
+3. Calculez les écarts sur **Direct Labor** (*Volume*, *Efficiency*, *Wage Rate*) et vérifiez le *DL Flexible Budget Variance*.
+4. **Short ending open question :** Rédigez un court narratif (5-6 lignes en anglais) expliquant les causes principales de l'écart de marge, en reliant les écarts interdépendants (Prix vs Volume, Prix MP vs Usage MP, Taux horaire vs Productivité MOD).
+
+---
+
+### Corrigé détaillé (avec modèles de Short Narratives)
+
+#### Partie A — Points attendus
+1. **Décentralisation & Centres** : selon le *Controllability Principle*, un manager ne doit être jugé que sur ce qu'il contrôle. *Standard Cost Center* : contrôle les coûts unitaires, le volume et la qualité (ex. usine). *Discretionary Cost Center* : contrôle une enveloppe budgétaire et la qualité de service (ex. RH, R&D). *Profit Center* : contrôle revenus et coûts (Contribution / Segment Margin). *Investment Center* : contrôle revenus, coûts et actifs investis (ROI, Residual Income).
+2. **Static vs Flexible Budget** : le *Static Budget* reste figé au volume prévu ($Q_B$), donc comparer *Actual* à *Static* mélange l'effet volume et l'efficience opérationnelle. Le *Flexible Budget* recalcule les revenus et coûts variables au volume réel ($Q_A$) pour isoler la performance opérationnelle. Le *Management by Exception* consiste à n'investiguer que les écarts significatifs (en valeur, % ou tendance), y compris les gros écarts favorables.
+3. **Budgeting & Cost-Plus** : le *Top-down* est rapide et aligné sur la stratégie mais peu motivant ; le *Participative* améliore l'adhésion et la précision terrain mais crée un risque de *budgetary slack* (objectifs sous-estimés ou coûts gonflés pour sécuriser les primes). Limite de *Currington* : le *Cost-Plus* ignore l'élasticité-prix ; si le volume baisse, les coûts fixes unitaires montent, ce qui pousse à augmenter le prix et réduit encore plus la demande.
+
+#### Partie B — Corrigé Dernier chapitre
+1. **Classification** :
+   - **Leading indicators** : `2. On-time delivery` (88 % vs 96 %), `4. Scrap rate` (4,5 % vs 2,0 %), `5. Preventive maintenance hours` (260 h vs 400 h), `6. CSAT` (3,9 vs 4,4).
+   - **Lagging indicators** : `1. Total Sales` (2 120 k€ vs 2 000 k€), `3. EBIT %` (9,8 % vs 12,0 %).
+2. **Connexion aux objectifs** :
+   - **O1 (Fidélisation & croissance rentable)** : `5/2` (*On-time delivery*) et `6` (*CSAT*) sont les *leading indicators* qui prédisent la rétention et la croissance future (`1. Sales` et `3. EBIT %`).
+   - **O2 (Réduction des coûts de non-qualité)** : `5. Preventive maintenance` (levier en amont) influence directement `4. Scrap rate` (rebuts en ligne), qui dégrade ensuite `3. EBIT %` (lagging).
+3. **Model Short Performance Narrative (EN)** :
+   > "In Q1, commercial top-line performance exceeded target (Sales at €2,120k vs €2,000k, +6%), but overall profitability lagged expectations with EBIT margin falling to 9.8% against a 12.0% target. This financial shortfall appears driven by operational leading indicators: preventive maintenance dropped sharply (260h vs 400h), which may have caused the surge in scrap rate (4.5% vs 2.0%) and weighed on margins. Meanwhile, low on-time delivery (88% vs 96%) and weaker customer satisfaction (3.9 vs 4.4) create a high risk of churn and slower revenue growth in Q2. Management should immediately restore preventive maintenance schedules and prioritize delivery reliability to protect both Q2 margins and B2B retention."
+
+#### Partie C — Corrigé des Exercices & Narratifs modèles
+
+* **Exercice 1** :
+  1. $\text{Fixed Mfg OH/u} = 48\,000 / 8\,000 = 6\text{ €}$ → $\text{Absorption Unit Cost} = 12 + 8 + 4 + 6 = \mathbf{30\text{ €}}$.  
+     $\text{Target EBIT} = 400\,000 \times 15\% = 60\,000\text{ €}$ ; $\text{S\&A totaux} = (8\,000 \times 3) + 36\,000 = 60\,000\text{ €}$ ; $\text{Cost Base} = 8\,000 \times 30 = 240\,000\text{ €}$.  
+     $\text{Mark-up \%} = \frac{60\,000 + 60\,000}{240\,000} = \mathbf{50\%}$ → $\text{Selling Price} = 30 \times 1,50 = \mathbf{45\text{ €}}$.
+  2. *Segmented P&L (8 000 u)* : Sales = `360 000 €`, Variable Costs (`27 €/u`) = `216 000 €`, **CM = `144 000 €`** (`40 %`), Traceable Fixed Costs (`48k + 36k`) = `84 000 €`, **Segment Margin = `60 000 €`** → $\text{ROI} = 60\,000 / 400\,000 = \mathbf{15\%}$.
+  3. *À 6 000 u (prix 45 €)* : CM = $6\,000 \times 18 = 108\,000\text{ €}$ → Segment Margin = $108\,000 - 84\,000 = \mathbf{24\,000\text{ €}}$ → $\text{ROI} = 24\,000 / 400\,000 = \mathbf{6\%}$.  
+     *Prix Cost-Plus recalculé à 6 000 u* : Fixed Mfg OH/u = $48\,000 / 6\,000 = 8\text{ €}$ → Unit Cost = `32 €` ; Cost Base = `192 000 €` ; S&A = $18\,000 + 36\,000 = 54\,000\text{ €}$ ; $\text{Mark-up \%} = (60\,000 + 54\,000) / 192\,000 = 59,375\%$ → $\text{Price} = 32 \times 1,59375 = \mathbf{51,00\text{ €}}$ (+13,3 %).
+  4. **Model Short Narrative (EN)** :
+     > "At the planned volume of 8,000 units, the €45 price achieves the 15% target ROI (€60,000 segment margin). However, a 25% drop in volume to 6,000 units reduces ROI sharply to 6% (€24,000 margin) because €84,000 of fixed costs cannot adjust in the short term (high operating leverage). Mechanically recalculating a Cost-Plus price at 6,000 units would push the price up by 13.3% to €51.00, which ignores price elasticity and risks triggering a downward demand spiral. Management should focus on volume recovery or fixed-cost flexibility rather than raising prices."
+
+* **Exercice 2** :
+  1. $v = \frac{34\,000 - 26\,000}{9\,000 - 5\,000} = \mathbf{2\text{ €/u}}$ ; $F = 26\,000 - (5\,000 \times 2) = \mathbf{16\,000\text{ €}}$ → $\text{Prod. OH} = 16\,000 + 2Q$. Pour 7 000 u : $16\,000 + 14\,000 = \mathbf{30\,000\text{ €}}$.
+  2. $\text{UVC} = 6 + 4 + 2 + 1 = 13\text{ €}$ → $\text{UCM} = 25 - 13 = \mathbf{12\text{ €}}$ ; $\text{CM Ratio} = 12 / 25 = \mathbf{48\%}$.  
+     $\text{TFC} = 16\,000 + 20\,000 = 36\,000\text{ €}$.  
+     $\text{BEP (units)} = 36\,000 / 12 = \mathbf{3\,000\text{ unités}}$ ; $\text{BEP (€)} = 36\,000 / 0,48 = \mathbf{75\,000\text{ €}}$.  
+     À 7 000 u : $\text{EBIT} = (7\,000 \times 12) - 36\,000 = \mathbf{48\,000\text{ €}}$.
+  3. **Model Short Narrative (EN)** :
+     > "With a 48% contribution margin ratio and €36,000 of fixed costs, the break-even point is 3,000 units (€75,000 in sales). At 7,000 units, the business operates well above break-even (a 4,000-unit margin of safety) and generates €48,000 in EBIT. However, doubling production would likely violate linear CVP assumptions, as fixed costs tend to increase in steps (new equipment or supervision) and capacity bottlenecks may arise."
+
+* **Exercice 3** :
+  1. *Production M1* : $\text{Ending FG} = 20\% \times 6\,000 = 1\,200\text{ u}$ → $\text{Prod M1} = 5\,000 + 1\,200 - 1\,000 = \mathbf{5\,200\text{ unités}}$.  
+     *Achats MP M1* : $\text{Consommation} = 5\,200 \times 2 = 10\,400\text{ kg}$ → $\text{Achats} = 10\,400 + 3\,000 - 2\,400 = \mathbf{11\,000\text{ kg}}$, soit $11\,000 \times 5 = \mathbf{55\,000\text{ € HT}}$.
+  2. *Encaissements M1* : Ventes M1 TTC = $5\,000 \times 40 \times 1,20 = 240\,000\text{ € TTC}$. Encaissement comptant (50 %) = `120 000 €` + Créances M0 = `90 000 €` → **Total Cash Collections = `210 000 €`**.  
+     *Décaissements M1* : Fournisseurs M0 = `48 000 €` + Salaires = `35 000 €` + Charges externes TTC ($12\,000 \times 1,20$) = `14 400 €` + TVA M0 = `18 000 €` (amortissements `6 000 €` exclus !) → **Total Cash Payments = `115 400 €`**.  
+     *Trésorerie finale M1* : $25\,000 + 210\,000 - 115\,400 = \mathbf{119\,600\text{ €}}$.
+  3. *VAT Payable M1* : $\text{Collected VAT} = 200\,000 \times 20\% = 40\,000\text{ €}$ ; $\text{Deductible VAT} = (55\,000 + 12\,000) \times 20\% = 13\,400\text{ €}$ → **VAT Payable M1 = `26 600 €`** (décaissée en M2).
+  4. **Model Short Narrative (EN)** :
+     > "M1 shows strong liquidity, with ending cash rising from €25,000 to €119,600 (+€94,600 net cash inflow). This cash surge does not equal M1 accounting profit: collections include €90,000 of prior-period receivables while 50% of M1 sales (€120,000 TTC) are deferred to M2, and M1 raw material purchases (€66,000 TTC) as well as M1 VAT payable (€26,600) will only be paid in M2, whereas €6,000 of depreciation is a non-cash expense."
+
+* **Exercice 4** :
+  *Budget CM* = $1\,000 \times (100 - 20 - 30) = 50\,000\text{ €}$ ($\text{UCM}_B = 50\text{ €}$).  
+  *Actual CM* = $900 \times (106 - 19,80 - 30,80) = 900 \times 55,40 = 49\,860\text{ €}$ → **Total CM Variance = `140 € U`**.
+  1. **Revenus & CM** :
+     - $\text{Sales Volume Variance} = (900 - 1\,000) \times 100 = \mathbf{10\,000\text{ € U}}$
+     - $\text{Sales Price Variance} = (106 - 100) \times 900 = \mathbf{5\,400\text{ € F}}$
+     - $\text{CM Volume Variance} = (900 - 1\,000) \times 50 = \mathbf{5\,000\text{ € U}}$
+     - $\text{CM Unit Margin Variance} = (55,40 - 50) \times 900 = \mathbf{4\,860\text{ € F}}$ (check : $5\,000\text{ U} + 4\,860\text{ F} = \mathbf{140\text{ € U}}$).
+  2. **Direct Materials** :
+     - $\text{DM Volume Variance} = (1\,000 - 900) \times 2 \times 10 = \mathbf{2\,000\text{ € F}}$
+     - $\text{DM Usage Variance} = 900 \times (2,0 - 2,2) \times 10 = \mathbf{1\,800\text{ € U}}$
+     - $\text{DM Price Variance} = 900 \times 2,2 \times (10 - 9) = \mathbf{1\,980\text{ € F}}$
+     - *Check FB Variance* : $\text{FB} (18\,000) - \text{Actual} (17\,820) = \mathbf{180\text{ € F}} = 1\,800\text{ U} + 1\,980\text{ F}$.
+  3. **Direct Labor** :
+     - $\text{DL Volume Variance} = (1\,000 - 900) \times 1,5 \times 20 = \mathbf{3\,000\text{ € F}}$
+     - $\text{DL Efficiency Variance} = 900 \times (1,5 - 1,4) \times 20 = \mathbf{1\,800\text{ € F}}$
+     - $\text{DL Wage Rate Variance} = 900 \times 1,4 \times (20 - 22) = \mathbf{2\,520\text{ € U}}$
+     - *Check FB Variance* : $\text{FB} (27\,000) - \text{Actual} (27\,720) = \mathbf{720\text{ € U}} = 1\,800\text{ F} + 2\,520\text{ U}$.
+  4. **Model Short Narrative (EN)** :
+     > "Total contribution margin was slightly below budget at €49,860 vs €50,000 (€140 U). The €5,000 U volume drop (900 vs 1,000 units) was almost offset by a €4,860 F unit margin variance, mainly driven by higher selling prices (€5,400 F), which may themselves explain the lower sales volume. On the cost side, purchasing cheaper materials (€1,980 F price variance) may have caused higher waste (€1,800 U usage variance), leaving only a €180 F net material gain. Conversely, paying a higher hourly wage (€2,520 U) appears linked to better labor productivity (€1,800 F efficiency), though not enough to cover the rate overrun (€720 U net labor variance)."
+
+---
+
+## 6. Mock Exam Officiel BBA3 — Corrigé Complet & Barème (53 pts)
+
+> Ce sujet officiel déposé par le professeur sur Brightspace donne la structure exacte attendue à l'examen : **1 budget flexible avec séparation V/F/M**, **1 analyse d'écarts de revenus + stratégie**, **1 analyse d'écarts de coûts + paragraphe d'interdépendances**, **2 questions ouvertes courtes** et **1 dashboard KPIs (objectifs, leading/lagging, narratif)**.
+
+### Exercise 1 : Big Blue Diving — Budget Elaboration V2 à 175h (11 pts)
+
+* **Analyse du comportement des coûts (entre $q_1 = 80\text{ h}$ et $q_2 = 200\text{ h}$, $\Delta q = 120\text{ h}$)** :
+  * **Revenue** : $32\,000/80 = 400\text{ /h}$ et $80\,000/200 = 400\text{ /h}$ → **Purely Variable** ($400q$). À 175 h : **70 000,00**.
+  * **Wages & salaries** : $v = \frac{36\,400 - 21\,520}{200 - 80} = \frac{14\,880}{120} = \mathbf{124\text{ /h}}$ ; $F = 36\,400 - (200 \times 124) = \mathbf{11\,600}$ → **Mixed**. À 175 h : $11\,600 + 21\,700 = \mathbf{33\,300,00}$.
+  * **Supplies** : $400/80 = 5\text{ /h}$ et $1\,000/200 = 5\text{ /h}$ → **Purely Variable** ($5q$). À 175 h : **875,00**.
+  * **Equipment rental** : $v = \frac{6\,900 - 4\,140}{120} = \frac{2\,760}{120} = \mathbf{23\text{ /h}}$ ; $F = 6\,900 - (200 \times 23) = \mathbf{2\,300}$ → **Mixed**. À 175 h : $2\,300 + 4\,025 = \mathbf{6\,325,00}$.
+  * **Insurance** : $4\,000 = 4\,000$ → **Purely Fixed** (**4 000,00**).
+  * **Miscellaneous** : $v = \frac{836 - 658}{120} = \frac{178}{120} \approx \mathbf{1,4833\text{ /h}}$ ; $F = 836 - (200 \times 1,4833) = \mathbf{539,33}$ → **Mixed**. À 175 h : $539,33 + 259,58 = \mathbf{798,92}$.
+
+* **Présentation propre au format Contribution (règles de layout notées !)** :
+
+| Big Blue Diving — Operating Budget V2 (For the Month Ended May 31, $q = 175\text{ diving-hours}$) | Montant | % / Détail |
+| :--- | :---: | :--- |
+| **Sales Revenues** | **70 000,00** | $175 \times 400$ |
+| Variable Wages & salaries | 21 700,00 | $175 \times 124$ |
+| Variable Supplies | 875,00 | $175 \times 5$ |
+| Variable Equipment rental | 4 025,00 | $175 \times 23$ |
+| Variable Miscellaneous | 259,58 | $175 \times 1,4833$ |
+| **Total Variable Costs** | **26 859,58** | |
+| **Contribution Margin (CM)** | **43 140,42** | **61,6 %** |
+| Fixed Wages & salaries | 11 600,00 | |
+| Fixed Equipment rental | 2 300,00 | |
+| Insurance | 4 000,00 | |
+| Fixed Miscellaneous | 539,33 | |
+| **Total Fixed Costs** | **18 439,33** | |
+| **Net Operating Income (EBIT)** | **24 701,08** | **35,3 %** |
+
+---
+
+### Exercise 2 : Rick's Hairdressing Parlor — Revenue Variances (12 pts)
+
+* Budgeted Revenues = $1\,000 \times \$180 = \$180\,000$ ; Actual Revenues = $\$194\,200$ (Actual avg. price = $194\,200 / 1\,100 = \$176,55$).
+1. **Total Revenue Variance** (3 pts) : $\$194\,200 - \$180\,000 = \mathbf{+\$14\,200\text{ F}}$.
+2. **Sales Volume Variance** (3 pts) : $(1\,100 - 1\,000) \times \$180 = \mathbf{+\$18\,000\text{ F}}$.
+3. **Sales Price Variance** (3 pts) : $\$194\,200 - (1\,100 \times \$180) = \$194\,200 - \$198\,000 = \mathbf{-\$3\,800\text{ U}}$ *(Vérification : $18\,000\text{ F} - 3\,800\text{ U} = 14\,200\text{ F}$)*.
+4. **Stratégie & succès (modèle EN, 3 pts)** :
+   > "Rick lowered the average price per visit by ~1.9% (from $180 to $176.55, causing a $3,800 U price variance) to attract more clients. Client visits increased by 10% (1,100 vs 1,000), generating a $18,000 F volume variance. On a pure revenue basis, the strategy was successful because the volume gain far outweighed the price discount (+$14,200 F net). However, profitability cannot be confirmed without variable cost data, as higher client volume also increases variable costs."
+
+---
+
+### Exercise 3 : Navajo Inc. — Cost Variances (10 pts)
+
+Données : Budget = $750\text{ kg}$ à $25\text{ €/kg}$ pour $3\,000$ barres ($u_B = 750/3\,000 = 0,25\text{ kg/barre}$). Réel = $756\text{ kg}$ payés $16\,632\text{ €}$ pour $2\,800$ barres ($u_A = 756/2\,800 = 0,27\text{ kg/barre}$).
+
+1. **Total budgeted purchases costs** : $750 \times 25 = \mathbf{18\,750\text{ €}}$.
+2. **Actual cost per bar** : $16\,632 / 2\,800 = \mathbf{5,94\text{ €/bar}}$.
+3. **Actual price per kg** : $16\,632 / 756 = \mathbf{22,00\text{ €/kg}}$.
+4. **Total purchases variance** : $18\,750 - 16\,632 = \mathbf{2\,118\text{ €}}$.
+5. **Favorable ?** **Oui (F)** : le coût réel est inférieur au budget statique de $2\,118\text{ €}$.
+6. **Volume change impact** : $(3\,000 - 2\,800) \times 0,25 \times 25 = \mathbf{1\,250\text{ €}}$.
+7. **Favorable ?** **Oui (F)** sur les coûts (moins d'unités produites → moins de chocolat consommé).
+8. **Efficiency (Usage) impact** : $2\,800 \times (0,25 - 0,27) \times 25 = (700 - 756) \times 25 = \mathbf{1\,400\text{ €}}$.
+9. **Favorable ?** **Non — Unfavorable (U)** ($56\text{ kg}$ consommés en trop pour 2 800 barres).
+10. **Price change impact** : $756 \times (25 - 22) = \mathbf{2\,268\text{ €}}$.
+11. **Favorable ?** **Oui (F)** ($3\text{ €/kg}$ économisés sur les $756\text{ kg}$ consommés).
+    *(Vérification : $1\,250\text{ F} - 1\,400\text{ U} + 2\,268\text{ F} = \mathbf{2\,118\text{ € F}}$ ; Flexible Budget Variance = $17\,500 - 16\,632 = 868\text{ € F} = 2\,268\text{ F} - 1\,400\text{ U}$)*.
+12. **Short paragraph (modèle EN)** :
+    > "Overall, Navajo spent €2,118 less than the static budget (€16,632 vs €18,750). However, €1,250 F of this saving simply comes from producing 200 fewer bars (2,800 vs 3,000), which is a volume effect rather than operational efficiency. On the operational side (flexible budget variance of €868 F), purchasing cheaper chocolate at €22/kg instead of €25/kg generated a €2,268 F price variance, but it may have caused lower material quality or higher waste, resulting in an unfavorable efficiency variance of €1,400 U (0.27 kg/bar vs 0.25 kg budgeted). Management should verify whether the cheaper supplier increased scrap and whether the 200-bar output drop reflects weak demand or production issues."
+
+---
+
+### Exercise 4 : Short Questions (8 pts = 4 + 4)
+
+1. **Responsibility Accounting & Wellbeing (4 pts — modèle EN)** :
+   > "Responsibility accounting assigns accountability for revenues, costs, and/or assets to managers based on what they can actually control (the controllability principle), so budgets match each unit's real decision scope. In the Wellbeing case, the Business Development (BD) department acts as a Profit/Revenue center: it generates client revenues and incurs direct advisor/delivery costs, so its budget tracks sales volume, capacity steps, and contribution/operating margin (+€627,830). By contrast, the Admin & Pro (A&P) department is a Discretionary/Support Cost center with no external revenue; its budget focuses on controlling overhead envelopes (-€469,779) while maintaining service quality."
+2. **Configurability in budget elaboration (4 pts — modèle EN)** :
+   > "Configurability means designing a budget model where key input assumptions and operational drivers (volumes, prices, unit usages, step-cost thresholds, payment delays) are separated from calculation formulas. In budget elaboration (e.g., building V1 vs V2 in Big Blue Diving or multi-scenario Master Budgets like Budgex/Tiny House), configurability matters because assumptions evolve during negotiations and market shifts: a configurable model lets managers run rapid 'what-if' simulations and update the entire P&L and cash budget automatically without errors or manual rework."
+
+---
+
+### Exercise 5 : Little Spark Games — Performance Dashboard (12 pts)
+
+1 & 2. **Matching KPIs (A-H) aux Objectifs (1-8) et atteinte des cibles** :
+
+| KPI | Mesure | Goal | Actual | Objectif associé | Atteint ? |
+| :---: | :--- | :---: | :---: | :--- | :---: |
+| **A** | Sales revenue growth | +8 % | +12 % | **1. Increase sales** | **Yes** |
+| **B** | Operating margin | 14 % | 16 % | **2. Increase profitability** | **Yes** |
+| **C** | Distributor satisfaction (1-5) | 4.2 | 3.6 | **3. Improve distributor satisfaction** | **No** |
+| **D** | % physical releases delivered on time | 95 % | 81 % | **4. Successful physical launches** | **No** |
+| **E** | Reach of parenting social/podcast campaigns | 2.5m | 1.8m | **5. Brand visibility among parents** | **No** |
+| **F** | Customer satisfaction score (1-5) | 4.4 | 4.1 | **6. Improve customer satisfaction** | **No** |
+| **G** | % customers buying another game within 12m | 30 % | 25 % | **7. Increase customer loyalty** | **No** |
+| **H** | Digital sales growth | +15 % | +24 % | **8. Increase digital sales** | **Yes** |
+
+3. **KPI C (Distributor satisfaction) vs Objective 1 (Increase sales) — Leading ou Lagging ?**
+   > "KPI C (Distributor satisfaction) is a **leading indicator** relative to Objective 1 (Increase sales). Dissatisfied physical retailers today (3.6 vs 4.2) are likely to reduce shelf space, POS visibility, and reorders for upcoming launches, which will depress future physical sales. *(Note: relative to Objective 4 / KPI D on-time delivery, distributor satisfaction acts as a lagging outcome of launch execution.)*"
+4. **Commentaire global (relations entre indicateurs — modèle EN)** :
+   > "On the surface, Little Spark Games delivered strong short-term financial results, beating targets on sales growth (+12% vs +8%), operating margin (16% vs 14%), and digital sales (+24% vs +15%). However, all five operational and customer leading indicators missed their goals, revealing structural risks. Specifically, poor physical launch execution (only 81% on-time delivery vs 95%) likely drove down distributor satisfaction (3.6 vs 4.2), while lower campaign reach (1.8m vs 2.5m) and weaker customer satisfaction (4.1 vs 4.4) explain why repeat purchases fell to 25% (vs 30%). Current growth is carried by the digital channel, but without fixing physical logistics and marketing reach, future sales growth and profitability are at risk."
+</script>
+<script>
+// Theme toggle
+const savedTheme = localStorage.getItem("bba_theme") || "dark";
+document.documentElement.setAttribute("data-theme", savedTheme);
+document.getElementById("theme-btn").onclick = () => {
+  const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", next);
+  localStorage.setItem("bba_theme", next);
+};
+
+// Reading progress bar
+window.addEventListener("scroll", () => {
+  const h = document.documentElement;
+  const pct = (h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)) * 100;
+  document.getElementById("read-bar").style.width = pct + "%";
+});
+
+// Clean self-contained Markdown -> HTML renderer (preserves LaTeX $...$ and $$...$$ for KaTeX)
+function escHtml(s) {
+  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+function inlineFmt(s) {
+  // Protect inline code
+  const codes = [];
+  s = s.replace(/`([^`]+)`/g, (_, c) => { codes.push("<code>" + escHtml(c) + "</code>"); return "@@CODE" + (codes.length - 1) + "@@"; });
+  // Protect math $...$
+  const maths = [];
+  s = s.replace(/\$([^$\n]+)\$/g, (m) => { maths.push(m); return "@@MATH" + (maths.length - 1) + "@@"; });
+
+  s = escHtml(s);
+  // Links [text](url)
+  s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, txt, url) => {
+    url = url.replace(/\.md(#|$)/i, ".html$1");
+    if (url.includes("youtube.com")) return `<a class="yt-btn" href="${url}" target="_blank" rel="noopener">${txt}</a>`;
+    const ext = url.startsWith("http") ? ' target="_blank" rel="noopener"' : "";
+    return `<a href="${url}"${ext}>${txt}</a>`;
+  });
+  s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+  s = s.replace(/\*([^*\n]+)\*/g, "<em>$1</em>");
+
+  s = s.replace(/@@MATH(\d+)@@/g, (_, i) => maths[i]);
+  s = s.replace(/@@CODE(\d+)@@/g, (_, i) => codes[i]);
+  return s;
+}
+
+function renderMarkdown(md) {
+  const lines = md.replace(/\r\n/g, "\n").split("\n");
+  let out = [], i = 0, headingId = 0;
+  const pageKey = "chk_" + location.pathname.split("/").pop();
+  const savedChk = JSON.parse(localStorage.getItem(pageKey) || "{}");
+  let chkIdx = 0;
+
+  while (i < lines.length) {
+    const line = lines[i];
+
+    // Fenced code block
+    if (/^```/.test(line.trim())) {
+      let code = [];
+      i++;
+      while (i < lines.length && !/^```/.test(lines[i].trim())) { code.push(lines[i]); i++; }
+      i++;
+      out.push("<pre><code>" + escHtml(code.join("\n")) + "</code></pre>");
+      continue;
+    }
+
+    // Display math $$ ... $$
+    if (/^\$\$/.test(line.trim())) {
+      let mathLines = [line];
+      if (!/\$\$\s*$/.test(line.trim()) || line.trim() === "$$") {
+        i++;
+        while (i < lines.length) {
+          mathLines.push(lines[i]);
+          if (/\$\$\s*$/.test(lines[i].trim())) break;
+          i++;
+        }
+      }
+      i++;
+      out.push('<div class="math-block">' + escHtml(mathLines.join("\n")) + "</div>");
+      continue;
+    }
+
+    // Horizontal rule
+    if (/^---+$/.test(line.trim())) { out.push("<hr>"); i++; continue; }
+
+    // Headings
+    const hm = line.match(/^(#{1,4})\s+(.*)$/);
+    if (hm) {
+      const lvl = hm[1].length;
+      const id = "sec-" + (++headingId);
+      out.push(`<h${lvl} id="${id}">${inlineFmt(hm[2])}</h${lvl}>`);
+      i++; continue;
+    }
+
+    // Blockquote
+    if (/^>\s?/.test(line)) {
+      let bq = [];
+      while (i < lines.length && /^>\s?/.test(lines[i])) { bq.push(lines[i].replace(/^>\s?/, "")); i++; }
+      out.push("<blockquote>" + bq.map(x => "<p>" + inlineFmt(x) + "</p>").join("") + "</blockquote>");
+      continue;
+    }
+
+    // Table
+    if (line.includes("|") && i + 1 < lines.length && /^\s*\|?[\s:-]+\|[\s|:-]+$/.test(lines[i + 1])) {
+      const parseRow = r => r.trim().replace(/^\||\|$/g, "").split("|").map(c => c.trim());
+      const headers = parseRow(line);
+      i += 2;
+      let rows = [];
+      while (i < lines.length && lines[i].includes("|") && lines[i].trim() !== "") {
+        rows.push(parseRow(lines[i]));
+        i++;
+      }
+      let th = "<thead><tr>" + headers.map(h => `<th>${inlineFmt(h)}</th>`).join("") + "</tr></thead>";
+      let tb = "<tbody>" + rows.map(r => "<tr>" + r.map(c => `<td>${inlineFmt(c)}</td>`).join("") + "</tr>").join("") + "</tbody>";
+      out.push('<div class="tbl-wrap"><table>' + th + tb + "</table></div>");
+      continue;
+    }
+
+    // Lists (unordered & checkboxes)
+    if (/^\s*[-*]\s+/.test(line)) {
+      let items = [];
+      while (i < lines.length && /^\s*[-*]\s+/.test(lines[i])) {
+        const raw = lines[i].replace(/^\s*[-*]\s+/, "");
+        const cm = raw.match(/^\[([ xX])\]\s+(.*)$/);
+        if (cm) {
+          const cid = chkIdx++;
+          const checked = savedChk[cid] !== undefined ? savedChk[cid] : (cm[1].toLowerCase() === "x");
+          items.push(`<li class="chk-item${checked ? " done" : ""}"><input type="checkbox" data-cid="${cid}" ${checked ? "checked" : ""}><span>${inlineFmt(cm[2])}</span></li>`);
+        } else {
+          items.push(`<li>${inlineFmt(raw)}</li>`);
+        }
+        i++;
+      }
+      out.push("<ul>" + items.join("") + "</ul>");
+      continue;
+    }
+
+    // Ordered lists
+    if (/^\s*\d+\.\s+/.test(line)) {
+      let items = [];
+      while (i < lines.length && /^\s*\d+\.\s+/.test(lines[i])) {
+        items.push(`<li>${inlineFmt(lines[i].replace(/^\s*\d+\.\s+/, ""))}</li>`);
+        i++;
+      }
+      out.push("<ol>" + items.join("") + "</ol>");
+      continue;
+    }
+
+    if (line.trim() === "") { i++; continue; }
+
+    // Paragraph
+    let p = [];
+    while (i < lines.length && lines[i].trim() !== "" && !/^(#{1,4}\s|>|```|\$\$|---+$|\s*[-*]\s+|\s*\d+\.\s+)/.test(lines[i])) {
+      if (lines[i].includes("|") && i + 1 < lines.length && /^\s*\|?[\s:-]+\|/.test(lines[i + 1])) break;
+      p.push(lines[i]);
+      i++;
+    }
+    out.push("<p>" + inlineFmt(p.join(" ")) + "</p>");
+  }
+
+  return { html: out.join("\n"), pageKey, savedChk };
+}
+
+const rawMd = document.getElementById("raw-md").textContent;
+const rendered = renderMarkdown(rawMd);
+const art = document.getElementById("content");
+art.innerHTML = rendered.html;
+
+// Interactive checkboxes persistence
+art.querySelectorAll('input[type="checkbox"][data-cid]').forEach(cb => {
+  cb.addEventListener("change", () => {
+    rendered.savedChk[cb.dataset.cid] = cb.checked;
+    localStorage.setItem(rendered.pageKey, JSON.stringify(rendered.savedChk));
+    cb.closest("li").classList.toggle("done", cb.checked);
+  });
+});
+
+// Build Sidebar TOC
+const toc = document.getElementById("toc");
+art.querySelectorAll("h2, h3").forEach(h => {
+  const li = document.createElement("li");
+  const a = document.createElement("a");
+  a.href = "#" + h.id;
+  a.textContent = h.textContent;
+  if (h.tagName === "H3") a.className = "sub";
+  li.appendChild(a);
+  toc.appendChild(li);
+});
+
+// Live search jump
+document.getElementById("search-box").addEventListener("input", e => {
+  const q = e.target.value.trim().toLowerCase();
+  art.querySelectorAll("mark").forEach(m => m.replaceWith(document.createTextNode(m.textContent)));
+  if (q.length < 2) return;
+  const walker = document.createTreeWalker(art, NodeFilter.SHOW_TEXT);
+  let first = null, node;
+  const nodes = [];
+  while ((node = walker.nextNode())) {
+    if (node.parentElement && !["SCRIPT","STYLE","CODE"].includes(node.parentElement.tagName)) nodes.push(node);
+  }
+  nodes.forEach(n => {
+    const idx = n.nodeValue.toLowerCase().indexOf(q);
+    if (idx !== -1) {
+      const span = document.createElement("span");
+      span.innerHTML = escHtml(n.nodeValue.slice(0, idx)) + "<mark>" + escHtml(n.nodeValue.slice(idx, idx + q.length)) + "</mark>" + escHtml(n.nodeValue.slice(idx + q.length));
+      n.replaceWith(span);
+      if (!first) first = span;
+    }
+  });
+  if (first) first.scrollIntoView({ behavior: "smooth", block: "center" });
+});
+
+// Render KaTeX math if online
+window.addEventListener("load", () => {
+  if (window.renderMathInElement) {
+    renderMathInElement(art, {
+      delimiters: [
+        { left: "$$", right: "$$", display: true },
+        { left: "$", right: "$", display: false }
+      ],
+      throwOnError: false
+    });
+  }
+});
+</script>
+<script src="../sync.js"></script>
+</body>
+</html>

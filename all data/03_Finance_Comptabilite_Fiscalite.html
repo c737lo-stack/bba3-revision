@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💸 Finance, International Accounting & Tax — 3Y BBA</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+  :root {
+    --accent: #f59e0b;
+    --bg: #0b1120;
+    --bg-2: #111827;
+    --card: #162033;
+    --border: #263449;
+    --text: #e2e8f0;
+    --heading: #f8fafc;
+    --muted: #94a3b8;
+    --code-bg: #0f172a;
+    --table-hover: rgba(56, 189, 248, 0.08);
+    --quote-bg: rgba(56, 189, 248, 0.08);
+  }
+  [data-theme="light"] {
+    --bg: #f8fafc;
+    --bg-2: #ffffff;
+    --card: #ffffff;
+    --border: #e2e8f0;
+    --text: #334155;
+    --heading: #0f172a;
+    --muted: #64748b;
+    --code-bg: #f1f5f9;
+    --table-hover: #f1f5f9;
+    --quote-bg: #eff6ff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 16px;
+  }
+  #read-bar {
+    position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+    background: linear-gradient(90deg, var(--accent), #818cf8);
+    z-index: 100; transition: width 0.08s;
+  }
+  header {
+    position: sticky; top: 0; z-index: 40;
+    background: color-mix(in srgb, var(--bg-2) 88%, transparent);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 20px;
+  }
+  .nav-inner {
+    max-width: 1320px; margin: 0 auto;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .nav-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .brand-link {
+    text-decoration: none; color: var(--heading); font-weight: 800; font-size: 0.98rem;
+    padding: 6px 12px; border-radius: 10px; background: var(--card); border: 1px solid var(--border);
+  }
+  .brand-link:hover { border-color: var(--accent); }
+  .badge {
+    padding: 4px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 800;
+    background: color-mix(in srgb, var(--accent) 18%, transparent);
+    color: var(--accent); letter-spacing: 0.04em;
+  }
+  .nav-links { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .nav-pill {
+    text-decoration: none; color: var(--text); font-size: 0.84rem; font-weight: 600;
+    padding: 6px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--card);
+    cursor: pointer; transition: 0.15s;
+  }
+  .nav-pill:hover { border-color: var(--accent); color: var(--heading); }
+  .nav-pill.game {
+    background: linear-gradient(135deg, #06b6d4, #6366f1); color: #fff; border-color: transparent;
+  }
+  .search-input {
+    background: var(--code-bg); border: 1px solid var(--border); color: var(--text);
+    padding: 6px 12px; border-radius: 10px; font-size: 0.85rem; width: 190px;
+  }
+  .search-input:focus { outline: none; border-color: var(--accent); }
+
+  .layout {
+    max-width: 1320px; margin: 24px auto 80px; padding: 0 20px;
+    display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 28px;
+  }
+  @media (max-width: 960px) {
+    .layout { grid-template-columns: 1fr; }
+    aside { display: none; }
+  }
+  aside {
+    position: sticky; top: 76px; align-self: start;
+    max-height: calc(100vh - 96px); overflow-y: auto;
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px;
+  }
+  aside h4 {
+    font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.06em;
+    color: var(--muted); margin-bottom: 10px;
+  }
+  .toc-list { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+  .toc-list a {
+    display: block; text-decoration: none; color: var(--muted); font-size: 0.84rem;
+    padding: 5px 8px; border-radius: 8px; line-height: 1.35; transition: 0.12s;
+  }
+  .toc-list a:hover { color: var(--heading); background: var(--table-hover); }
+  .toc-list a.sub { padding-left: 18px; font-size: 0.8rem; }
+
+  article {
+    background: var(--card); border: 1px solid var(--border); border-radius: 20px;
+    padding: 36px 42px; box-shadow: 0 12px 32px rgba(0,0,0,0.18);
+    min-width: 0;
+  }
+  @media (max-width: 640px) { article { padding: 22px 18px; } }
+
+  article h1 {
+    font-size: 2rem; font-weight: 800; color: var(--heading);
+    letter-spacing: -0.025em; line-height: 1.25; margin-bottom: 18px;
+    padding-bottom: 14px; border-bottom: 2px solid var(--border);
+  }
+  article h2 {
+    font-size: 1.42rem; font-weight: 800; color: var(--heading);
+    margin: 34px 0 14px; padding-left: 12px; border-left: 4px solid var(--accent);
+    scroll-margin-top: 84px;
+  }
+  article h3 {
+    font-size: 1.12rem; font-weight: 700; color: var(--accent);
+    margin: 24px 0 10px; scroll-margin-top: 84px;
+  }
+  article h4 { font-size: 1rem; font-weight: 700; color: var(--heading); margin: 16px 0 8px; }
+  article p { margin: 10px 0 14px; }
+  article ul, article ol { margin: 10px 0 16px 22px; }
+  article li { margin: 6px 0; }
+  article strong { color: var(--heading); font-weight: 700; }
+  article hr { border: none; border-top: 1px solid var(--border); margin: 28px 0; }
+  article blockquote {
+    background: var(--quote-bg); border-left: 4px solid var(--accent);
+    padding: 14px 18px; border-radius: 0 12px 12px 0; margin: 16px 0;
+  }
+  article code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    background: var(--code-bg); border: 1px solid var(--border);
+    padding: 2px 6px; border-radius: 6px; font-size: 0.88em; color: var(--accent);
+  }
+  article pre {
+    background: var(--code-bg); border: 1px solid var(--border);
+    padding: 16px; border-radius: 12px; overflow-x: auto; margin: 16px 0;
+  }
+  article pre code { border: none; padding: 0; background: transparent; color: var(--text); }
+  .tbl-wrap { overflow-x: auto; margin: 18px 0; border-radius: 12px; border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+  th {
+    background: var(--code-bg); color: var(--heading); font-weight: 700;
+    text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--border);
+  }
+  td { padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: var(--table-hover); }
+
+  article a { color: var(--accent); font-weight: 600; text-decoration: none; }
+  article a:hover { text-decoration: underline; }
+  a.yt-btn {
+    display: inline-block; padding: 6px 12px; border-radius: 9px;
+    background: rgba(239, 68, 68, 0.18); border: 1px solid #ef4444;
+    color: #fca5a5 !important; font-size: 0.84rem; font-weight: 700; white-space: nowrap;
+  }
+  [data-theme="light"] a.yt-btn { color: #b91c1c !important; background: #fee2e2; }
+  a.yt-btn:hover { background: rgba(239, 68, 68, 0.34); text-decoration: none; }
+
+  .chk-item { list-style: none; margin-left: -18px; display: flex; align-items: flex-start; gap: 9px; }
+  .chk-item input { margin-top: 5px; width: 16px; height: 16px; accent-color: #22c55e; cursor: pointer; }
+  .chk-item.done { text-decoration: line-through; color: var(--muted); }
+  mark { background: #f59e0b; color: #0f172a; padding: 0 3px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<div id="read-bar"></div>
+<header>
+  <div class="nav-inner">
+    <div class="nav-left">
+      <a class="brand-link" href="../INDEX_PORTAIL_REVISION.html">🏠 Portail 3Y BBA</a>
+      <span class="badge">💸 FINANCE & TAX</span>
+    </div>
+    <div class="nav-links">
+      <input class="search-input" id="search-box" type="search" placeholder="🔍 Chercher dans la page...">
+      <a class="nav-pill" href="07_PLAYLISTS_YOUTUBE_EN.html">🎬 Vidéos EN</a>
+      <a class="nav-pill game" href="Jeux_Revision_3YBBA.html">🎮 Arcade Jeux</a>
+      <a class="nav-pill" href="Reviser_Interactif.html">🗂️ Flashcards & QCM</a>
+      <button class="nav-pill" id="theme-btn">☀️ / 🌙</button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside>
+    <h4>Sommaire rapide</h4>
+    <ul class="toc-list" id="toc"></ul>
+  </aside>
+  <article id="content"></article>
+</div>
+
+<script id="raw-md" type="text/plain"># Fiche de Révision Complète — Finance, Comptabilité Internationale, Consolidation & Fiscalité
+
+**Cours :** Financial and Taxation Issues for MNC (Maïté ROUANNE — 4H3FTI, emlyon Global BBA)  
+**Sources :** Supports de cours (Sessions 1 à 8), comparatifs IFRS vs US GAAP, exercices & corrigés Excel/PDF, cas pratiques d'optimisation fiscale et contexte macro-financier.
+
+---
+
+## 0. Modalités officielles du partiel final Finance (Audio du 01/12/2026)
+
+Le professeur a précisé le format exact de l'examen final dans son audio de briefing :
+
+- Format : **aucun QCM, examen 100 % rédigé** (questions conceptuelles + exercices écrits similaires à ceux résolus en cours).
+- Règle d'or pour les points partiels : **toujours écrire toutes les formules et tous les calculs intermédiaires**. Si le résultat final est faux mais que le détail est écrit, le professeur pourra attribuer des points partiels.
+- Formules et matériel : **formules NON fournies** (à connaître par coeur). Uniquement une **calculatrice simple**, aucun document, aucun outil externe.
+- Périmètre : tous les chapitres du cours **ainsi que les présentations des étudiants** (susceptibles de tomber dans les questions conceptuelles).
+
+| Bloc dicté dans l'audio | Points exacts à maîtriser par coeur |
+| :--- | :--- |
+| 1. Mondialisation & MNI | Avantages et limites de la mondialisation ; formule du MNI (moyenne de 3 ratios : ventes, actifs non courants, effectifs étrangers). |
+| 2. Diversité comptable | Raisons (systèmes juridiques, financement, lien compta-fiscalité, valeurs culturelles -> conservatisme, transparence) + preuves (*« le diable est dans les détails »* : même le mot **`probable`** a un sens et un impact différents en IFRS vs US GAAP). |
+| 3. Devises étrangères (French GAAP) | Conversion ; écart entre dette/créance initiale et de clôture ; hausse de dette = perte latente -> Actif (`476`) + Provision (`1515`) ; gain latent -> Passif (`477`). Même logique sur les créances. |
+| 4. Consolidation | Définition ; `% capital` vs `% droits de vote` ; Capital consolidé = Capital mère seul ; Réserves consolidées = `Réserves mère + x% × (Capital filiale + Réserves filiale) − Titres de participation`. |
+| 5. TVA France | Collectée (ventes) vs Déductible (achats d'immobilisations ET charges : pub, loyer) ; passer du TTC au HT en divisant par **`1,2`** (`12 000 / 1,2 = 10 000`) ; solde mensuel = `Collectée − Déductible` -> **Passif (TVA à décaisser)** ou **Actif (Crédit de TVA)**. |
+| 6. Résultat fiscal / IS (répété 2 fois !) | `Résultat fiscal = Résultat comptable + Réintégrations − Déductions`. **Piège FX + Provisions** : `476` (Actif, perte latente) = **Déduction (`−`)** ; `477` (Passif, gain latent) = **Réintégration (`+`)** ; Provision change **année N** = **Réintégration (`+`)** ; Provision change **année N-1** = **Déduction (`−`)**. |
+| 7. Les 5 ratios exacts | **DSO** (définition + les **2 formules** : `365 / AR Turnover` et `Average AR / Daily Sales`) ; **Gross Margin & %** ; **ROA** (`Net Income / Average Assets`, avec `Average Assets = (N + N-1) / 2`) ; **ROE** ; **DuPont** (`ROE = Net Profit Margin × Asset Turnover × Financial Leverage`). |
+
+---
+
+## 1. Vue d'ensemble & Cartographie des chapitres
+
+| Chapitre | Thème principal | Notions & calculs incontournables à l'examen |
+| :--- | :--- | :--- |
+| **1. Mondialisation & MNC** | Commerce international, IDE (FDI), géopolitique, multinationalité | Avantage comparatif (Ricardo), Big Bang 1986, Euro, Brexit, *Greenfield investment*, **Index of Multinationality (MNI)** |
+| **2. Diversité comptable & IFRS vs US GAAP** | Causes de diversité, Nobes, Gray, convergence IASB/FASB, normes clés | Code law vs Common law, Class A vs Class B, *Principles-based* vs *Rules-based*, **Stocks (IAS 2 / ASC 330)**, **Provisions (IAS 37 / ASC 450)**, **Leases (IFRS 16 / ASC 842)**, **Incorporels & R&D (IAS 38)**, **États financiers (IAS 1 / IFRS 18)** |
+| **3. Opérations en devises étrangères** | Risque de change (*Transaction exposure*), conversion, clôture et règlement | Règle de conversion, *Two-transaction perspective* (IAS 21 / ASC 830), **French GAAP : Écarts de conversion Actif (476) / Passif (477) + Provision pour risque de change (1515)**, *Hedging* (Forward, Option) |
+| **4. Introduction à la Consolidation** | Contrôle vs intérêt, 3 méthodes, éliminations intra-groupe | **% de contrôle** (méthode) vs **% d'intérêt** (partage), **Full consolidation** (>50%), **Proportional** (contrôle conjoint), **Equity method** (>20%), formule des **Réserves consolidées**, **Intérêts minoritaires (NCI)** |
+| **5. Analyse financière des MNC** | Lecture des états consolidés, ratios, DuPont, cas Apple vs Dell & Oswald | Analyse verticale/horizontale, Marges, Rotation, **Cash Conversion Cycle (`DIO + DSO − DPO`)**, Liquidité, Levier, **Décomposition DuPont (`ROE = ROS × Asset Turnover × Financial Leverage`)** |
+| **6. Fiscalité en France** | TVA (*VAT*) & Impôt sur les Sociétés (*Corporate Tax*) | TVA collectée/déductible/à décaisser/crédit, **Biens vs Services (encaissements / option débits)**, dépenses non déductibles en TVA, **Résultat fiscal = Résultat comptable + Réintégrations − Déductions**, taux IS (**25%**, PME **15%** jusqu'à 42 500 €, brevets **15%**, dividendes **95% exonérés**) |
+| **7. Fiscalité internationale & Prix de transfert** | Optimisation fiscale, BEPS 2.0, *Transfer Pricing* | Taux statutaire vs taux effectif, **BEPS (15 actions, CbCR)**, **Pillar Two (impôt minimum mondial 15% si CA ≥ 750 M€, IIR / UTPR / DMTT)**, *Arm's Length Principle*, calcul de prix de transfert, cas **TotalEnergies, Nvidia, Microsoft, Intel, LVMH, Apple** |
+| **8. Contexte macro-financier** | Crise de 2008 & Crise des dettes souveraines (2009–2012) | Subprimes, MBS/CDO/CDS, Lehman Brothers, Dodd-Frank/Bâle III, déficit grec (**12,7% du PIB**), absence d'outil monétaire, Troïka, MES, *"Whatever it takes"* (Draghi) |
+
+---
+
+## 2. Synthèse détaillée — Chapitre par chapitre
+
+### Chapitre 1 : Mondialisation, MNC et Index de Multinationalité
+
+#### 1.1 Commerce international & Théorie de l'avantage comparatif
+* **David Ricardo (1817)** — *Principles of Political Economy* : chaque pays se spécialise dans la production où il est relativement le plus efficient → augmentation de la production et de la consommation globales. Le commerce international est un jeu à **somme croissante** (*increasing-sum game*).
+* **Triade (*The Triad*)** : États-Unis, Japon et membres de l'Union européenne.
+
+#### 1.2 Grandes tendances & Risques géopolitiques
+* **Globalisation financière** :
+  * Déréglementation : *Big Bang* de Londres (**27 octobre 1986**).
+  * Innovations technologiques (baisse des coûts de transaction) et financières (*currency futures*, *multicurrency bonds*, fonds internationaux).
+  * **Cross-listing** : cotation simultanée sur plusieurs bourses étrangères (accès à plus de capitaux, devise d'acquisition pour des rachats étrangers).
+* **L'Euro** : 2e domaine transactionnel mondial (350 millions d'Européens, **21 pays en 2026**).
+* **Imperfections de marché** : restrictions légales, asymétrie d'information, fiscalité discriminatoire (ex. : **Nestlé** — levée des restrictions sur les actions nominatives réservées aux Suisses → chute des actions au porteur détenues par les étrangers, transfert de richesse vers les actionnaires domestiques).
+* **Risques politiques** : changements fiscaux brutaux, expropriations (ex. : centrale électrique américaine annulée en Inde en 1992 après 300 M\$ dépensés ; faillite forcée de **Yukos** en Russie).
+* **Privatisation chinoise** : sélective et réversible ; actions **"A"** réservées aux citoyens chinois vs actions **"B"** pour les étrangers ; le secteur privé représente ≈ 60% du PIB, 80% des emplois urbains et ~70% de l'innovation tech mais reste sous contrôle du Parti.
+* **Monde multipolaire & géoéconomie** : passage de l'hyper-mondialisation à une **mondialisation stratégique et compétitive** (*economic weaponization*, sécurité des chaînes d'approvisionnement, énergie, données, finance).
+
+#### 1.3 Motivations des MNC, IDE (*FDI*) & Multinationalité
+* **Foreign Direct Investment (FDI)** : investissement dans une entreprise située dans un autre pays (prise de contrôle/participation durable).
+  * **Greenfield investment** : FDI consistant à **construire une nouvelle usine/filiale à partir de zéro** à l'étranger (ex. : Toyota construisant une usine dans l'Ohio, une MNC ouvrant une nouvelle succursale au Brésil). À distinguer d'une acquisition (*brownfield* / M&A).
+  * **Avantages du FDI** : accès aux marchés, contrôle des ressources, sécurisation des chaînes d'approvisionnement et baisse des coûts de transport, économies d'échelle, apprentissage/innovation, marque mondiale.
+* **Index of Multinationality (MNI)** — Moyenne arithmétique de 3 ratios :
+
+$$\text{MNI} = \frac{1}{3} \left( \frac{\text{Foreign Non-Current Assets}}{\text{Total Non-Current Assets}} + \frac{\text{Foreign Employment}}{\text{Total Employment}} + \frac{\text{Foreign Sales}}{\text{Total Sales}} \right)$$
+
+---
+
+### Chapitre 2 : Diversité comptable & Comparatif IFRS vs US GAAP
+
+#### 2.1 Manifestations et causes de la diversité comptable
+* **5 manifestations** (*Evidence of Accounting Diversity*) : Format (ordre de liquidité), Terminologie (ex. : Vodafone UK *Called-up share capital / Debtors / Creditors / Provisions* vs Verizon US *Common stock / Receivables / Liabilities*), Règles de comptabilisation (*Recognition*), Règles d'évaluation (*Measurement*), Pratique. *Attention (« le diable est dans les détails »)* : deux référentiels peuvent utiliser exactement le **même mot**, comme **`probable`** (reconnaissance du revenu ou comptabilisation des provisions), tout en lui donnant une signification et des conséquences comptables différentes en IFRS vs US GAAP.
+* **5 causes principales** :
+  1. **Système juridique (*Legal system*)** : *Code law* (France, Allemagne : règles législatives générales, droit codifié) vs *Common law* (US, UK : règles très détaillées élaborées par des organismes professionnels comme le **FASB**, parfois qualifiées de *standards overload* aux États-Unis).
+  2. **Lien comptabilité-fiscalité (*Basis for taxation*)** : lien fort en France/Allemagne/Japon (peu d'impôts différés) vs déconnexion forte aux États-Unis.
+  3. **Sources de financement (*Providers of financing*)** : banques/État/familles → faible transparence publique vs marchés financiers/actionnaires publics (US, UK) → forte exigence de transparence (*Full disclosure*).
+  4. **Inflation** : en Amérique latine (ex. : Mexique), l'hyperinflation rend le coût historique peu pertinent → ajustements d'inflation (*purchasing power gain/loss*).
+  5. **Liens politiques et économiques** : influence coloniale (ex. : cluster britannique dans Doupnik & Salter, 1993).
+
+#### 2.2 Classifications académiques (Nobes & Gray)
+* **Classification de Christopher Nobes** (facteur le plus déterminant : le **système de financement**) :
+  * **Class A Accounting** (*Fair Presentation / Full Disclosure*) : orientée vers les **actionnaires externes** (investisseurs), forte transparence, déconnectée de la fiscalité (ex. : US, UK, IFRS).
+  * **Class B Accounting** : orientée vers les **créanciers et l'administration fiscale**, conservatisme fort, lien fort avec la fiscalité (ex. : France, Allemagne, Japon).
+* **Cadre culturel de Gray** (dérivé des 4 dimensions de Hofstede : *Power Distance, Individualism, Masculinity, Uncertainty Avoidance*) :
+  * 4 valeurs comptables opposées deux à deux :
+    * **Professionalism** vs **Statutory control** (conformité légale stricte)
+    * **Flexibility** vs **Uniformity**
+    * **Optimism** vs **Conservatism** (prudence)
+    * **Transparency** (ouverture) vs **Secrecy** (confidentialité — son manque a contribué à la crise asiatique de 1997).
+  * *Lien typique* : un pays à **faible évitement de l'incertitude** (*low uncertainty avoidance*) aura tendance à être **peu conservateur** (*low conservatism*).
+
+#### 2.3 Convergence, IFRS, US GAAP et French GAAP
+* **IFRS** (*International Financial Reporting Standards*), édictées par l'**IASB** (Londres), utilisées dans **143 pays**. Obligatoires dans l'UE pour les **comptes consolidés des sociétés cotées**.
+* **États-Unis & IFRS** : en **2007**, la SEC supprime l'obligation pour les émetteurs étrangers utilisant les IFRS de réconcilier leurs comptes avec les US GAAP. Les entreprises américaines restent sous **US GAAP** (FASB).
+* **Philosophies comparées** :
+  * **IFRS** : *Principles-based* (plus flexible, moins de seuils chiffrés rigides / *bright-line rules*, plus de jugement), orientées **investisseurs**, *Substance over form*, actualisation (*discounting*), juste valeur (*fair value*).
+  * **US GAAP** : *Rules-based* (règles très détaillées et mécaniques), orientées investisseurs.
+  * **French GAAP** : orientées **administrations (fiscale et légale)**, connexion comptabilité-fiscalité, **conservatisme/prudence**, **coût historique**, pas d'actualisation (*no discounting*).
+
+#### 2.4 Tableau comparatif complet IFRS vs US GAAP (Synthèse des exposés du cours)
+
+| Domaine | Normes | Point commun | Différences clés IFRS vs US GAAP | Impact / Exemple chiffré du cours |
+| :--- | :--- | :--- | :--- | :--- |
+| **États financiers** | **IAS 1 / IAS 7** (et **IFRS 18** dès 2027) vs **US GAAP / ASC 230 / SEC** | Mêmes 5 états de base (Bilan, Compte de résultat, Variation des CP, Flux de trésorerie, Annexes). | • **Ordre du bilan** : US GAAP liste généralement les actifs courants en premier (Cash → Immobilisations) ; IFRS n'impose pas d'ordre fixe (souvent ordre inverse de liquidité).<br>• **Charges au P&L** : US GAAP par fonction ; IFRS autorise par fonction ou **par nature**.<br>• **Cash Flows** : Intérêts payés/reçus & dividendes reçus = *Operating* en US GAAP (dividendes payés = *Financing*) ; en IFRS (IAS 7), choix flexible (*Operating/Financing* ou *Operating/Investing*).<br>• **Comparatifs** : IFRS = min. 2 ans ; SEC/US = 2 ans bilan, **3 ans** P&L/CF/CP.<br>• **IFRS 18 (1er janv. 2027)** : nouveaux sous-totaux définis (*Operating profit*), catégories *Operating/Investing/Financing* dans le P&L, options CF resserrées. | 10 M\$ d'intérêts payés = *Operating CF* en US GAAP, mais peuvent être *Financing CF* en IFRS → même trésorerie totale, mais *Operating Cash Flow* différent. |
+| **Stocks (*Inventory*)** | **IAS 2** vs **ASC 330** | Évaluation initiale au coût (achat + transformation + mise en état), puis test au plus bas du coût et de la valeur nette de réalisation (*Lower of cost and NRV*). | • **Méthode LIFO** : **Interdite** en IFRS (FIFO, CMP, coût spécifique uniquement) ; **Autorisée** en US GAAP (réduit le bénéfice imposable en période d'inflation).<br>• **Reprise de dépréciation (*Write-down reversal*)** : **Autorisée** en IFRS (dans la limite du coût d'origine) ; **Interdite** en US GAAP (la valeur dépréciée devient le nouveau coût). | IFRS est plus strict sur les méthodes (pas de LIFO), mais plus flexible sur la reprise de valeur. |
+| **Provisions** | **IAS 37** vs **ASC 450** | Mêmes **3 critères cumulatifs** de comptabilisation : (1) Obligation actuelle issue d'un événement passé, (2) Sortie de ressources probable, (3) Estimation fiable. Si un critère manque → note en annexe (*contingent liability*). | • **Terminologie** : ligne *"Provisions"* en IFRS vs *"Accrued liabilities / Loss contingencies"* en US GAAP.<br>• **Fourchette d'estimation équiprobable** : IFRS retient le **point médian (*midpoint*)** ; US GAAP retient le **minimum de la fourchette** + mention du risque additionnel en annexe. | **Cas Alpha** (litige probable 80%, 300 k€) : 300 k€ dans les deux cas (résultat 1 M€ → 700 k€).<br>**Cas Beta** (pollution probable, fourchette **2 M€ – 6 M€** équiprobable, résultat avant provision 10 M€) : **IFRS = 4 M€** (profit 6 M€) vs **US GAAP = 2 M€** (profit 8 M€ + 4 M€ en annexe) → **écart de 2 M€ de profit !** |
+| **Contrats de location (*Leases* — Preneur)** | **IFRS 16** vs **ASC 842** | Tout contrat > 12 mois est inscrit au bilan du preneur : **Right-of-use asset (Actif)** + **Lease liability (Passif = VA des loyers futurs)**. Exemption court terme (≤ 12 mois) dans les deux. | • **Modèle au P&L** : IFRS 16 = **modèle unique** (*Depreciation + Interest* → charge dégressive / *front-loaded*). US GAAP = **2 modèles** (*Finance lease* = dépréciation + intérêts ; *Operating lease* = **charge linéaire unique**).<br>• **Exemption faible valeur (*low-value assets*, ~5 000 \$ neuf : PC, téléphones)** : **Oui en IFRS 16** (passé en charge), **Non en US GAAP**. | **Bail de 3 ans**, loyer 10 000 \$/an, taux 5% (VA = 27 232 \$) : coût total = 30 000 \$ dans les deux cas, mais en **IFRS 16** : An 1 = 10 439 \$, An 2 = 10 007 \$, An 3 = 9 554 \$ vs **US GAAP Operating** : 10 000 \$ chaque année. |
+| **Incorporels générés en interne & R&D** | **IAS 38** vs **US GAAP** | Le **goodwill généré en interne** n'est **jamais** comptabilisé à l'actif dans aucun des deux référentiels. | • **R&D** : US GAAP = la quasi-totalité de la R&D est passée en **charges**. IFRS = **Recherche en charges**, mais **Développement activé (capitalisé)** si les critères IAS 38 sont remplis.<br>• **Logiciels (*Software*)** : règles spécifiques selon le type/stade en US GAAP vs critères IAS 38 en IFRS. | Dépense de **100 k\$ Recherche + 200 k\$ Développement qualifié** (An 1) :<br>• **US GAAP** : 300 k\$ de charges, 0 \$ d'actif.<br>• **IFRS** : 100 k\$ de charges, **200 k\$ d'actif incorporel** (+200 k\$ de profit et CP en An 1 ; sortie de cash en *Investing* au lieu d'*Operating*). |
+| **Immobilisations corporelles (PP&E)** | **IAS 16** vs **US GAAP** | Coût historique autorisé dans les deux. | US GAAP : **Coût historique** uniquement. IFRS : **Coût historique OU Juste valeur** (*Revaluation model*). | |
+
+---
+
+### Chapitre 3 : Opérations en devises étrangères (*Foreign Currency Transactions*)
+
+#### 3.1 Risque de change (*Transaction Exposure*) & Conversion
+* **Règle d'or de conversion** : toujours exprimer le taux de change dans la devise du montant à convertir.
+  * Si `€1 = $1.01` : pour convertir `€10,000` en `$` → `10,000 × 1.01 = $10,100`. Pour convertir `$20,000` en `€` → `20,000 / 1.01 = €19,802`.
+* **Sens du risque** :
+  * **Vente à l'export (*Asset exposure* — créance en devise)** : risque de **dépréciation** de la devise étrangère (l'exportateur encaisse moins). Si la devise **s'apprécie → Gain de change** ; si elle **se déprécie → Perte de change**.
+  * **Achat à l'import (*Liability exposure* — dette en devise)** : risque d'**appréciation** de la devise étrangère (l'importateur paie plus). Si la devise **s'apprécie → Perte de change** ; si elle **se déprécie → Gain de change**.
+
+#### 3.2 Comptabilisation : IFRS / US GAAP vs French GAAP
+* **IAS 21 & FASB ASC 830 (*Two-transaction perspective*)** : la vente/achat et le règlement sont deux opérations distinctes. Les gains et pertes de change (réalisés ou latents à la clôture) passent **directement en résultat (P&L)**.
+  * *Ex. Eximco (US)* : vente le 01/02 de `€1,000,000` au cours spot `$1.50 = €1` → `Dr Accounts Receivable 1,500,000 / Cr Sales 1,500,000`. Règlement le 02/03 au cours `$1.48 = €1` → `Dr Cash 1,480,000`, `Dr Foreign Exchange Loss 20,000 / Cr Accounts Receivable 1,500,000`.
+* **French GAAP (PCG — Principe de prudence !)** :
+  1. **À la date de facture** : enregistrement au cours spot du jour.
+  2. **À la clôture (31/12)** : réévaluation des créances/dettes au cours de clôture. La différence ne passe PAS en P&L mais au **Bilan** dans un compte d'**Écart de conversion (*Foreign currency translation adjustment*)** :
+     * **Perte latente** (baisse de créance ou hausse de dette) → **Écart de conversion Actif (476)** (Actif) **ET** obligation de doter une **Provision pour risque de change (1515)** au Passif par le débit d'une charge financière (**686500**). **Impact P&L = NÉGATIF**.
+     * **Gain latent** (hausse de créance ou baisse de dette) → **Écart de conversion Passif (477)** (Passif). **AUCUN impact sur le résultat (P&L = 0)** par principe de prudence !
+     * *Attention* : **pas de compensation** entre gains latents et pertes latentes de clients différents !
+  3. **Au 1er janvier (N+1)** : **contre-passation** des écarts de conversion 476 et 477 (les créances/dettes reviennent à leur valeur initiale). La provision 1515 reste jusqu'au règlement.
+  4. **À la date de règlement** : calcul du **gain ou perte de change réel** par comparaison entre le **montant payé/encaissé** et la **valeur initiale** (`766` Gain / `666` Perte) + **reprise de la provision** (`Dr 1515 / Cr 786500`).
+
+#### 3.3 Couverture (*Hedging*)
+* **Foreign currency forward contract** : engagement ferme d'acheter ou vendre une devise à un taux fixé à l'avance pour une date future.
+* **Foreign currency option** : **droit** (sans obligation) d'acheter ou de vendre une devise à un taux convenu pendant une période donnée.
+
+---
+
+### Chapitre 4 : Introduction à la Consolidation
+
+#### 4.1 Notions fondamentales
+* **Objectif** : présenter les états financiers d'un groupe (mère + filiales) comme s'il s'agissait d'une **entité économique unique**, en éliminant tout double comptage (*double-counting*). Les écritures de consolidation n'existent que dans le tableau de consolidation (*consolidation worksheet*) et ne modifient pas les comptabilités individuelles.
+* **Distinction cruciale** :
+  * **Niveau de contrôle (*Level of control*)** = `% des droits de vote détenus` → détermine **la méthode de consolidation**.
+  * **Niveau d'intérêt (*Ownership level*, noté $x\%$)** = `% du capital détenu` → détermine **le partage entre la part du Groupe et les intérêts minoritaires (NCI)**.
+* **Capitaux propres** : `Retained Earnings = Reserves (bénéfices antérieurs non distribués) + Profit of the current year`.
+
+#### 4.2 Les 3 méthodes de consolidation
+
+| Méthode | Critère de contrôle | Intégration Bilan & P&L | Éliminations intra-groupe | Intérêts minoritaires (NCI) |
+| :--- | :--- | :--- | :--- | :--- |
+| **Intégration globale (*Full Consolidation*)** | **Contrôle exclusif** (> 50% des droits de vote, ou contrôle de fait sur les organes de direction) | **100%** des actifs, passifs, produits et charges de la filiale | **100%** des opérations réciproques (créances/dettes, ventes/achats) | **OUI** : `(1 − x%)` des capitaux propres et du résultat de la filiale |
+| **Intégration proportionnelle (*Proportional Consolidation*)** | **Contrôle conjoint** (*Joint control*, ex. : 50/50 ou 45/45 entre 2 co-actionnaires) | **$x\%$** des actifs, passifs, produits et charges de la filiale | **$x\%$** des opérations réciproques | **NON** |
+| **Mise en équivalence (*Equity Method*)** | **Influence notable** (*Significant influence*, > 20% des droits de vote) | Remplacement des titres de la filiale à l'actif par **$x\%$ des capitaux propres de la filiale** ; ajout de $x\%$ du résultat | **NON** (aucune élimination intra-groupe) | **NON** |
+
+#### 4.3 Formules clés de consolidation (valables pour les 3 méthodes)
+* **Capital du Groupe** = `Capital de la société mère` (uniquement).
+* **Réserves consolidées du Groupe** :
+
+$$\text{Group Reserves} = \text{Reserves}_{\text{Parent}} + x\% \times (\text{Capital}_{\text{Sub}} + \text{Reserves}_{\text{Sub}}) - \text{Equity security of Sub (in Parent's BS)}$$
+
+* **Résultat consolidé (Part du Groupe)** = $\text{Profit}_{\text{Parent}} + x\% \times \text{Profit}_{\text{Sub}}$.
+* **Intérêts minoritaires (*Minority Interests / NCI*, uniquement en Full Consolidation)** = $(1 - x\%) \times (\text{Capital}_{\text{Sub}} + \text{Reserves}_{\text{Sub}} + \text{Profit}_{\text{Sub}})$.
+
+---
+
+### Chapitre 5 : Comprendre & Analyser les états financiers consolidés des MNC
+
+#### 5.1 Techniques d'analyse & Fonds de roulement
+* **4 techniques** : variation absolue et en % `(XN − XN-1) / XN-1` ; **analyse horizontale** (évolution par rapport à une année de base) ; **analyse verticale** (*common-size statements* : P&L en % du CA net, Bilan en % du Total Actif) ; **ratios**.
+* **Working Capital (WC)** = `Current Assets − Current Liabilities`.
+* **Working Capital Requirement (WCR / BFR)** = `Inventories + AR − AP = WC − Cash`.
+
+#### 5.2 Formulaire complet des ratios financiers
+
+| Catégorie | Ratio | Formule | Interprétation |
+| :--- | :--- | :--- | :--- |
+| **Rentabilité (*Profitability*)** | Gross Profit Margin | `(Sales − COGS) / Sales` | Marge brute commerciale avant frais généraux |
+| | Operating Profit Margin | `Operating Income / Sales` | Performance opérationnelle du cœur de métier |
+| | Net Profit Margin (**ROS**) | `Net Income / Sales` | Rentabilité nette finale |
+| **Utilisation des actifs (*Asset Utilization*)** | Asset Turnover | `Net Sales / Average Total Assets` | Efficacité des actifs à générer du CA |
+| | Fixed Assets Turnover | `Net Sales / Average Fixed Assets` | Productivité des immobilisations |
+| | Inventory Turnover & **DIO** | `COGS / Avg Inventory` ; **`DIO = 365 / Inv. Turnover`** | Nombre de jours de stock |
+| | AR Turnover & **DSO** | `Sales / Avg AR` ; **`DSO = 365 / AR Turnover`** ou **`Average AR / Daily Sales`** | Délai moyen d'encaissement clients (en jours) |
+| | AP Turnover & **DPO** | `COGS (or Purchases) / Avg AP` ; **`DPO = 365 / AP Turnover`** | Délai moyen de paiement fournisseurs (en jours) |
+| | **Cash Conversion Cycle (CCC)** | **`CCC = DIO + DSO − DPO`** | Jours nécessaires pour convertir stocks en cash net des crédits fournisseurs (peut être **négatif** = ressource de trésorerie !) |
+| **Liquidité (*Liquidity*)** | Current Ratio | `Current Assets / Current Liabilities` | Capacité à couvrir les dettes CT |
+| | Quick Ratio (*Acid-Test*) | `(Current Assets − Inventory) / Current Liabilities` | Liquidité immédiate (0,90 à 1,00 acceptable) |
+| **Levier & Solvabilité (*Leverage*)** | Debt Ratio | `Total Liabilities / Total Assets` | Part des actifs financée par la dette |
+| | Financial Leverage (Equity Multiplier) | `Average Total Assets / Average Equity` | Multiplicateur de levier financier |
+| | Times-Interest-Earned (Interest Coverage) | `Operating Income / Interest Expense` | Capacité à couvrir les intérêts |
+| **Rendements & Bourse** | **ROA** | `Net Income / Average Total Assets` avec `Avg Assets = (Assets N + Assets N-1) / 2` | Rentabilité économique des actifs |
+| | **ROE** | `Net Income / Average Equity` | Rentabilité financière pour les actionnaires |
+| | **EPS** | `(Net Income − Preferred Dividends) / Avg Nb of Shares` | Bénéfice par action |
+
+* **Décomposition de DuPont** :
+
+$$\text{ROE} = \underbrace{\frac{\text{Net Income}}{\text{Sales}}}_{\text{Net Profit Margin (ROS)}} \times \underbrace{\frac{\text{Sales}}{\text{Average Total Assets}}}_{\text{Asset Turnover}} \times \underbrace{\frac{\text{Average Total Assets}}{\text{Average Equity}}}_{\text{Financial Leverage}}$$
+
+> *Effet de levier financier* : lorsque la rentabilité des capitaux empruntés dépasse le coût de la dette, on a **`ROE > ROA`**.
+
+* **Cas Apple vs Dell (2005–2006 — Synthèse des ratios du cours)** :
+  * **Apple (2006)** : stratégie de différenciation & innovation (`R&D/Sales = 3,7%`, forte marge brute **29,0%**, marge nette **10,3%**), énorme liquidité (`Current ratio = 2,24`), faible endettement (`Total liab/Assets = 42%`, levier `1,72`), rotation d'actifs modérée (`1,12`) → **ROA = 11,6%**, **ROE = 19,9%**.
+  * **Dell (2006)** : stratégie de domination par les coûts & vente directe sur commande (`R&D/Sales = 0,8%`, marge brute **18,4%**, marge nette **6,8%**), rotation des actifs et stocks ultra-rapide (`Asset turnover = 2,42`, `DIO = 4,61 j`, `CCC = 4,61 + 26,70 − 78,73 = −47,42 jours` !), fort effet de levier (`Total liab/Assets = 82%`, `Assets/Equity = 5,60`) → **ROA = 16,6%**, **ROE explosif de 92,6% !**
+* **Signaux d'alerte (*Red Flags*)** : problèmes de bénéfices, baisse du cash-flow, excès de dette, difficulté à recouvrer les créances, gonflement des stocks.
+
+---
+
+### Chapitre 6 : Fiscalité en France (*Taxation in France*)
+
+#### 6.1 La TVA (*Value Added Tax — VAT*)
+* **Principe** : principale recette fiscale de l'État français en 2025 (**101,44 Md€**, soit 29%). Impôt indirect sur la consommation supporté par le **consommateur final**. **Neutre pour l'entreprise** (ni produit ni charge au P&L : les ventes et achats sont comptabilisés **HT**).
+  * **TVA collectée (*Collected VAT*)** sur les ventes = **dette fiscale** au Passif.
+  * **TVA déductible (*Deductible VAT*)** sur les achats = **créance fiscale** à l'Actif.
+  * **Formules** : `TTC = HT × (1 + t)` et **`HT = TTC / (1 + t)`**.
+* **Taux en France** : **20%** (taux normal), **10%** (transports de voyageurs, hôtellerie, restauration sur place, travaux habitation > 2 ans, médicaments non remboursés), **5,5%** (produits de première nécessité, culture), **2,1%** (presse, médicaments remboursés).
+* **Activités exonérées** (sans TVA collectée, donc sans récupération de TVA déductible, sauf option) : enseignement, soins médicaux/hospitaliers, organismes d'intérêt général, assurances, certaines opérations bancaires (octroi de crédit).
+* **Dépenses à TVA NON déductible (pièges classiques d'examen !)** :
+  * **Essence (*Gasoline*)** : **80%** récupérable (voitures particulières et utilitaires en 2025).
+  * **Gazole (*Diesel*)** : **80%** récupérable pour voitures particulières, **100%** pour véhicules utilitaires.
+  * **Transports de personnes** : train, avion, bus, taxi, métro (0%).
+  * **Véhicules de tourisme / transport de personnes** : voitures, bateaux, vélos, motos (0%).
+  * **Hôtels** pour les salariés et dirigeants (0%).
+  * **Cadeaux clients** au-dessus de **73 € TTC** par unité et par an (0%).
+  * **Vêtements** (sauf vêtements de travail et de protection).
+  * **Parking public** : hors champ de la TVA (géré par les collectivités locales ; la TVA n'apparaît pas sur le ticket).
+* **Les 2 régimes d'exigibilité (Biens vs Services)** :
+  * **Biens (*Goods*)** : TVA enregistrée en compte normal **à la date de facturation**.
+  * **Services** : TVA enregistrée en compte normal **uniquement lors du paiement (encaissement/décaissement)**. Tant que la facture est à crédit, on utilise un **compte de TVA temporaire** (*Temporary VAT*). Exception : le prestataire peut exercer l'**« option pour les débits »** (alors traitée comme les biens, dès la facture).
+* **Solde de TVA (*Balance of VAT*)** = `TVA collectée (comptes normaux) − TVA déductible (comptes normaux)` :
+  * Si Collectée > Déductible → **TVA à décaisser (*VAT to be paid*)** = Passif (dette fiscale).
+  * Si Déductible > Collectée → **Crédit de TVA (*Credit of VAT*)** = Actif (créance fiscale).
+
+#### 6.2 L'Impôt sur les Sociétés (*Corporate Tax — IS*)
+* **Connexion comptabilité-fiscalité** : pour qu'une charge soit déductible fiscalement, elle doit être comptabilisée.
+
+$$\text{Résultat fiscal (Taxable Profit)} = \text{Résultat comptable (Accounting Profit)} + \text{Réintégrations} - \text{Déductions}$$
+
+* **Réintégrations** (charges comptabilisées mais **non déductibles** → augmentent le résultat fiscal) :
+  * Amortissements/loyers des **véhicules de tourisme** au-delà du plafond de **18 300 €** (quote-part excédentaire).
+  * **Taxe sur les véhicules de société** (*Company car tax* — TVS) : définitivement non déductible.
+  * **Amendes et pénalités** (*Penalties*).
+  * **Charges sans facture** (*Expenses without invoices*).
+  * **Charges à payer (*Accruals*)** de l'année N (ex. : TVS à payer, Organic/C3S à payer) — différence temporaire (les reprises de N-1 seront déduites).
+  * **Provisions pour congés payés** (et charges sociales afférentes) de l'année N (déductibles uniquement lorsque les congés sont pris → N réintégré, N-1 déduit).
+  * **Provision pour dépréciation des titres de participation (*equity securities*)** : non déductible au taux normal.
+  * **Participation des salariés** de l'année N (déductible en N+1 lors du versement → Participation N-1 déduite).
+  * **Dons et mécénat** (*Gifts & sponsorship* : réintégrés, puis ouvrent droit à une réduction d'impôt de 60%).
+  * **Écarts de conversion (French GAAP → Fiscalité)** : fiscalement, les **gains latents (Écart de conversion Passif N)** sont **imposables (Réintégration)**, tandis que la **Provision pour risque de change N** fait double emploi avec la perte latente → **Réintégration** ! (Voir tableau précis en section 3.6).
+  * **Plus-values latentes sur VMP (*Marketable securities*, placements court terme)** de l'année N : imposables → **Réintégration** (et N-1 → **Déduction**). *(Ne pas confondre avec les titres de participation / equity securities long terme, dont les plus-values latentes ne sont ni réintégrées ni déduites).*
+* **Déductions** (produits comptabilisés mais **non imposables** ou **imposés à taux réduit** → diminuent le résultat fiscal) :
+  * **Dividendes de filiales** (régime mère-fille) : **95% non imposables** → on déduit 95% (seule une quote-part de frais et charges de 5% reste imposée).
+  * **Revenus de brevets (*Patents*)** : déduits du taux normal (100%) pour être imposés à part au taux réduit de **15%**.
+  * **Écart de conversion Actif N (perte latente)** : fiscalement déductible → **Déduction**.
+  * **Reprises** d'accruals N-1, de provisions pour congés payés N-1, de provisions pour risque de change N-1, d'écarts de conversion Passif N-1, et de plus-values latentes sur VMP N-1.
+* **Taux d'IS en France (2025)** :
+  * **Taux normal** : **25%** pour toutes les entreprises.
+  * **Taux réduit PME** : **15%** sur les **42 500 €** premiers euros de bénéfice imposable (puis 25% au-delà), à 3 conditions cumulatives : (1) CA annuel ≤ **10 M€**, (2) capital entièrement libéré, (3) au moins **75%** du capital détenu par des personnes physiques.
+  * **Contribution sociale** : **3,3%** sur l'IS pour les grandes entreprises (IS > 763 000 € et CA ≥ 7,63 M€).
+
+---
+
+### Chapitre 7 : Fiscalité Internationale, BEPS 2.0 & Prix de Transfert
+
+#### 7.1 Taux statutaires vs Taux effectifs & Mécanismes d'optimisation
+* **Taux moyen OCDE (2024)** : **21,1%** (en forte baisse depuis ~28% en 2000). Exemples européens : **Hongrie 9%**, **Irlande 12,5%**, **Chypre 12,5%**, **République tchèque 21%**, **Danemark 22%**, **France 25%**, **US fédéral 21%**.
+* **Taux statutaire vs Taux effectif (*Effective Tax Rate — ETR*)** : l'ETR dépend des crédits/incitations (R&D, IP), de la structure de financement (intérêts, *thin-cap rules*), des reports déficitaires (*loss carryforwards*) et de l'assujettissement au minimum mondial de 15%.
+* **4 grands leviers d'évitement fiscal (*Tax avoidance*)** : délocalisation du siège, **prix de transfert (*transfer pricing*)**, **localisation de la dette (*debt shifting*)**, transfert d'**actifs incorporels (IP / marques / brevets)**.
+* **Double imposition** : évitée via les crédits d'impôt étrangers (*foreign tax credits*) ou exonérations.
+
+#### 7.2 Réforme OCDE : BEPS & Pillar Two (Impôt minimum mondial 15%)
+* **2015 — Plan d'action BEPS (*Base Erosion and Profit Shifting*, 15 actions)** : limitation de la déductibilité des intérêts, renforcement des règles de prix de transfert, **Country-by-Country Reporting (CbCR)**, régimes de déclaration obligatoire, règles anti-hybrides.
+* **BEPS 2.0 (accord 2021 par 130+ pays, entrée en vigueur dès 2024 dans l'UE, UK, Japon, Corée, Suisse, Singapour, Émirats, etc.)** :
+  * **Pillar One** : réallocation des droits d'imposition vers les pays où se trouvent les utilisateurs/marchés (négociations en cours).
+  * **Pillar Two — Taux effectif minimum mondial de 15%** :
+    * S'applique aux groupes multinationaux dont le **CA consolidé ≥ 750 M€**.
+    * Mis en œuvre par des **impôts complémentaires (*Top-up taxes*)** :
+      1. **IIR (*Income Inclusion Rule*)** : le pays de la société mère prélève le complément jusqu'à 15%.
+      2. **UTPR (*Undertaxed Profits Rule*)** : filet de sécurité permettant aux autres pays du groupe de collecter le complément si l'IIR ne s'applique pas.
+      3. **DMTT (*Domestic Minimum Top-Up Tax*)** : le pays à faible fiscalité prélève lui-même le complément jusqu'à 15% pour ne pas laisser la recette à un État étranger.
+    * **Conséquences** : déclin des paradis fiscaux, transparence accrue, alignement de la fiscalité sur la **substance économique**.
+
+#### 7.3 Prix de transfert (*Transfer Pricing*)
+* **Définition** : prix fixés pour les transactions intra-groupe (ventes de biens, services, redevances entre filiales d'une même MNC).
+* **Logique fiscale** : si la filiale A est dans un pays à **faible fiscalité** et la filiale B dans un pays à **forte fiscalité**, pour minimiser l'impôt global, A vendra à B à un **prix élevé** (ce qui concentre le profit dans le pays A peu taxé et réduit la base imposable en B).
+* **Limite légale** : le prix doit être acceptable par les administrations fiscales selon le **principe de pleine concurrence (*Arm's Length Principle*)** — le prix interne doit correspondre à celui qu'auraient conclu deux entreprises indépendantes sur le marché.
+
+#### 7.4 Synthèse des cas pratiques d'optimisation fiscale du cours
+
+| Entreprise | Mécanisme principal observé | Chiffres clés & Enjeux |
+| :--- | :--- | :--- |
+| **TotalEnergies** | **Territorialité de l'IS français** + reports déficitaires (**5,5 Md€** de pertes accumulées en raffinage/pétrochimie, plafond d'imputation **1 M€ + 50%** du bénéfice au-delà) + débats sur les **prix de transfert** du brut via les filiales de trading. | **15,6 Md\$** de résultat net ajusté mondial (2025), **0 € d'IS en France** (perte fiscale française de 300 M€), ~25 Md\$ d'impôts payés dans le monde (pays producteurs). Problème de transparence (secret fiscal/commercial). |
+| **NVIDIA (FY2026)** | Optimisation **principalement par incitations domestiques US** (87% du profit comptabilisé aux US, 123,2 Md\$) : déduction **FDDEI** (revenus d'exportation d'IP détenue aux US), crédits R&D, déductions sur rémunérations en actions (*stock-based comp*), + régime préférentiel en **Israël** (2,2 pts). | **ETR = 15,1%** vs 21% statutaire US → **≈ 8 Md\$ économisés** (21,4 Md\$ d'impôt sur 141,5 Md\$ avant impôt). Taux en hausse : 12,0% (FY24) → 15,1% (FY26) → 17–19% prévu (FY27). |
+| **Microsoft (FY2026)** | **Centre opérationnel régional en Irlande** (production & distribution) captant **81%** du profit avant impôt étranger (taux irlandais inférieur au taux fédéral US). | **ETR = 19,4%** vs 21% US ; différentiel irlandais = **−4,3 Md\$** (−2,6 pts), tout en payant **~6,5 Md\$** d'impôt en Irlande. Risque contentieux : l'IRS réclame **28,9 Md\$** (période 2004–2013) + audits irlandais & Pillar Two. |
+| **Intel** | Cumul d'incitations légales : conditions favorables en **Irlande**, taux réduits en **Israël & Malaisie** (en échange d'investissements/emplois locaux), crédits R&D aux **US**. | Illustre la concurrence fiscale entre États et la distorsion face aux PME locales, aujourd'hui encadrées par **BEPS / Pillar Two (15%)**. |
+| **LVMH** | Déséquilibre géographique (8% des ventes en France mais **41%** de son IS payé en France sur 80,8 Md€ de CA 2025). Leviers : détention offshore d'IP/marques, redevances déductibles, **mécénat (60% de réduction fiscale)**, holdings belges (contrôles fiscaux, ex. Bulgari). | Encadré par le taux minimum mondial de 15% (Pillar Two). |
+| **Apple (2016)** | En 2016, la Commission européenne a jugé qu'Apple avait bénéficié d'accords fiscaux (*tax rulings*) indus en Irlande lui permettant de payer trop peu d'impôt sur ses ventes européennes. | Déclencheur politique majeur de la réforme fiscale internationale. |
+
+---
+
+### Chapitre 8 : Contexte macro-financier (Crise de 2008 & Dettes souveraines)
+
+* **Crise financière mondiale de 2008–2009** :
+  * **4 causes** : (1) Argent bon marché (taux Fed bas après 2001), (2) Euphorie immobilière (+85% entre 1997 et 2006), (3) Innovation financière opaque (titrisation de prêts *subprimes* en **MBS** et **CDO** notés AAA + amplificateur **CDS** permettant de parier sur le défaut sans détenir l'actif), (4) Déréglementation (abrogation du *Glass-Steagall Act* en 1999).
+  * **Chronologie** : 2006–07 hausse des défauts *subprimes* → Mars 2008 vente de **Bear Stearns** à JPMorgan → **15 sept. 2008 faillite de Lehman Brothers** → Sept. 2008 sauvetage d'**AIG** → gel du crédit interbancaire (*credit freeze*).
+  * **Contagion & bilan** : banques européennes exposées aux MBS US, effondrement de l'Islande (secteur bancaire = 10× PIB), **−0,1% de PIB mondial en 2009**, **~30 millions d'emplois perdus**, **−12% du commerce mondial**.
+  * **Réformes** : **Dodd-Frank Act** (US), **Bâle III** (fonds propres accrus, stress tests), compensation centrale des CDS.
+* **Crise des dettes souveraines européennes (2009–2012)** :
+  * **Déclencheur** : en 2009, la Grèce révèle un déficit public de **12,7% du PIB** (vs limite UE de **3%**) après des statistiques falsifiées. Les taux grecs à 10 ans bondissent de **~5% à 30%+**.
+  * **Mécanisme** : dans la zone euro, **aucun outil monétaire national** (impossible de dévaluer ou d'imprimer de la monnaie → austérité seule) + **contagion** (Irlande, Portugal, Espagne, Italie).
+  * **Conséquences & réponses** : perte d'**¼ du PIB grec**, chômage **> 25%** (> 50% chez les jeunes), plans d'aide de la **Troïka** (Commission, BCE, FMI), création du **MES (*European Stability Mechanism*)** et de l'Union bancaire, et discours **"Whatever it takes"** de Mario Draghi (2012) qui stoppe la panique.
+
+---
+
+## 3. Exercices types & Écritures comptables résolues (issus des corrigés officiels)
+
+### Exercice 1 : Achat en devise étrangère — *Korean Purchase* (French GAAP)
+**Énoncé** : Achat de marchandises en Corée pour **649 350 649 WON** le 3 décembre N. Paiement le 31 janvier N+1.  
+Cours : 3 déc. (`1 WON = 0,00077 €`) ; 31 déc. (`1 WON = 0,00088 €`) ; 31 janv. (`1 € = 1 410,67 WON`).
+
+**Corrigé pas à pas** :
+1. **Dette initiale (3 déc.)** : `649 350 649 × 0,00077 = 500 000,00 €` (exact : 499 999,9997 €).
+2. **Dette à la clôture (31 déc.)** : `649 350 649 × 0,00088 = 571 428,57 €`.
+3. **Écart de conversion au 31 déc.** : `571 428,57 − 500 000,00 = +71 428,57 €`. La dette augmente → **perte latente** → **Écart de conversion Actif (476)** = `71 428,57 €`.
+4. **Provision à enregistrer ?** **OUI**, obligatoire en French GAAP pour le montant de la perte latente = **71 428,57 €** (`Dr 686500 Charge de provision / Cr 1515 Provision pour risque de change`). Impact sur le résultat N = **−71 428,57 €**.
+5. **Paiement (31 janv. N+1)** : `649 350 649 / 1 410,67 = 460 313,64 €`.
+6. **Gain ou perte de change réel** : `500 000,00 − 460 313,64 = +39 686,36 €` (**Gain de change réel** car paiement inférieur à la dette initiale).
+7. **Impact total sur le résultat en N+1 (année de paiement)** :
+   * Gain de change réel (`766`) : `+39 686,36 €`
+   * Reprise de provision (`786500`) : `+71 428,57 €`
+   * **Total impact P&L N+1 = `+111 114,93 €`** *(Vérification cumulée N + N+1 : `−71 428,57 + 111 114,93 = +39 686,36 €`, soit exactement le gain réel !)*.
+
+---
+
+### Exercice 2 : Créances clients en USD — *Customers invoiced in \$* (French GAAP)
+**Énoncé** : 3 clients facturés en `$`. Cours de clôture (31/12) : `€1 = $0,95`. Règlement le 15/01 : `€1 = $0,85`.
+
+| Client | Montant `$` | Valeur initiale `€` | Valeur 31/12 (`÷ 0,95`) | Écart 31/12 | Nature (31/12) | Paiement 15/01 (`÷ 0,85`) | Gain réel (15/01) |
+| :--- | ---: | ---: | ---: | ---: | :--- | ---: | ---: |
+| **A** | 1 313 580 | 1 094 650 | 1 382 715,79 | +288 065,79 | Gain latent (**477**) | 1 545 388,24 | +450 738,24 |
+| **B** | 2 567 231 | 2 365 583 | 2 702 348,42 | +336 765,42 | Gain latent (**477**) | 3 020 271,76 | +654 688,76 |
+| **C** | 1 234 987 | 1 365 665 | 1 299 986,32 | −65 678,68 | Perte latente (**476**) | 1 452 925,88 | +87 260,88 |
+| **Total** | **5 115 798** | **4 825 898** | **5 385 050,53** | *Pas de compensation !* | 477 = **624 831,21** ; 476 = **65 678,68** | **6 018 585,88** | **+1 192 687,88** |
+
+**Écritures comptables complètes** :
+* **Au 31 décembre N** :
+  * Gains latents (A + B) : `Dr 411 Receivables : 624 831,21` / `Cr 477 Écart de conversion Passif : 624 831,21`
+  * Perte latente (C) : `Dr 476 Écart de conversion Actif : 65 678,68` / `Cr 411 Receivables : 65 678,68`
+  * Provision (C) : `Dr 686500 Dotation provision financière : 65 678,68` / `Cr 1515 Provision pour risque de change : 65 678,68`
+* **Au 1er janvier N+1** (contre-passation des écarts de conversion uniquement) :
+  * `Dr 477 : 624 831,21` / `Cr 411 : 624 831,21`
+  * `Dr 411 : 65 678,68` / `Cr 476 : 65 678,68` *(411 revient à 4 825 898 € ; 1515 reste à 65 678,68 €)*.
+* **Au 15 janvier N+1** (règlement + reprise) :
+  * `Dr 512 Bank : 6 018 585,88` / `Cr 411 Receivables : 4 825 898,00` & `Cr 766 Gains de change : 1 192 687,88`
+  * `Dr 1515 Provision : 65 678,68` / `Cr 786500 Reprise sur provision financière : 65 678,68`.
+
+---
+
+### Exercice 3 : Consolidation — *Société H détient 45% de B* (en k€)
+**Données** : Bilan H (`Fixed assets = 12`, `Equity B = 2`, `Inventories = 3,7`, `Other rec. = 4` dont `1` sur B ; `Capital = 3`, `Reserves = 6,5`, `Profit = 1,5`, `Liabilities = 10,7` ; Total = `21,7`). Bilan B (`Fixed assets = 7`, `Inventories = 2,7`, `Other rec. = 3,5` ; `Capital = 4,4`, `Reserves = 1,4`, `Profit = 1,7`, `Liabilities = 5,7` ; Total = `13,2`). Ventes de H à B = `7 k€`.
+
+1. **Identification des méthodes** :
+   * **Cas 1** (contrôle conjoint 45% / 45% / 10%) → **Intégration proportionnelle** (45%).
+   * **Cas 2** (un tiers détient 55%, H a 2 sièges au CA) → **Mise en équivalence (*Equity Method*)**.
+   * **Cas 3** (H nomme la majorité des dirigeants depuis plusieurs années → contrôle exclusif de fait) → **Intégration globale (*Full Consolidation*)**.
+2. **Calculs communs aux 3 méthodes ($x = 45\%$)** :
+   * `Group Capital` = **3,00 k€** (capital de H uniquement).
+   * `Group Reserves` = `6,5 + 45% × (4,4 + 1,4) − 2 = 6,5 + 2,61 − 2` = **7,11 k€**.
+   * `Group Profit` = `1,5 + 45% × 1,7 = 1,5 + 0,765` = **2,265 k€**.
+3. **Bilan consolidé en Intégration globale (Cas 3)** :
+   * **Actif** : Fixed assets `12 + 7 = 19` ; Inventories `3,7 + 2,7 = 6,4` ; Other rec. `4 + 3,5 − 1 (élim.) = 6,5` ; *Equity B `2` éliminé*. **Total Actif = 31,90 k€**.
+   * **Passif** : Group Capital `3,00` ; Group Reserves `7,11` ; Group Profit `2,265` ; **Minority Interests (55% × 7,5)** = `4,125` (dont `0,935` de résultat minoritaire) ; Liabilities `10,7 + 5,7 − 1 (élim.) = 15,40`. **Total Passif = 31,90 k€**.
+   * **Élimination P&L** : Production `87 + 44 − 7 = 124 k€` ; COGS `50 + 27 − 7 = 70 k€`.
+
+---
+
+### Exercice 4 : Calcul de TVA (Biens, Services & Option débits) — *Calculate VAT*
+Taux = 20%. Montants en K€.
+
+| Opération | HT | TVA | TTC | Compte normal Collectée | Compte normal Déductible | Compte temporaire |
+| :--- | ---: | ---: | ---: | ---: | ---: | :--- |
+| 1. Vente biens à crédit (400 HT) | 400 | 80 | 480 | **80** | — | — |
+| 2. Vente service à crédit (100 HT) | 100 | 20 | 120 | — | — | Collectée temp. : **20** |
+| 3. Encaissement service (24 TTC) | 20 | 4 | 24 | **4** | — | *(Sort de temp.)* |
+| 4. Achat matériel indus. à crédit (100 HT) | 100 | 20 | 120 | — | **20** | — |
+| 5. Achat biens à crédit (200 HT) | 200 | 40 | 240 | — | **40** | — |
+| 6a. Achat service à crédit (20 HT, sans option) | 20 | 4 | 24 | — | — | Déductible temp. : **4** |
+| 6b. Achat service à crédit (5 HT, **option débits**) | 5 | 1 | 6 | — | **1** | — |
+| 7. Décaissement service (60 TTC) | 50 | 10 | 60 | — | **10** | *(Sort de temp.)* |
+| **TOTAL (comptes normaux uniquement)** | | | | **84 K€** | **71 K€** | |
+
+* **Solde de TVA** = `84 − 71 = 13 K€` → **TVA à décaisser (*Fiscal liability*) = 13 K€**.
+
+---
+
+### Exercice 5 : Passage Résultat Comptable → Résultat Fiscal & IS (*Solution Corporate Tax*)
+**Résultat comptable = 340 155 €**.
+
+| Poste | Montant | Réintégration (+) | Déduction (−) | Règle fiscale |
+| :--- | ---: | ---: | ---: | :--- |
+| Charges sans facture / Amendes | 1 000 / 2 340 | **3 340** | — | Définitivement non déductibles |
+| TVS (déclaration + accrual N / reprise N-1) | 1 508 + 592 / 450 | **2 100** | **450** | TVS non déductible ; accruals = diff. temporaire |
+| Organic (déclaration 6 981 / accrual N / reprise N-1) | 7 180 / 6 981 | **7 180** | **6 981** | Taxe déductible lors du paiement (accrual N réintégré, N-1 déduit) |
+| Provisions congés payés + charges (N / N-1) | 50 490 / 47 662 | **50 490** | **47 662** | Déductible quand pris (N réintégré, N-1 déduit) |
+| Amortissement excédentaire véhicules de tourisme | 1 000 | **1 000** | — | Non déductible (> plafond 18 300 €) |
+| Revenus de brevets (*Patents*) | 5 191 | — | **5 191** | Imposés séparément à **15%** |
+| Dividendes de filiales (10 348 €) | 10 348 | — | **9 830,60** | **95% exonérés** (5% imposés) |
+| Provision titres de participation (*Equity sec.*) / PV latente 20 000 | 1 725 / 20 000 | **1 725** | **0** | Provision non déductible ; PV latente long terme ignorée |
+| Écarts de conversion & Prov. change N (Actif 660, Passif 6 250, Prov 660) | — | **6 910** | **660** | Passif N + Prov N réintégrés ; Actif N déduit |
+| Écarts de conversion & Prov. change N-1 (Actif 3 278, Passif 12 007, Prov 3 278) | — | **3 278** | **15 285** | Symétrie inverse pour N-1 |
+| Participation salariés N-1 | 9 338 | — | **9 338** | Déductible l'année du versement (N+1) |
+| PV latentes sur VMP (*Marketable sec.* : N / N-1) | 20 646 / 18 000 | **20 646** | **18 000** | Imposables fiscalement dès la clôture |
+| **TOTAL** | | **96 669,00** | **113 397,60** | |
+
+* **Résultat fiscal (taux normal 25%)** = `340 155 + 96 669 − 113 397,60 = 323 426,40 €` → IS à 25% = **80 856,60 €**.
+* **IS taux réduit brevets (15%)** = `5 191 × 15%` = **778,65 €**.
+* **Total Corporate Tax = 81 635,25 €**.
+
+---
+
+### Exercice 6 : Prix de transfert interne (*Transfer Pricing Exercise*)
+**Données** : 2 départements **P** (Production) et **V** (Vente), `Q = 100 unités`, Prix de vente unitaire = `70`, CV unitaire P = `20`, CV unitaire V = `15`, CF directs P = `1 500`, CF directs V = `1 200`.
+* *Coût total P* = `100 × 20 + 1 500 = 3 500` ; *Coût total V* = `100 × 15 + 1 200 = 2 700` ; *CA Total* = `7 000` ; **Profit Total du groupe = `7 000 − 3 500 − 2 700 = 800`** (quel que soit le prix de transfert !).
+1. **Sans prix de transfert (`TP = 0`)** : Profit P = **`−3 500`** ; Profit V = `7 000 − 2 700 =` **`+4 300`** ; Total = **`800`**.
+2. **Avec `TP = 45`** : Profit P = `4 500 − 3 500 =` **`+1 000`** ; Profit V = `7 000 − 4 500 − 2 700 =` **`−200`** ; Total = **`800`**.
+3. **TP minimum pour P** (seuil de rentabilité de P) : `3 500 / 100` = **`35`** *(ou coût marginal/variable `20` si capacité excédentaire)*.
+4. **TP maximum pour V** (seuil de rentabilité de V) : `(7 000 − 2 700) / 100` = **`43`**.
+5. **TP pour un profit égal entre P et V (`400` chacun)** : `100 × TP − 3 500 = 400` → **`TP = 39`** *(Vérif. V : `7 000 − 3 900 − 2 700 = 400`)*.
+
+---
+
+## 4. Pièges d'examen & Points clés
+
+1. **Ne jamais compenser gains et pertes latents en French GAAP** : les gains latents de change vont en `477` (Passif, **0 impact P&L**), les pertes latentes vont en `476` (Actif) **+ Provision `1515`** (impact P&L négatif).
+2. **Ne pas confondre % de contrôle et % d'intérêt en consolidation** : le **% de droits de vote** choisit la méthode ; le **% de capital** calcule les réserves consolidées et les minoritaires.
+3. **TVA sur services** : ne jamais inclure la TVA des factures de services *non encore payées* dans le calcul du solde de TVA (sauf mention expresse **"option pour les débits"**). Et toujours diviser par `1,20` (et non multiplier par `0,80` !) pour passer du TTC au HT à 20%.
+4. **Provision de change en IS français** : à la clôture N, l'écart de conversion Actif N est **déduit** (perte fiscalement déductible), donc la provision pour risque de change N (déjà passée en charge comptable) doit être **réintégrée** pour éviter de déduire deux fois la même perte !
+5. **Titres de participation (*Equity securities*) vs VMP (*Marketable securities*)** en IS : les plus-values latentes sur **VMP** sont imposables (réintégration N, déduction N-1), alors que celles sur **titres de participation** ne le sont pas.
+6. **IFRS vs US GAAP — Pièges chiffrés** :
+   * Fourchette de provision équiprobable → **Midpoint** en IFRS vs **Minimum** en US GAAP.
+   * LIFO → **Interdit** en IFRS, **Autorisé** en US GAAP.
+   * Reprise de dépréciation de stocks → **Autorisée** en IFRS, **Interdite** en US GAAP.
+   * R&D → Développement activable en IFRS (IAS 38), tout en charges en US GAAP.
+7. **Pillar Two** : ne concerne que les MNC avec **CA ≥ 750 M€** (taux effectif minimum **15%**).
+
+---
+
+## 5. Sujet Blanc 100 % Rédigé (Format Partiel Réel — 0 QCM)
+
+Conditions d'entraînement : **feuille blanche + stylo + calculatrice simple uniquement**, aucune formule sous les yeux. **Toujours écrire la formule littérale puis toutes les étapes de calcul** pour sécuriser les points partiels.
+
+### Partie A : 6 Questions Conceptuelles Rédigées
+
+1. **Mondialisation & MNI.** Citez deux avantages et deux limites de la mondialisation pour une MNC, puis donnez la formule exacte de l'*Index of Multinationality (MNI)* et son interprétation.
+2. **Diversité comptable.** Expliquez 4 causes principales de la diversité comptable (dont le rôle du système de financement et des valeurs culturelles) et donnez un exemple concret montrant que « le diable est dans les détails » entre IFRS et US GAAP (même mot utilisé avec des conséquences différentes).
+3. **Consolidation.** Définissez la consolidation et expliquez la différence entre le pourcentage de contrôle (*voting rights*) et le pourcentage d'intérêt (*ownership*).
+4. **Impôt sur les Sociétés (France).** Définissez une réintégration et une déduction fiscale, puis expliquez comment sont traités fiscalement les écarts de conversion (`476` / `477`) et les provisions pour risque de change (`N` et `N-1`).
+5. **Ratios financiers.** Définissez le *DSO (Days Sales Outstanding)*, donnez ses deux formules de calcul, et expliquez la décomposition de *DuPont* du *ROE*.
+6. **Exposés étudiants (IFRS vs US GAAP & Fiscalité internationale).** Expliquez deux différences majeures entre IFRS et US GAAP (au choix parmi Stocks, Provisions, Leases ou R&D) et résumez l'objectif du Pilier 2 (*Pillar Two*) de l'OCDE.
+
+---
+
+### Partie B : 6 Exercices Rédigés (avec calculs détaillés obligatoires)
+
+1. **Calcul du MNI.** Une MNC publie les chiffres suivants (en M€ / effectifs) : Ventes étrangères `600` sur `1 000` totales ; Actifs non courants étrangers `450` sur `900` totaux ; Salariés à l'étranger `400` sur `1 000` au total. Calculez le MNI (détaillez les 3 ratios).
+2. **Devises étrangères (French GAAP).** Le 1er décembre N, une société française achète à crédit des marchandises pour `$120,000` et vend à crédit à un autre client pour `$120,000` au cours spot `1 € = $1,20`. Au 31 décembre N, le cours est `1 € = $1,00`. Détaillez l'évaluation initiale, l'évaluation à la clôture, les comptes de bilan (`476` / `477`), la provision éventuelle (`1515`) et l'impact net sur le résultat N.
+3. **Consolidation.** La société mère M détient **70 % des droits de vote** et **60 % du capital** de la filiale F (titres inscrits à l'actif de M pour `180 k€`). Capitaux propres de M : Capital `500 k€`, Réserves `300 k€`. Capitaux propres de F : Capital `200 k€`, Réserves `150 k€`. Quelle méthode appliquer ? Calculez le Capital consolidé, les Réserves consolidées et les Intérêts minoritaires sur ces capitaux propres (avant résultat).
+4. **TVA en France (taux 20 %).** Au cours du mois, une entreprise réalise : vente de biens pour `120 000 € TTC` ; achat d'une machine industrielle pour `60 000 € TTC` ; facture de publicité payée pour `12 000 € TTC` ; loyer soumis à TVA payé pour `18 000 € TTC`. Calculez la TVA collectée, la TVA déductible, le solde de TVA et précisez s'il s'agit d'un poste d'Actif ou de Passif.
+5. **Résultat fiscal et IS (Piège FX + Provisions N et N-1).** Une entreprise française dégage un résultat comptable de `200 000 €`. On relève : amendes `3 000 €` ; dividendes reçus d'une filiale (régime mère-fille) `20 000 €` ; écart de conversion Actif `476` année N = `8 000 €` ; écart de conversion Passif `477` année N = `5 000 €` ; provision pour risque de change constituée en N = `8 000 €` ; reprise de la provision pour risque de change de N-1 (correctement comptabilisée) = `6 000 €`. Calculez le résultat fiscal et l'IS au taux normal de 25 %.
+6. **Analyse financière (5 ratios + DuPont).** Données (en €) : Sales = `730 000`, COGS = `438 000`, Net Income = `73 000`, Total Assets fin 2024 = `450 000` et fin 2025 = `550 000`, Equity fin 2024 = `230 000` et fin 2025 = `270 000`, Average Accounts Receivable = `73 000`. Calculez : Gross Margin et Gross Margin %, DSO (par les deux formules), ROA, ROE, et vérifiez le ROE via DuPont.
+
+---
+
+### Corrigé modèle rédigé
+
+#### Partie A (Points attendus)
+1. **Mondialisation & MNI** : Avantages = accès aux marchés, économies d'échelle, accès aux ressources/talents. Limites = risque politique/expropriation, asymétrie d'information, risques de chaîne d'approvisionnement. $\text{MNI} = \frac{1}{3}\left(\frac{\text{Foreign Sales}}{\text{Total Sales}} + \frac{\text{Foreign Non-Current Assets}}{\text{Total Non-Current Assets}} + \frac{\text{Foreign Employees}}{\text{Total Employees}}\right)$ : plus il est élevé, plus l'entreprise est multinationale.
+2. **Diversité comptable** : Causes = système juridique (*Code law* vs *Common law*), sources de financement (actionnaires externes Class A vs banques/État Class B), lien comptabilité-fiscalité, valeurs culturelles (Gray : conservatisme, transparence, professionnalisme, uniformité) et inflation. Preuve : le terme **`probable`** dans la reconnaissance du revenu ou les provisions n'a pas le même seuil ni les mêmes conséquences en IFRS qu'en US GAAP.
+3. **Consolidation** : Regroupement des comptes de la mère et des filiales comme une entité économique unique en éliminant les doubles comptes. Le **% de droits de vote** (contrôle) détermine la **méthode** (globale > 50 %, proportionnelle = conjoint, équivalence > 20 %) ; le **% du capital** (intérêt) détermine le **partage** Groupe vs minoritaires (NCI).
+4. **IS & Devises** : Une **réintégration** est une charge comptabilisée mais non déductible fiscalement (ajoutée au résultat comptable). Une **déduction** est un produit non imposable ou imposé séparément, ou une déduction fiscale accordée (retranchée). En fiscalité française, les gains/pertes latents sont pris en compte : `476` (perte latente) -> **Déduction** ; `477` (gain latent) -> **Réintégration** ; Provision pour risque de change **N** -> **Réintégration** (évite la double déduction avec `476`) ; Provision **N-1** -> **Déduction**.
+5. **DSO & DuPont** : Le DSO mesure le nombre moyen de jours pour encaisser les ventes à crédit. Formules : `365 / AR Turnover` ou `Average AR / Daily Sales`. DuPont : `ROE = (Net Income / Sales) × (Sales / Avg Assets) × (Avg Assets / Avg Equity)`, montrant l'effet conjoint de la marge nette, de la rotation des actifs et du levier financier.
+6. **Exposés** : Stocks = LIFO interdit en IFRS (reprise autorisée), autorisé en US GAAP (reprise interdite) ; Provisions = midpoint en IFRS vs minimum en US GAAP sur fourchette équiprobable. Pillar Two = impôt minimum effectif mondial de 15 % pour les groupes avec CA >= 750 M€ (IIR, UTPR, DMTT).
+
+#### Partie B (Corrigé détaillé)
+1. **MNI** :
+   - Ratio ventes = `600 / 1 000 = 0,60` ; Ratio actifs = `450 / 900 = 0,50` ; Ratio effectifs = `400 / 1 000 = 0,40`.
+   - $\text{MNI} = \frac{0,60 + 0,50 + 0,40}{3} = 0,50$ (soit **50 %**).
+2. **Devises (French GAAP)** :
+   - Valeur initiale de la dette = `120 000 / 1,20 = 100 000 €` ; à la clôture = `120 000 / 1,00 = 120 000 €`. La dette augmente de `20 000 €` -> **perte latente** -> **Écart de conversion Actif (`476`) = 20 000 €** + **Provision pour risque de change (`Dr 686500 / Cr 1515`) = 20 000 €**.
+   - Valeur initiale de la créance = `100 000 €` ; à la clôture = `120 000 €`. La créance augmente de `20 000 €` -> **gain latent** -> **Écart de conversion Passif (`477`) = 20 000 €** (0 impact P&L, pas de compensation avec le fournisseur).
+   - Impact net P&L N = **`−20 000 €`**.
+3. **Consolidation** :
+   - 70 % de droits de vote (> 50 %) -> **Intégration globale (*Full Consolidation*)** ; partage sur le capital = 60 % Groupe / 40 % NCI.
+   - Capital consolidé = **`500 k€`** (Capital de M uniquement).
+   - Réserves consolidées = `300 + 60 % × (200 + 150) − 180 = 300 + 210 − 180` = **`330 k€`**.
+   - Intérêts minoritaires (sur capital + réserves) = `40 % × (200 + 150)` = **`140 k€`**.
+4. **TVA (20 %)** :
+   - Ventes HT = `120 000 / 1,2 = 100 000 €` -> TVA collectée = `100 000 × 20 % = 20 000 €`.
+   - Machine HT = `60 000 / 1,2 = 50 000 €` -> TVA déductible = `10 000 €`.
+   - Publicité HT = `12 000 / 1,2 = 10 000 €` -> TVA déductible = `2 000 €`.
+   - Loyer HT = `18 000 / 1,2 = 15 000 €` -> TVA déductible = `3 000 €`.
+   - Total TVA déductible = `10 000 + 2 000 + 3 000 = 15 000 €`.
+   - Solde = `20 000 − 15 000` = **`5 000 €` de TVA à décaisser (Passif)**. *(Si Déductible > Collectée, ce serait un Crédit de TVA à l'Actif.)*
+5. **Résultat fiscal & IS** :
+   - Réintégrations (`+`) : Amendes `3 000` + `477 N` `5 000` + Provision change N `8 000` = **`+16 000 €`**.
+   - Déductions (`−`) : 95 % dividendes `19 000` + `476 N` `8 000` + Provision change N-1 `6 000` = **`−33 000 €`**.
+   - Résultat fiscal = `200 000 + 16 000 − 33 000` = **`183 000 €`**.
+   - IS (25 %) = `183 000 × 0,25` = **`45 750 €`**.
+6. **Ratios & DuPont** :
+   - Gross Margin = `730 000 − 438 000` = **`292 000 €`** ; Gross Margin % = `292 000 / 730 000` = **`40,0 %`**.
+   - DSO (méthode 1) : `AR Turnover = 730 000 / 73 000 = 10` -> `DSO = 365 / 10` = **`36,5 jours`**.
+   - DSO (méthode 2) : `Daily Sales = 730 000 / 365 = 2 000 €/jour` -> `DSO = 73 000 / 2 000` = **`36,5 jours`**.
+   - Average Assets = `(450 000 + 550 000) / 2 = 500 000 €` -> ROA = `73 000 / 500 000` = **`14,6 %`**.
+   - Average Equity = `(230 000 + 270 000) / 2 = 250 000 €` -> ROE = `73 000 / 250 000` = **`29,2 %`**.
+   - DuPont : `Net Profit Margin = 73 000 / 730 000 = 10,0 %` ; `Asset Turnover = 730 000 / 500 000 = 1,46` ; `Financial Leverage = 500 000 / 250 000 = 2,00` -> `ROE = 10,0 % × 1,46 × 2,00` = **`29,2 %`** (vérifié).
+</script>
+<script>
+// Theme toggle
+const savedTheme = localStorage.getItem("bba_theme") || "dark";
+document.documentElement.setAttribute("data-theme", savedTheme);
+document.getElementById("theme-btn").onclick = () => {
+  const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", next);
+  localStorage.setItem("bba_theme", next);
+};
+
+// Reading progress bar
+window.addEventListener("scroll", () => {
+  const h = document.documentElement;
+  const pct = (h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)) * 100;
+  document.getElementById("read-bar").style.width = pct + "%";
+});
+
+// Clean self-contained Markdown -> HTML renderer (preserves LaTeX $...$ and $$...$$ for KaTeX)
+function escHtml(s) {
+  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+function inlineFmt(s) {
+  // Protect inline code
+  const codes = [];
+  s = s.replace(/`([^`]+)`/g, (_, c) => { codes.push("<code>" + escHtml(c) + "</code>"); return "@@CODE" + (codes.length - 1) + "@@"; });
+  // Protect math $...$
+  const maths = [];
+  s = s.replace(/\$([^$\n]+)\$/g, (m) => { maths.push(m); return "@@MATH" + (maths.length - 1) + "@@"; });
+
+  s = escHtml(s);
+  // Links [text](url)
+  s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, txt, url) => {
+    url = url.replace(/\.md(#|$)/i, ".html$1");
+    if (url.includes("youtube.com")) return `<a class="yt-btn" href="${url}" target="_blank" rel="noopener">${txt}</a>`;
+    const ext = url.startsWith("http") ? ' target="_blank" rel="noopener"' : "";
+    return `<a href="${url}"${ext}>${txt}</a>`;
+  });
+  s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+  s = s.replace(/\*([^*\n]+)\*/g, "<em>$1</em>");
+
+  s = s.replace(/@@MATH(\d+)@@/g, (_, i) => maths[i]);
+  s = s.replace(/@@CODE(\d+)@@/g, (_, i) => codes[i]);
+  return s;
+}
+
+function renderMarkdown(md) {
+  const lines = md.replace(/\r\n/g, "\n").split("\n");
+  let out = [], i = 0, headingId = 0;
+  const pageKey = "chk_" + location.pathname.split("/").pop();
+  const savedChk = JSON.parse(localStorage.getItem(pageKey) || "{}");
+  let chkIdx = 0;
+
+  while (i < lines.length) {
+    const line = lines[i];
+
+    // Fenced code block
+    if (/^```/.test(line.trim())) {
+      let code = [];
+      i++;
+      while (i < lines.length && !/^```/.test(lines[i].trim())) { code.push(lines[i]); i++; }
+      i++;
+      out.push("<pre><code>" + escHtml(code.join("\n")) + "</code></pre>");
+      continue;
+    }
+
+    // Display math $$ ... $$
+    if (/^\$\$/.test(line.trim())) {
+      let mathLines = [line];
+      if (!/\$\$\s*$/.test(line.trim()) || line.trim() === "$$") {
+        i++;
+        while (i < lines.length) {
+          mathLines.push(lines[i]);
+          if (/\$\$\s*$/.test(lines[i].trim())) break;
+          i++;
+        }
+      }
+      i++;
+      out.push('<div class="math-block">' + escHtml(mathLines.join("\n")) + "</div>");
+      continue;
+    }
+
+    // Horizontal rule
+    if (/^---+$/.test(line.trim())) { out.push("<hr>"); i++; continue; }
+
+    // Headings
+    const hm = line.match(/^(#{1,4})\s+(.*)$/);
+    if (hm) {
+      const lvl = hm[1].length;
+      const id = "sec-" + (++headingId);
+      out.push(`<h${lvl} id="${id}">${inlineFmt(hm[2])}</h${lvl}>`);
+      i++; continue;
+    }
+
+    // Blockquote
+    if (/^>\s?/.test(line)) {
+      let bq = [];
+      while (i < lines.length && /^>\s?/.test(lines[i])) { bq.push(lines[i].replace(/^>\s?/, "")); i++; }
+      out.push("<blockquote>" + bq.map(x => "<p>" + inlineFmt(x) + "</p>").join("") + "</blockquote>");
+      continue;
+    }
+
+    // Table
+    if (line.includes("|") && i + 1 < lines.length && /^\s*\|?[\s:-]+\|[\s|:-]+$/.test(lines[i + 1])) {
+      const parseRow = r => r.trim().replace(/^\||\|$/g, "").split("|").map(c => c.trim());
+      const headers = parseRow(line);
+      i += 2;
+      let rows = [];
+      while (i < lines.length && lines[i].includes("|") && lines[i].trim() !== "") {
+        rows.push(parseRow(lines[i]));
+        i++;
+      }
+      let th = "<thead><tr>" + headers.map(h => `<th>${inlineFmt(h)}</th>`).join("") + "</tr></thead>";
+      let tb = "<tbody>" + rows.map(r => "<tr>" + r.map(c => `<td>${inlineFmt(c)}</td>`).join("") + "</tr>").join("") + "</tbody>";
+      out.push('<div class="tbl-wrap"><table>' + th + tb + "</table></div>");
+      continue;
+    }
+
+    // Lists (unordered & checkboxes)
+    if (/^\s*[-*]\s+/.test(line)) {
+      let items = [];
+      while (i < lines.length && /^\s*[-*]\s+/.test(lines[i])) {
+        const raw = lines[i].replace(/^\s*[-*]\s+/, "");
+        const cm = raw.match(/^\[([ xX])\]\s+(.*)$/);
+        if (cm) {
+          const cid = chkIdx++;
+          const checked = savedChk[cid] !== undefined ? savedChk[cid] : (cm[1].toLowerCase() === "x");
+          items.push(`<li class="chk-item${checked ? " done" : ""}"><input type="checkbox" data-cid="${cid}" ${checked ? "checked" : ""}><span>${inlineFmt(cm[2])}</span></li>`);
+        } else {
+          items.push(`<li>${inlineFmt(raw)}</li>`);
+        }
+        i++;
+      }
+      out.push("<ul>" + items.join("") + "</ul>");
+      continue;
+    }
+
+    // Ordered lists
+    if (/^\s*\d+\.\s+/.test(line)) {
+      let items = [];
+      while (i < lines.length && /^\s*\d+\.\s+/.test(lines[i])) {
+        items.push(`<li>${inlineFmt(lines[i].replace(/^\s*\d+\.\s+/, ""))}</li>`);
+        i++;
+      }
+      out.push("<ol>" + items.join("") + "</ol>");
+      continue;
+    }
+
+    if (line.trim() === "") { i++; continue; }
+
+    // Paragraph
+    let p = [];
+    while (i < lines.length && lines[i].trim() !== "" && !/^(#{1,4}\s|>|```|\$\$|---+$|\s*[-*]\s+|\s*\d+\.\s+)/.test(lines[i])) {
+      if (lines[i].includes("|") && i + 1 < lines.length && /^\s*\|?[\s:-]+\|/.test(lines[i + 1])) break;
+      p.push(lines[i]);
+      i++;
+    }
+    out.push("<p>" + inlineFmt(p.join(" ")) + "</p>");
+  }
+
+  return { html: out.join("\n"), pageKey, savedChk };
+}
+
+const rawMd = document.getElementById("raw-md").textContent;
+const rendered = renderMarkdown(rawMd);
+const art = document.getElementById("content");
+art.innerHTML = rendered.html;
+
+// Interactive checkboxes persistence
+art.querySelectorAll('input[type="checkbox"][data-cid]').forEach(cb => {
+  cb.addEventListener("change", () => {
+    rendered.savedChk[cb.dataset.cid] = cb.checked;
+    localStorage.setItem(rendered.pageKey, JSON.stringify(rendered.savedChk));
+    cb.closest("li").classList.toggle("done", cb.checked);
+  });
+});
+
+// Build Sidebar TOC
+const toc = document.getElementById("toc");
+art.querySelectorAll("h2, h3").forEach(h => {
+  const li = document.createElement("li");
+  const a = document.createElement("a");
+  a.href = "#" + h.id;
+  a.textContent = h.textContent;
+  if (h.tagName === "H3") a.className = "sub";
+  li.appendChild(a);
+  toc.appendChild(li);
+});
+
+// Live search jump
+document.getElementById("search-box").addEventListener("input", e => {
+  const q = e.target.value.trim().toLowerCase();
+  art.querySelectorAll("mark").forEach(m => m.replaceWith(document.createTextNode(m.textContent)));
+  if (q.length < 2) return;
+  const walker = document.createTreeWalker(art, NodeFilter.SHOW_TEXT);
+  let first = null, node;
+  const nodes = [];
+  while ((node = walker.nextNode())) {
+    if (node.parentElement && !["SCRIPT","STYLE","CODE"].includes(node.parentElement.tagName)) nodes.push(node);
+  }
+  nodes.forEach(n => {
+    const idx = n.nodeValue.toLowerCase().indexOf(q);
+    if (idx !== -1) {
+      const span = document.createElement("span");
+      span.innerHTML = escHtml(n.nodeValue.slice(0, idx)) + "<mark>" + escHtml(n.nodeValue.slice(idx, idx + q.length)) + "</mark>" + escHtml(n.nodeValue.slice(idx + q.length));
+      n.replaceWith(span);
+      if (!first) first = span;
+    }
+  });
+  if (first) first.scrollIntoView({ behavior: "smooth", block: "center" });
+});
+
+// Render KaTeX math if online
+window.addEventListener("load", () => {
+  if (window.renderMathInElement) {
+    renderMathInElement(art, {
+      delimiters: [
+        { left: "$$", right: "$$", display: true },
+        { left: "$", right: "$", display: false }
+      ],
+      throwOnError: false
+    });
+  }
+});
+</script>
+<script src="../sync.js"></script>
+</body>
+</html>

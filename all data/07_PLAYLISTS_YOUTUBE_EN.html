@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎬 Playlists YouTube Express (EN) + Tracker & QCM IA — 3Y BBA</title>
+<style>
+  :root {
+    --bg: #070d19;
+    --panel: #121c2f;
+    --panel-2: #18253d;
+    --border: #263449;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --cyan: #22d3ee;
+    --indigo: #818cf8;
+    --green: #22c55e;
+    --amber: #f59e0b;
+    --red: #ef4444;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    background: radial-gradient(ellipse at top, #172554 0%, #070d19 60%);
+    color: var(--text);
+    min-height: 100vh;
+    padding-bottom: 70px;
+  }
+  header {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(11, 17, 32, 0.9);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 20px;
+  }
+  .nav-inner {
+    max-width: 1360px; margin: 0 auto;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+  }
+  .nav-left, .nav-right { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .pill-btn {
+    text-decoration: none; color: var(--text); font-size: 0.84rem; font-weight: 700;
+    padding: 7px 13px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--panel); cursor: pointer; transition: 0.15s;
+  }
+  .pill-btn:hover { border-color: var(--cyan); }
+  .pill-btn.primary { background: linear-gradient(135deg, #06b6d4, #6366f1); border-color: transparent; color: #fff; }
+  .pill-btn.save { background: rgba(34, 197, 94, 0.18); border-color: var(--green); color: #86efac; }
+  .pill-btn.save:hover { background: rgba(34, 197, 94, 0.3); }
+
+  main { max-width: 1360px; margin: 24px auto 0; padding: 0 20px; }
+
+  .hero {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 18px;
+    padding: 22px 26px; margin-bottom: 20px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px;
+  }
+  .hero h1 { font-size: 1.55rem; font-weight: 800; margin-bottom: 4px; }
+  .hero p { font-size: 0.9rem; color: var(--muted); max-width: 720px; }
+  .stats-row { display: flex; gap: 12px; flex-wrap: wrap; }
+  .stat-box {
+    background: #0b1120; border: 1px solid var(--border); border-radius: 12px;
+    padding: 10px 16px; min-width: 130px; text-align: center;
+  }
+  .stat-box .l { font-size: 0.72rem; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+  .stat-box .v { font-size: 1.3rem; font-weight: 800; color: var(--cyan); margin-top: 2px; }
+
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .f-pill {
+    padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border);
+    background: var(--panel); color: var(--muted); font-size: 0.83rem; font-weight: 700; cursor: pointer;
+  }
+  .f-pill.active { background: var(--cyan); color: #070d19; border-color: var(--cyan); }
+
+  .subj-block {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 18px;
+    margin-bottom: 22px; overflow: hidden;
+  }
+  .subj-head {
+    padding: 15px 20px; background: var(--panel-2); border-bottom: 1px solid var(--border);
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+  }
+  .subj-head h2 { font-size: 1.08rem; font-weight: 800; }
+  .subj-prog { font-size: 0.84rem; font-weight: 700; color: var(--cyan); }
+
+  .tbl-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  th {
+    text-align: left; padding: 11px 12px; background: #0d1526; color: var(--muted);
+    font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.04em; border-bottom: 1px solid var(--border);
+  }
+  td { padding: 12px; border-bottom: 1px solid rgba(38, 52, 73, 0.7); vertical-align: middle; }
+  tr:last-child td { border-bottom: none; }
+  tr.watched-row { background: rgba(34, 197, 94, 0.06); }
+
+  .date-badge {
+    display: inline-block; padding: 4px 9px; border-radius: 8px;
+    font-size: 0.78rem; font-weight: 800; white-space: nowrap;
+    background: rgba(56, 189, 248, 0.14); color: var(--cyan); border: 1px solid rgba(56, 189, 248, 0.35);
+  }
+  .date-badge.today { background: rgba(245, 158, 11, 0.22); color: #fde68a; border-color: var(--amber); }
+  .date-badge.late { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border-color: var(--red); }
+
+  .topic-title { font-weight: 700; color: var(--text); margin-bottom: 3px; }
+  .topic-note { font-size: 0.79rem; color: var(--muted); }
+  .yt-search {
+    display: inline-block; margin-top: 6px; text-decoration: none;
+    padding: 4px 10px; border-radius: 8px; font-size: 0.77rem; font-weight: 700;
+    background: rgba(239, 68, 68, 0.18); border: 1px solid #ef4444; color: #fca5a5;
+  }
+  .yt-search:hover { background: rgba(239, 68, 68, 0.32); }
+
+  .url-wrap { display: flex; gap: 6px; align-items: center; min-width: 220px; }
+  .url-input {
+    width: 100%; background: #070d19; border: 1px solid var(--border); color: var(--text);
+    padding: 7px 10px; border-radius: 9px; font-size: 0.81rem;
+  }
+  .url-input:focus { outline: none; border-color: var(--cyan); }
+  .url-open {
+    text-decoration: none; padding: 6px 9px; border-radius: 8px; font-size: 0.8rem;
+    background: var(--panel-2); border: 1px solid var(--border); color: var(--cyan);
+  }
+
+  .watch-btn {
+    padding: 7px 12px; border-radius: 9px; font-size: 0.8rem; font-weight: 700;
+    cursor: pointer; border: 1px solid var(--border); background: #070d19; color: var(--muted);
+    white-space: nowrap; transition: 0.15s;
+  }
+  .watch-btn.yes { background: rgba(34, 197, 94, 0.2); border-color: var(--green); color: #86efac; }
+
+  .qcm-cell { display: flex; flex-direction: column; gap: 6px; min-width: 185px; }
+  .qcm-btn {
+    padding: 6px 10px; border-radius: 8px; border: 1px solid var(--indigo);
+    background: rgba(129, 140, 248, 0.16); color: #c7d2fe; font-size: 0.78rem;
+    font-weight: 700; cursor: pointer; text-align: center;
+  }
+  .qcm-btn:hover { background: rgba(129, 140, 248, 0.3); }
+  .qcm-score-row { display: flex; align-items: center; gap: 6px; font-size: 0.78rem; color: var(--muted); }
+  .qcm-select {
+    background: #070d19; border: 1px solid var(--border); color: var(--text);
+    padding: 4px 7px; border-radius: 7px; font-size: 0.78rem; font-weight: 700;
+  }
+  .toast {
+    position: fixed; bottom: 20px; right: 20px; z-index: 100;
+    background: #16a34a; color: #fff; padding: 12px 18px; border-radius: 12px;
+    font-weight: 700; font-size: 0.88rem; box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    display: none;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-inner">
+    <div class="nav-left">
+      <a class="pill-btn" href="../INDEX_PORTAIL_REVISION.html">🏠 Portail 3Y BBA</a>
+      <a class="pill-btn primary" href="Jeux_Revision_3YBBA.html">🎮 Exam Arcade</a>
+      <a class="pill-btn" href="Reviser_Interactif.html">🗂️ Flashcards & QCM</a>
+    </div>
+    <div class="nav-right">
+      <button class="pill-btn save" id="export-audit-btn">💾 Sauvegarder mon Audit (JSON)</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div>
+      <h1>🎬 Playlists YouTube Express (EN) — Suivi & QCM IA</h1>
+      <p>1) Clique <strong>▶ Trouver sur YouTube</strong> à la date prévue • 2) Colle le <strong>lien final</strong> de la vidéo regardée • 3) Coche <strong>Vue ✅</strong> • 4) Clique <strong>📋 Prompt QCM IA</strong> (ou sauvegarde ton Audit JSON et demande-moi « Fais-moi les QCM de mes nouvelles vidéos » !).</p>
+    </div>
+    <div class="stats-row">
+      <div class="stat-box"><div class="l">Vidéos vues</div><div class="v" id="st-watched">0 / 34</div></div>
+      <div class="stat-box"><div class="l">Liens collés</div><div class="v" id="st-links">0</div></div>
+      <div class="stat-box"><div class="l">QCM validés</div><div class="v" id="st-qcm">0</div></div>
+    </div>
+  </div>
+
+  <div class="filters" id="filters"></div>
+  <div id="container"></div>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const VIDEOS = [
+  // FINANCE (9)
+  { id:"fin_1", subj:"finance", subjName:"💸 Finance, Accounting & Tax (3/10 → 14)", date:"2026-11-21", dateLbl:"Sam 21 nov", title:"IFRS vs US GAAP — Inventory (LIFO & Write-Downs)", ch:"Farhat / Edspira", note:"LIFO banned in IFRS; reversal allowed in IFRS", q:"Farhat IFRS vs US GAAP inventory LIFO reversal" },
+  { id:"fin_2", subj:"finance", subjName:"💸 Finance, Accounting & Tax (3/10 → 14)", date:"2026-11-21", dateLbl:"Sam 21 nov", title:"IFRS 16 vs US GAAP (ASC 842) — Leases", ch:"Farhat / Edspira", note:"Single model + low-value exemption vs 2 models", q:"IFRS 16 vs ASC 842 lease accounting differences explained" },
+  { id:"fin_3", subj:"finance", subjName:"💸 Finance, Accounting & Tax (3/10 → 14)", date:"2026-11-22", dateLbl:"Dim 22 nov", title:"IFRS vs US GAAP — R&D (IAS 38) & Provisions (IAS 37)", ch:"Farhat / Edspira", note:"Research expensed / Dev capitalized; Midpoint vs Min", q:"IFRS vs US GAAP research development costs provisions midpoint" },
+  { id:"fin_4", subj:"finance", subjName:"💸 Finance, Accounting & Tax (3/10 → 14)", date:"2026-11-22", dateLbl:"Dim 22 nov", title:"Foreign Currency Transactions (Spot, Year-End, Settlement)", ch:"Edspira / Farhat", note:"Spot rate, Dec 31 revaluation, realized gain/loss + 476/477", q:"Edspira foreign currency transactions journal entries" },
+  { id:"fin_5", subj:"finance", subjName:"💸 Finance, Accounting & Tax (3/10 → 14)", date:"2026-11-24", dateLbl:"Mar 24 nov", title:"Consolidation — Full Consolidation, Goodwill & NCI", ch:"Edspira / Farhat", note:"% voting rights (method) vs % capital (split), Parent capital only", q:"Edspira consolidated financial statements non controlling interest goodwill" },
+  { id:"fin_6", subj:"finance", subjName:"💸 Finance, Accounting & Tax (3/10 → 14)", date:"2026-11-24", dateLbl:"Mar 24 nov", title:"Financial Ratios — DuPont Analysis & Cash Conversion Cycle", ch:"Accounting Stuff / Edspira", note:"ROE = ROS × Turnover × Leverage; CCC = DIO + DSO − DPO", q:"Edspira DuPont analysis ROE cash conversion cycle" },
+  { id:"fin_7", subj:"finance", subjName:"💸 Finance, Accounting & Tax (3/10 → 14)", date:"2026-11-27", dateLbl:"Ven 27 nov", title:"VAT (Value Added Tax) Accounting Mechanics", ch:"Accounting Stuff", note:"Output VAT vs Input VAT, P&L neutrality + Goods vs Services", q:"Accounting Stuff VAT accounting journal entries explained" },
+  { id:"fin_8", subj:"finance", subjName:"💸 Finance, Accounting & Tax (3/10 → 14)", date:"2026-11-27", dateLbl:"Ven 27 nov", title:"Transfer Pricing & Arm's Length Principle", ch:"CFI / Tax", note:"Profit shifting & OECD Arm's Length Principle", q:"transfer pricing arm's length principle explained example" },
+  { id:"fin_9", subj:"finance", subjName:"💸 Finance, Accounting & Tax (3/10 → 14)", date:"2026-11-27", dateLbl:"Ven 27 nov", title:"OECD BEPS 2.0 & Pillar Two (15% Global Minimum Tax)", ch:"KPMG / PwC", note:"€750M threshold, 15% ETR, QDMTT / IIR / UTPR", q:"OECD BEPS Pillar Two 15 percent global minimum tax IIR UTPR explained" },
+
+  // FOM (10)
+  { id:"fom_1", subj:"fom", subjName:"⚙️ FOM — Operations Management (3/10 → 15)", date:"2026-11-22", dateLbl:"Dim 22 nov", title:"Assembly-Line Balancing (Cycle Time, N_min, Efficiency)", ch:"Joshua Emmanuel", note:"C = Avail/Req, N_min = ceil(Σt/C)", q:"Joshua Emmanuel assembly line balancing cycle time efficiency" },
+  { id:"fom_2", subj:"fom", subjName:"⚙️ FOM — Operations Management (3/10 → 15)", date:"2026-11-22", dateLbl:"Dim 22 nov", title:"Capacity (Utilization vs Efficiency) & Theory of Constraints", ch:"Joshua Emmanuel", note:"Design vs Effective Capacity; 5 TOC steps", q:"operations management capacity utilization efficiency bottleneck TOC" },
+  { id:"fom_3", subj:"fom", subjName:"⚙️ FOM — Operations Management (3/10 → 15)", date:"2026-11-22", dateLbl:"Dim 22 nov", title:"Queuing Theory (M/M/1, M/D/1) & Little's Law", ch:"Joshua Emmanuel", note:"λ < μ, Lq, Wq, M/D/1 divides Lq & Wq by 2", q:"Joshua Emmanuel M/M/1 queuing theory Little's law" },
+  { id:"fom_4", subj:"fom", subjName:"⚙️ FOM — Operations Management (3/10 → 15)", date:"2026-11-25", dateLbl:"Mer 25 nov", title:"Forecasting — MA, WMA, SES, Holt & Errors (MAD/MSE/MAPE)", ch:"Joshua Emmanuel", note:"F_{t+1} = F_t + α(A_t − F_t) & error metrics", q:"Joshua Emmanuel exponential smoothing Holt MAD MSE MAPE" },
+  { id:"fom_5", subj:"fom", subjName:"⚙️ FOM — Operations Management (3/10 → 15)", date:"2026-11-25", dateLbl:"Mer 25 nov", title:"Seasonal Forecasting (Classical Multiplicative Decomposition)", ch:"Joshua Emmanuel", note:"CMA → Ratio → Seasonal Index → Deseasonalize → Regress", q:"seasonal index forecasting multiplicative decomposition Excel" },
+  { id:"fom_6", subj:"fom", subjName:"⚙️ FOM — Operations Management (3/10 → 15)", date:"2026-11-28", dateLbl:"Sam 28 nov", title:"Inventory — EOQ, EPQ & Quantity Discounts", ch:"Joshua Emmanuel", note:"Q* = √(2AD/h), Total Cost comparison for price breaks", q:"Joshua Emmanuel EOQ EPQ quantity discounts inventory" },
+  { id:"fom_7", subj:"fom", subjName:"⚙️ FOM — Operations Management (3/10 → 15)", date:"2026-11-28", dateLbl:"Sam 28 nov", title:"Reorder Point (ROP), Safety Stock & Periodic Review", ch:"Joshua Emmanuel", note:"3 cases of σ_dLT (demand only, lead time only, both)", q:"Joshua Emmanuel reorder point safety stock normal distribution" },
+  { id:"fom_8", subj:"fom", subjName:"⚙️ FOM — Operations Management (3/10 → 15)", date:"2026-11-28", dateLbl:"Sam 28 nov", title:"Newsvendor Model (Single-Period Inventory)", ch:"Joshua Emmanuel", note:"CR = c_s / (c_s + c_o), Q* = μ + Zσ (Z < 0 if CR < 0.50)", q:"Newsvendor model critical ratio normal distribution example" },
+  { id:"fom_9", subj:"fom", subjName:"⚙️ FOM — Operations Management (3/10 → 15)", date:"2026-11-29", dateLbl:"Dim 29 nov", title:"Aggregate Planning (Chase vs Level) & MRP Table", ch:"Joshua Emmanuel", note:"MRP trigger strictly < Safety Stock + Lead Time offset", q:"Joshua Emmanuel MRP material requirements planning example" },
+  { id:"fom_10", subj:"fom", subjName:"⚙️ FOM — Operations Management (3/10 → 15)", date:"2026-11-29", dateLbl:"Dim 29 nov", title:"Linear Programming — Graphical Method & Solver Sensitivity", ch:"Joshua Emmanuel", note:"Shadow Price = 0 if non-binding; allowable range", q:"Joshua Emmanuel linear programming Excel Solver sensitivity report shadow price" },
+
+  // PERFORMANCE MANAGEMENT (7)
+  { id:"pm_1", subj:"perf", subjName:"📊 Performance Management (3/10 → 15)", date:"2026-11-23", dateLbl:"Lun 23 nov", title:"Responsibility Centers, Segmented P&L & ROI", ch:"Edspira", note:"Traceable vs Common Fixed Costs; ROI = EBIT / Avg Assets", q:"Edspira segmented income statement responsibility centers ROI" },
+  { id:"pm_2", subj:"perf", subjName:"📊 Performance Management (3/10 → 15)", date:"2026-11-23", dateLbl:"Lun 23 nov", title:"Variable Costing vs Absorption Costing", ch:"Edspira / Farhat", note:"Fixed Mfg OH deferred in inventory when Production > Sales", q:"Edspira variable costing vs absorption costing income statement" },
+  { id:"pm_3", subj:"perf", subjName:"📊 Performance Management (3/10 → 15)", date:"2026-11-23", dateLbl:"Lun 23 nov", title:"High-Low Method, Break-Even (CVP) & Cost-Plus Pricing", ch:"Edspira", note:"v = ΔCost/ΔVol; BEP; Cost-plus death spiral", q:"Edspira high low method break even point cost plus pricing" },
+  { id:"pm_4", subj:"perf", subjName:"📊 Performance Management (3/10 → 15)", date:"2026-11-26", dateLbl:"Jeu 26 nov", title:"Master Budget (Sales, Production & Direct Materials)", ch:"Edspira / Farhat", note:"Prod = Sales + End FG − Beg FG", q:"Edspira production budget direct materials purchases budget" },
+  { id:"pm_5", subj:"perf", subjName:"📊 Performance Management (3/10 → 15)", date:"2026-11-26", dateLbl:"Jeu 26 nov", title:"Cash Budget (Collections, Disbursements & No Depreciation)", ch:"Edspira / Farhat", note:"VAT-inclusive (TTC), VAT(M) paid in M+1, NO depreciation", q:"Edspira cash budget managerial accounting example" },
+  { id:"pm_6", subj:"perf", subjName:"📊 Performance Management (3/10 → 15)", date:"2026-11-29", dateLbl:"Dim 29 nov", title:"Static Budget vs Flexible Budget Variance Analysis", ch:"Edspira", note:"Sales Volume Variance + Flexible Budget Variance", q:"Edspira flexible budget variance analysis sales volume" },
+  { id:"pm_7", subj:"perf", subjName:"📊 Performance Management (3/10 → 15)", date:"2026-11-29", dateLbl:"Dim 29 nov", title:"Direct Materials (Price & Usage) & Direct Labor Variances", ch:"Edspira / Farhat", note:"All 4 formulas + Favorable (F) vs Unfavorable (U) signs", q:"Edspira direct materials direct labor variances favorable unfavorable" },
+
+  // DATA BUSINESS (4)
+  { id:"db_1", subj:"data_bus", subjName:"💻 Data Business (Boost 7.5/10 → 17)", date:"2026-11-28", dateLbl:"Sam 28 nov", title:"Data Warehouse vs Data Lake & ETL vs ELT", ch:"IBM Technology", note:"Schema-on-write vs Schema-on-read; SQL vs NoSQL", q:"IBM Technology data warehouse vs data lake ETL vs ELT" },
+  { id:"db_2", subj:"data_bus", subjName:"💻 Data Business (Boost 7.5/10 → 17)", date:"2026-11-28", dateLbl:"Sam 28 nov", title:"Cloud Models: On-Premise vs IaaS vs PaaS vs SaaS", ch:"IBM Technology", note:"Pizza as a Service; data stays your responsibility", q:"IBM Technology IaaS vs PaaS vs SaaS explained" },
+  { id:"db_3", subj:"data_bus", subjName:"💻 Data Business (Boost 7.5/10 → 17)", date:"2026-11-28", dateLbl:"Sam 28 nov", title:"SQL Joins (Inner, Left, Right, Full Outer) & Unions", ch:"Alex The Analyst", note:"Inner drops silently; UNION vs UNION ALL", q:"Alex The Analyst SQL joins inner left right full union explained" },
+  { id:"db_4", subj:"data_bus", subjName:"💻 Data Business (Boost 7.5/10 → 17)", date:"2026-12-06", dateLbl:"Dim 6 déc", title:"Descriptive Stats: Skewness, IQR, Chebyshev & Z-Score", ch:"StatQuest", note:"Bell-shaped (68/95/99.7%) vs Chebyshev (≥75% at ±2σ)", q:"skewness mean median empirical rule Chebyshev theorem z score" },
+
+  // DATA & AI (4)
+  { id:"di_1", subj:"data_ia", subjName:"🤖 Data & AI (Boost 7.5/10 → 17)", date:"2026-11-28", dateLbl:"Sam 28 nov", title:"Data Types (Discrete/Continuous, Nominal/Ordinal) & Quality", ch:"StatQuest / Alex", note:"6 Data Quality dimensions; NULL ≠ 0 ≠ ''", q:"nominal ordinal discrete continuous data types 6 dimensions data quality" },
+  { id:"di_2", subj:"data_ia", subjName:"🤖 Data & AI (Boost 7.5/10 → 17)", date:"2026-12-06", dateLbl:"Dim 6 déc", title:"4 Types of Analytics & Geometric Mean", ch:"IBM / Finance", note:"Descriptive → Diagnostic → Predictive → Prescriptive", q:"descriptive diagnostic predictive prescriptive analytics geometric mean" },
+  { id:"di_3", subj:"data_ia", subjName:"🤖 Data & AI (Boost 7.5/10 → 17)", date:"2026-12-06", dateLbl:"Dim 6 déc", title:"Excel Linear Regression (R², p-value, Type I/II Errors)", ch:"Kevin Stratvert / StatQuest", note:"p < 0.05 significant; Correlation ≠ Causation", q:"linear regression in Excel interpret R squared p value step by step" },
+  { id:"di_4", subj:"data_ia", subjName:"🤖 Data & AI (Boost 7.5/10 → 17)", date:"2026-12-06", dateLbl:"Dim 6 déc", title:"Tableau Desktop & Tableau Prep Essentials", ch:"Alex The Analyst", note:"Dimensions vs Measures; ZN() vs IFNULL(); .twbx", q:"Alex The Analyst Tableau full tutorial dimensions measures dashboard filter" }
+];
+
+const LS_VID = "bba_videos_tracker_v1";
+let vidState = JSON.parse(localStorage.getItem(LS_VID) || "{}");
+function saveVids() { localStorage.setItem(LS_VID, JSON.stringify(vidState)); }
+function getV(id) {
+  if (!vidState[id]) vidState[id] = { url: "", watched: false, qcmScore: "", qcmRequested: false, updatedAt: "" };
+  return vidState[id];
+}
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.style.display = "block";
+  clearTimeout(t._tm);
+  t._tm = setTimeout(() => { t.style.display = "none"; }, 2600);
+}
+
+let activeFilter = "all";
+const FILTER_LIST = [
+  ["all", "Toutes (34)"],
+  ["todo", "⏳ Non vues"],
+  ["finance", "💸 Finance"],
+  ["fom", "⚙️ FOM"],
+  ["perf", "📊 Perf Mgmt"],
+  ["data_bus", "💻 Data Business"],
+  ["data_ia", "🤖 Data & AI"]
+];
+
+function renderFilters() {
+  const box = document.getElementById("filters");
+  box.innerHTML = "";
+  FILTER_LIST.forEach(([id, lbl]) => {
+    const b = document.createElement("button");
+    b.className = "f-pill" + (activeFilter === id ? " active" : "");
+    b.textContent = lbl;
+    b.onclick = () => { activeFilter = id; renderFilters(); renderAll(); };
+    box.appendChild(b);
+  });
+}
+
+function updateStats() {
+  let w = 0, l = 0, q = 0;
+  VIDEOS.forEach(v => {
+    const s = getV(v.id);
+    if (s.watched) w++;
+    if (s.url && s.url.trim().length > 5) l++;
+    if (s.qcmScore !== "") q++;
+  });
+  document.getElementById("st-watched").textContent = `${w} / ${VIDEOS.length}`;
+  document.getElementById("st-links").textContent = l;
+  document.getElementById("st-qcm").textContent = q;
+}
+
+function renderAll() {
+  updateStats();
+  const todayStr = new Date().toISOString().slice(0, 10);
+  const cont = document.getElementById("container");
+  cont.innerHTML = "";
+
+  const groups = {};
+  VIDEOS.forEach(v => {
+    const s = getV(v.id);
+    if (activeFilter === "todo" && s.watched) return;
+    if (activeFilter !== "all" && activeFilter !== "todo" && v.subj !== activeFilter) return;
+    if (!groups[v.subj]) groups[v.subj] = { name: v.subjName, items: [] };
+    groups[v.subj].items.push(v);
+  });
+
+  Object.keys(groups).forEach(k => {
+    const g = groups[k];
+    const doneCnt = g.items.filter(x => getV(x.id).watched).length;
+    const block = document.createElement("div");
+    block.className = "subj-block";
+    block.innerHTML = `
+      <div class="subj-head">
+        <h2>${g.name}</h2>
+        <span class="subj-prog">${doneCnt} / ${g.items.length} vues</span>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>📅 Date prévue</th>
+              <th>🎯 Thème & Recherche YouTube</th>
+              <th>🔗 Lien final de TA vidéo regardée</th>
+              <th>✅ Statut</th>
+              <th>📝 QCM IA sur la vidéo</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    `;
+    const tbody = block.querySelector("tbody");
+    g.items.forEach(v => {
+      const s = getV(v.id);
+      const tr = document.createElement("tr");
+      if (s.watched) tr.className = "watched-row";
+
+      let dCls = "date-badge";
+      if (!s.watched && v.date === todayStr) dCls += " today";
+      else if (!s.watched && v.date < todayStr) dCls += " late";
+
+      const searchUrl = "https://www.youtube.com/results?search_query=" + encodeURIComponent(v.q);
+      tr.innerHTML = `
+        <td><span class="${dCls}">${v.dateLbl}</span></td>
+        <td>
+          <div class="topic-title">${v.title}</div>
+          <div class="topic-note">${v.ch} — ${v.note}</div>
+          <a class="yt-search" href="${searchUrl}" target="_blank" rel="noopener">▶ Trouver sur YouTube</a>
+        </td>
+        <td>
+          <div class="url-wrap">
+            <input class="url-input" type="url" placeholder="Colle ici le lien https://youtu.be/..." value="${(s.url || "").replace(/"/g, "&quot;")}">
+            ${s.url ? `<a class="url-open" href="${s.url}" target="_blank" rel="noopener" title="Ouvrir ta vidéo">↗</a>` : ""}
+          </div>
+        </td>
+        <td>
+          <button class="watch-btn ${s.watched ? "yes" : ""}">${s.watched ? "✅ Vue" : "⬜ Non vue"}</button>
+        </td>
+        <td>
+          <div class="qcm-cell">
+            <button class="qcm-btn">📋 Copier prompt QCM IA</button>
+            <div class="qcm-score-row">
+              <span>Note QCM :</span>
+              <select class="qcm-select">
+                <option value="" ${s.qcmScore===""?"selected":""}>—</option>
+                <option value="5" ${s.qcmScore==="5"?"selected":""}>5/5 🔥</option>
+                <option value="4" ${s.qcmScore==="4"?"selected":""}>4/5 ✅</option>
+                <option value="3" ${s.qcmScore==="3"?"selected":""}>3/5 ⚠️</option>
+                <option value="2" ${s.qcmScore==="2"?"selected":""}>2/5 ❌</option>
+                <option value="1" ${s.qcmScore==="1"?"selected":""}>1/5 ❌</option>
+              </select>
+            </div>
+          </div>
+        </td>
+      `;
+
+      // Bind URL input
+      const urlIn = tr.querySelector(".url-input");
+      urlIn.addEventListener("change", () => {
+        s.url = urlIn.value.trim();
+        s.updatedAt = new Date().toISOString();
+        saveVids();
+        updateStats();
+        showToast("🔗 Lien sauvegardé automatiquement !");
+      });
+
+      // Bind Watch toggle
+      tr.querySelector(".watch-btn").onclick = () => {
+        s.watched = !s.watched;
+        s.updatedAt = new Date().toISOString();
+        saveVids();
+        renderAll();
+      };
+
+      // Bind QCM prompt copy
+      tr.querySelector(".qcm-btn").onclick = () => {
+        const linkTxt = s.url ? s.url : "(lien non encore collé — base-toi sur le thème du cours)";
+        const prompt = `Fais-moi un QCM de 5 questions en anglais (niveau partiel 3Y BBA) pour vérifier que j'ai bien compris cette vidéo que je viens de regarder :\n- Matière : ${v.subjName}\n- Thème : ${v.title}\n- Lien YouTube regardé : ${linkTxt}\nPose-moi les 5 questions sans donner les réponses tout de suite, puis corrige-moi et note-moi sur 5 !`;
+        s.qcmRequested = true;
+        saveVids();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(prompt).then(() => showToast("📋 Prompt QCM copié ! Colle-le dans le chat avec l'IA."));
+        } else {
+          window.prompt("Copie ce prompt et colle-le dans le chat :", prompt);
+        }
+      };
+
+      // Bind QCM score
+      const sel = tr.querySelector(".qcm-select");
+      sel.addEventListener("change", () => {
+        s.qcmScore = sel.value;
+        s.updatedAt = new Date().toISOString();
+        saveVids();
+        updateStats();
+        showToast("📝 Note QCM enregistrée pour ton audit !");
+      });
+
+      tbody.appendChild(tr);
+    });
+    cont.appendChild(block);
+  });
+}
+
+// Unified Audit JSON Exporter
+async function exportAuditJson() {
+  const arcade = JSON.parse(localStorage.getItem("arcade_3ybba_en_v1") || '{"xp":0,"streak":0,"statsByTopic":{}}');
+  const rev = JSON.parse(localStorage.getItem("rev_3ybba_en_2026_v1") || '{"fcStatus":{},"clDone":{}}');
+  const quizLog = JSON.parse(localStorage.getItem("bba_quiz_log_v1") || "[]");
+
+  const payload = {
+    version: "1.0",
+    studentGoal: 14.5,
+    examDate: "2026-12-14",
+    lastUpdated: new Date().toISOString(),
+    arcade,
+    flashcards: {
+      known: Object.values(rev.fcStatus || {}).filter(x => x === "known").length,
+      review: Object.values(rev.fcStatus || {}).filter(x => x === "review").length,
+      detail: rev.fcStatus || {}
+    },
+    checklist: rev.clDone || {},
+    quizHistory: quizLog,
+    videos: vidState
+  };
+
+  const jsonStr = JSON.stringify(payload, null, 2);
+  if (window.showSaveFilePicker) {
+    try {
+      const handle = await window.showSaveFilePicker({
+        suggestedName: "progress_snapshot.json",
+        types: [{ description: "JSON Audit", accept: { "application/json": [".json"] } }]
+      });
+      const w = await handle.createWritable();
+      await w.write(jsonStr);
+      await w.close();
+      showToast("💾 Audit sauvegardé ! Dis-moi « Fais mon audit » dans le chat.");
+      return;
+    } catch (e) { /* user cancelled or fallback */ }
+  }
+  const blob = new Blob([jsonStr], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "progress_snapshot.json";
+  a.click();
+  showToast("💾 progress_snapshot.json téléchargé (place-le dans AUDIT_ET_SUIVI/).");
+}
+
+document.getElementById("export-audit-btn").onclick = exportAuditJson;
+renderFilters();
+renderAll();
+</script>
+<script src="../sync.js"></script>
+</body>
+</html>

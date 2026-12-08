@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>⚡ Formulaire Général & Top 25 Pièges — 3Y BBA</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+  :root {
+    --accent: #ef4444;
+    --bg: #0b1120;
+    --bg-2: #111827;
+    --card: #162033;
+    --border: #263449;
+    --text: #e2e8f0;
+    --heading: #f8fafc;
+    --muted: #94a3b8;
+    --code-bg: #0f172a;
+    --table-hover: rgba(56, 189, 248, 0.08);
+    --quote-bg: rgba(56, 189, 248, 0.08);
+  }
+  [data-theme="light"] {
+    --bg: #f8fafc;
+    --bg-2: #ffffff;
+    --card: #ffffff;
+    --border: #e2e8f0;
+    --text: #334155;
+    --heading: #0f172a;
+    --muted: #64748b;
+    --code-bg: #f1f5f9;
+    --table-hover: #f1f5f9;
+    --quote-bg: #eff6ff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 16px;
+  }
+  #read-bar {
+    position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+    background: linear-gradient(90deg, var(--accent), #818cf8);
+    z-index: 100; transition: width 0.08s;
+  }
+  header {
+    position: sticky; top: 0; z-index: 40;
+    background: color-mix(in srgb, var(--bg-2) 88%, transparent);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 20px;
+  }
+  .nav-inner {
+    max-width: 1320px; margin: 0 auto;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .nav-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .brand-link {
+    text-decoration: none; color: var(--heading); font-weight: 800; font-size: 0.98rem;
+    padding: 6px 12px; border-radius: 10px; background: var(--card); border: 1px solid var(--border);
+  }
+  .brand-link:hover { border-color: var(--accent); }
+  .badge {
+    padding: 4px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 800;
+    background: color-mix(in srgb, var(--accent) 18%, transparent);
+    color: var(--accent); letter-spacing: 0.04em;
+  }
+  .nav-links { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .nav-pill {
+    text-decoration: none; color: var(--text); font-size: 0.84rem; font-weight: 600;
+    padding: 6px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--card);
+    cursor: pointer; transition: 0.15s;
+  }
+  .nav-pill:hover { border-color: var(--accent); color: var(--heading); }
+  .nav-pill.game {
+    background: linear-gradient(135deg, #06b6d4, #6366f1); color: #fff; border-color: transparent;
+  }
+  .search-input {
+    background: var(--code-bg); border: 1px solid var(--border); color: var(--text);
+    padding: 6px 12px; border-radius: 10px; font-size: 0.85rem; width: 190px;
+  }
+  .search-input:focus { outline: none; border-color: var(--accent); }
+
+  .layout {
+    max-width: 1320px; margin: 24px auto 80px; padding: 0 20px;
+    display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 28px;
+  }
+  @media (max-width: 960px) {
+    .layout { grid-template-columns: 1fr; }
+    aside { display: none; }
+  }
+  aside {
+    position: sticky; top: 76px; align-self: start;
+    max-height: calc(100vh - 96px); overflow-y: auto;
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px;
+  }
+  aside h4 {
+    font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.06em;
+    color: var(--muted); margin-bottom: 10px;
+  }
+  .toc-list { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+  .toc-list a {
+    display: block; text-decoration: none; color: var(--muted); font-size: 0.84rem;
+    padding: 5px 8px; border-radius: 8px; line-height: 1.35; transition: 0.12s;
+  }
+  .toc-list a:hover { color: var(--heading); background: var(--table-hover); }
+  .toc-list a.sub { padding-left: 18px; font-size: 0.8rem; }
+
+  article {
+    background: var(--card); border: 1px solid var(--border); border-radius: 20px;
+    padding: 36px 42px; box-shadow: 0 12px 32px rgba(0,0,0,0.18);
+    min-width: 0;
+  }
+  @media (max-width: 640px) { article { padding: 22px 18px; } }
+
+  article h1 {
+    font-size: 2rem; font-weight: 800; color: var(--heading);
+    letter-spacing: -0.025em; line-height: 1.25; margin-bottom: 18px;
+    padding-bottom: 14px; border-bottom: 2px solid var(--border);
+  }
+  article h2 {
+    font-size: 1.42rem; font-weight: 800; color: var(--heading);
+    margin: 34px 0 14px; padding-left: 12px; border-left: 4px solid var(--accent);
+    scroll-margin-top: 84px;
+  }
+  article h3 {
+    font-size: 1.12rem; font-weight: 700; color: var(--accent);
+    margin: 24px 0 10px; scroll-margin-top: 84px;
+  }
+  article h4 { font-size: 1rem; font-weight: 700; color: var(--heading); margin: 16px 0 8px; }
+  article p { margin: 10px 0 14px; }
+  article ul, article ol { margin: 10px 0 16px 22px; }
+  article li { margin: 6px 0; }
+  article strong { color: var(--heading); font-weight: 700; }
+  article hr { border: none; border-top: 1px solid var(--border); margin: 28px 0; }
+  article blockquote {
+    background: var(--quote-bg); border-left: 4px solid var(--accent);
+    padding: 14px 18px; border-radius: 0 12px 12px 0; margin: 16px 0;
+  }
+  article code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    background: var(--code-bg); border: 1px solid var(--border);
+    padding: 2px 6px; border-radius: 6px; font-size: 0.88em; color: var(--accent);
+  }
+  article pre {
+    background: var(--code-bg); border: 1px solid var(--border);
+    padding: 16px; border-radius: 12px; overflow-x: auto; margin: 16px 0;
+  }
+  article pre code { border: none; padding: 0; background: transparent; color: var(--text); }
+  .tbl-wrap { overflow-x: auto; margin: 18px 0; border-radius: 12px; border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+  th {
+    background: var(--code-bg); color: var(--heading); font-weight: 700;
+    text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--border);
+  }
+  td { padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: var(--table-hover); }
+
+  article a { color: var(--accent); font-weight: 600; text-decoration: none; }
+  article a:hover { text-decoration: underline; }
+  a.yt-btn {
+    display: inline-block; padding: 6px 12px; border-radius: 9px;
+    background: rgba(239, 68, 68, 0.18); border: 1px solid #ef4444;
+    color: #fca5a5 !important; font-size: 0.84rem; font-weight: 700; white-space: nowrap;
+  }
+  [data-theme="light"] a.yt-btn { color: #b91c1c !important; background: #fee2e2; }
+  a.yt-btn:hover { background: rgba(239, 68, 68, 0.34); text-decoration: none; }
+
+  .chk-item { list-style: none; margin-left: -18px; display: flex; align-items: flex-start; gap: 9px; }
+  .chk-item input { margin-top: 5px; width: 16px; height: 16px; accent-color: #22c55e; cursor: pointer; }
+  .chk-item.done { text-decoration: line-through; color: var(--muted); }
+  mark { background: #f59e0b; color: #0f172a; padding: 0 3px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<div id="read-bar"></div>
+<header>
+  <div class="nav-inner">
+    <div class="nav-left">
+      <a class="brand-link" href="../INDEX_PORTAIL_REVISION.html">🏠 Portail 3Y BBA</a>
+      <span class="badge">⚡ CHEAT SHEET</span>
+    </div>
+    <div class="nav-links">
+      <input class="search-input" id="search-box" type="search" placeholder="🔍 Chercher dans la page...">
+      <a class="nav-pill" href="07_PLAYLISTS_YOUTUBE_EN.html">🎬 Vidéos EN</a>
+      <a class="nav-pill game" href="Jeux_Revision_3YBBA.html">🎮 Arcade Jeux</a>
+      <a class="nav-pill" href="Reviser_Interactif.html">🗂️ Flashcards & QCM</a>
+      <button class="nav-pill" id="theme-btn">☀️ / 🌙</button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside>
+    <h4>Sommaire rapide</h4>
+    <ul class="toc-list" id="toc"></ul>
+  </aside>
+  <article id="content"></article>
+</div>
+
+<script id="raw-md" type="text/plain"># Formulaire Général, Écritures Types & Fiches Flash (5 Matières)
+
+> **Usage :** Ta « Bible des 48 dernières heures » avant les partiels. Toutes les formules, tableaux comparatifs, écritures comptables et pièges classiques issus directement de tes supports de cours.
+
+---
+
+## 1. DATA BUSINESS & DATA IA (Socle commun + Spécificités)
+
+### 1.1 Architectures & Modèles Clés
+
+| Dimension | Data Warehouse (DW) | Data Lake (DL) |
+| :--- | :--- | :--- |
+| **Données** | Structurées, nettoyées *avant* intégration (schema-on-write) | Brutes (*raw*), structurées + semi + non structurées (schema-on-read) |
+| **Technologie** | SQL / RDBMS | NoSQL / Stockage objet |
+| **Utilisateurs** | Business Users (*Single source of truth*) | Data Scientists / ML Engineers |
+| **Pipeline typique** | ETL (Extract → Transform → Load, legacy) | ELT (Extract → Load → Transform, Cloud / Big Data) |
+
+**Cloud Service Models (« Pizza as a Service ») :**
+- **On-Premise** (Homemade) : tu gères tout.
+- **IaaS** (Take & Bake — EC2, S3) : le fournisseur gère infra/réseau/serveurs, tu gères OS/apps/données.
+- **PaaS** (Delivered — BigQuery, App Engine, Heroku) : tu gères uniquement apps & données.
+- **SaaS** (Dining out — Tableau Cloud, Power BI, Gmail) : tout est géré, **sauf tes données** (*Whatever the model, the data stays your responsibility*).
+
+**Pyramide des SI :**
+- **Opérationnel** (*structured*) : **TPS** (Transaction Processing) & **PCS** (Process Control)
+- **Middle Management** (*tactical, semi-structured*) : **MIS** & **DSS**
+- **Executive / C-suite** (*strategic, weakly structured*) : **EIS**
+
+**Réglementations Data :**
+- **GDPR** (UE) : 4 % CA mondial ou 20 M€, notification fuite sous **72 h**.
+- **DSA** (UE) : modération contenus plateformes, jusqu'à **6 % CA**.
+- **DMA** (UE) : 7 *gatekeepers*, liste de Do's / Don'ts.
+- **Cloud Act** (USA) : **extraterritorial** selon la nationalité du fournisseur → **Data residency ≠ Data sovereignty**.
+
+### 1.2 Joins, Unions, NULL & Qualité des Données
+- **Primary Key (PK)** : *unique, never empty, stable*. **Foreign Key (FK)** : référence une PK d'une autre table (intégrité référentielle ; sans match → *orphan row*).
+- **`UNION`** : empile verticalement et **supprime** les doublons exacts. **`UNION ALL`** : empile verticalement et **garde** tous les doublons.
+- **Joins (horizontal sur clé)** : *Inner* (matchs seuls — **perte silencieuse**), *Left* (toute la gauche), *Right* (toute la droite), *Full Outer* (tout).
+- **3 règles d'or des Joins** : *(1) The question decides the base table ; (2) Inner join drops data silently ; (3) Add up first, then attach.*
+- **6 dimensions Data Quality** : *Completeness, Uniqueness, Consistency, Validity, Accuracy, Timeliness*.
+- **`NULL`** = absence de valeur ($\neq 0$, $\neq \text{""}$, $\neq \text{"N/A"}$). Tableau : `ZN([Champ])` (numérique → 0) ; `IFNULL([Champ], val)` (numérique ou texte).
+
+### 1.3 Statistiques, Régression & Tableau
+- **4 types d'Analytics** : *Descriptive* (What happened?) → *Diagnostic* (Why?) → *Predictive* (What might happen?) → *Prescriptive* (What should we do?).
+- **Asymétrie (Skewness)** : $\text{Mean} > \text{Median}$ = *right-skewed* ; $\text{Mean} < \text{Median}$ = *left-skewed* → préférer **Médiane + IQR** ($Q_3 - Q_1$).
+- **Coefficient de variation** : $CV = \frac{s}{\bar{x}}$ (sans unité ; $<0{,}5$ fiable, $>1$ moyenne peu représentative).
+- **Z-score** : $Z = \frac{X - \bar{X}}{s}$ ($|Z| > 2$ atypique ; $|Z| > 3$ outlier probable).
+- **Empirical Rule** (cloche uniquement) : **68 % / 95 % / 99,7 %** à $\pm 1\sigma, \pm 2\sigma, \pm 3\sigma$.
+- **Chebyshev** (toute distribution) : $\ge 1 - \frac{1}{k^2}$ → $\ge 75\%$ à $\pm 2\sigma$, $\ge 88{,}9\%$ à $\pm 3\sigma$.
+- **Moyenne géométrique (taux de croissance)** : $\bar{R}_G = \left[\prod_{i=1}^n (1 + R_i)\right]^{1/n} - 1$.
+- **Régression linéaire Excel** ($Y = a + bX$) :
+  - $R^2$ = % de variance de $Y$ expliquée par $X$.
+  - **p-value < 0,05** = statistiquement significatif (confiance 95 %, rejet de $H_0$). **Corrélation ≠ Causalité**.
+  - **Type I Error** = faux positif (accepter une hypothèse fausse) ; **Type II Error** = faux négatif (rejeter une hypothèse vraie).
+- **Data Viz & Tableau** : *Bar Chart* DOIT commencer à **0** ; *Line Graph* (≤ 4 courbes, sinon *Small Multiples*). *Dimensions* = bleu (catégoriel/discret) ; *Measures* = vert (numérique/agrégable). Dashboard dynamique : **`Apply to Worksheets > All Using This Data Source`**. Formats : `.twbx` (Desktop), `.tflx`/`.hyper` (Prep).
+
+---
+
+## 2. FINANCE, COMPTABILITÉ INTERNATIONALE & FISCALITÉ
+
+> **Note examen (Audio du 01/12/2026) :** **0 QCM, examen 100 % rédigé** (questions conceptuelles + exercices écrits + exposés étudiants). **Formules NON fournies** (à connaître par coeur) et calculatrice simple uniquement. Toujours écrire **toutes les formules et calculs intermédiaires** pour obtenir des points partiels.
+
+### 2.1 Comparatif Rapide IFRS vs US GAAP
+
+| Thème | IFRS (*Principles-based*) | US GAAP (*Rules-based*) |
+| :--- | :--- | :--- |
+| **Stocks (IAS 2 / ASC 330)** | **LIFO interdit** ; reprise de dépréciation **autorisée** | **LIFO autorisé** ; reprise de dépréciation **interdite** |
+| **Provisions (IAS 37 / ASC 450)** | Fourchette équiprobable → **Midpoint** | Fourchette équiprobable → **Minimum** (+ note annexe) |
+| **Leases (IFRS 16 / ASC 842)** | Modèle unique (*Depreciation + Interest*, dégressif) + exemption *low-value* (~5 000 \$) | 2 modèles (*Operating* linéaire vs *Finance*) ; pas d'exemption *low-value* |
+| **R&D (IAS 38)** | **Recherche** en charge ; **Développement** qualifié **capitalisé** | Toute R&D en **charges** (sauf logiciels spécifiques) |
+| **Goodwill interne** | Jamais activé | Jamais activé |
+
+- **Nobes** : *Class A* (actionnaires externes, transparence : US/UK/IFRS) vs *Class B* (créanciers/fisc, prudence : France/Allemagne/Japon) — déterminant clé = **système de financement**.
+
+### 2.2 Écritures en Devises Étrangères (French GAAP — Principe de Prudence)
+1. **Date de transaction** : convertir au **cours spot du jour**.
+2. **Date de clôture (31/12)** : réévaluer créances/dettes au cours de clôture :
+   - **Perte latente** → **Écart de conversion Actif (`476`)** + **Provision obligatoire** : `Dr 686500 / Cr 1515` (**impact négatif au P&L**).
+   - **Gain latent** → **Écart de conversion Passif (`477`)** → **AUCUN impact au P&L** (pas de compensation entre gains et pertes !).
+3. **Ouverture N+1 (01/01)** : **contre-passation** des comptes `476` et `477`.
+4. **Date de règlement** :
+   - Enregistrer le **gain de change réel (`766`)** ou la **perte de change réelle (`666`)** = écart entre montant payé/encaissé et valeur initiale.
+   - Si provision constituée au 31/12 : **reprise de provision** `Dr 1515 / Cr 786500`.
+
+### 2.3 Consolidation & Ratios Financiers
+- **`% droits de vote` (% contrôle)** → détermine la **méthode** : *Full consolidation* (> 50 %), *Proportional* (contrôle conjoint), *Equity method* (20 %–50 %).
+- **`% capital` (% intérêt, $x\%$)** → détermine le **partage** Groupe vs Intérêts minoritaires (*NCI* = $(1 - x\%)$).
+- **Capital consolidé** = Capital de la société mère **uniquement**.
+- **Réserves consolidées** :
+$$\text{Reserves}_{\text{cons}} = \text{Reserves}_{\text{Parent}} + x\% \times (\text{Capital}_{\text{Sub}} + \text{Reserves}_{\text{Sub}}) - \text{Equity Securities}_{\text{Parent}}$$
+- **Index of Multinationality** : $\text{MNI} = \frac{\frac{\text{Foreign Non-Current Assets}}{\text{Total}} + \frac{\text{Foreign Employment}}{\text{Total}} + \frac{\text{Foreign Sales}}{\text{Total}}}{3}$
+- **Cash Conversion Cycle** : $\text{CCC} = \text{DIO} + \text{DSO} - \text{DPO}$ (avec $\text{DSO} = \frac{365}{\text{AR Turnover}} = \frac{\text{Avg AR}}{\text{Daily Sales}}$).
+- **Ratios clés de l'audio** : $\text{Gross Margin \%} = \frac{\text{Sales} - \text{COGS}}{\text{Sales}}$ ; $\text{ROA} = \frac{\text{Net Income}}{\text{Avg Assets}}$ avec $\text{Avg Assets} = \frac{\text{Assets } N + \text{Assets } N-1}{2}$ ; $\text{ROE} = \frac{\text{Net Income}}{\text{Avg Equity}}$.
+- **DuPont** : $\text{ROE} = \underbrace{\frac{\text{Net Income}}{\text{Sales}}}_{\text{ROS}} \times \underbrace{\frac{\text{Sales}}{\text{Avg Assets}}}_{\text{Asset Turnover}} \times \underbrace{\frac{\text{Avg Assets}}{\text{Avg Equity}}}_{\text{Financial Leverage}}$
+
+### 2.4 Fiscalité France (TVA, IS) & Internationale (Transfer Pricing, BEPS)
+- **TVA** : neutre au P&L (enregistré HT). $\text{HT} = \frac{\text{TTC}}{1 + t}$ (à 20 %, diviser par **`1,2`** : `12 000 / 1,2 = 10 000`). Solde = `Collectée − Déductible` -> **Passif (TVA à décaisser)** si > 0, **Actif (Crédit de TVA)** si < 0.
+  - **Biens** : exigibilité à la **facturation**. **Services** : à l'**encaissement/décaissement** (compte temporaire avant paiement, sauf *option pour les débits*).
+  - **Non déductible** : voitures de tourisme, transport de personnes, hôtels salariés, cadeaux > 73 € TTC. Carburant : essence 80 % ; gazole 80 % (VP) / 100 % (VU).
+- **IS France** : $\text{Résultat fiscal} = \text{Résultat comptable} + \text{Réintégrations} - \text{Déductions}$.
+  - Taux normal : **25 %**. Taux réduit PME : **15 %** jusqu'à **42 500 €** (CA ≤ 10 M€, capital libéré, ≥ 75 % personnes physiques). Brevets : **15 %**. Dividendes filiales : **95 % exonérés** (quote-part 5 % imposable).
+  - **Piège FX + Provisions (répété 2 fois dans l'audio)** : `476` (Actif, perte latente) = **Déduction (`−`)** ; `477` (Passif, gain latent) = **Réintégration (`+`)** ; Provision change **année N** = **Réintégration (`+`)** ; Provision change **année N-1** = **Déduction (`−`)**.
+  - **Autres réintégrations / déductions types** : Réintégrations = amendes, TVS, amort. voiture > 18 300 €, charges sans facture, accruals N, prov. CP N, prov. titres participation, PV latentes VMP N. Déductions = 95 % dividendes, brevets (15 %), reprises N-1, participation N-1.
+- **Transfer Pricing** : vendre cher depuis filiale faiblement taxée → filiale fortement taxée réduit l'impôt global ; encadré par l'**Arm's Length Principle** (prix de pleine concurrence).
+- **BEPS 2.0 — Pillar Two** : taux effectif minimum mondial **15 %** pour MNC avec **CA ≥ 750 M€** (règles **IIR**, **UTPR**, **DMTT**).
+
+---
+
+## 3. FOM — FUNDAMENTALS OF OPERATIONS MANAGEMENT
+
+> **Note examen (Audio du 01/12/2026) :** Les formules FOM sont **fournies** le jour du partiel (90 min, papier + calculatrice scientifique avec mémoire désactivée, 100 % QCM, >= 80 % de calculs rapides de 4-5 min, 0 point négatif). Ne pas mémoriser ces formules par coeur : utiliser cette section pour repérer vite la bonne formule et éviter les pièges d'unités (`min` vs `h`, `h = r·C`, `÷ 2` en M/D/1, `< SS` en MRP).
+
+### 3.1 Processus, Capacité, TOC & Files d'attente
+- **Line Balancing** : $C = \frac{\text{Temps dispo}}{\text{Unités requises}}$ ; $N_{\min} = \left\lceil \frac{\sum t_i}{C} \right\rceil$ ; $\text{Efficiency} = \frac{\sum t_i}{N_{\text{actual}} \times C_{\max}}$.
+- **Capacité** : $\text{Utilization} = \frac{\text{Actual Output}}{\text{Design Capacity}}$ ; $\text{Efficiency} = \frac{\text{Actual Output}}{\text{Effective Capacity}}$.
+- **TOC (5 étapes)** : *Identify → Exploit → Subordinate → Elevate → Repeat* (débit plafonné par le goulot).
+- **Loi de Little** : $I = R \times T$ (ou $L = \lambda \times W$).
+- **File M/M/1** ($\lambda < \mu$, $\rho = \lambda/\mu$, $P_0 = 1-\rho$) :
+$$L_q = \frac{\lambda^2}{\mu(\mu-\lambda)} \quad;\quad W_q = \frac{\lambda}{\mu(\mu-\lambda)} \quad;\quad L = \frac{\lambda}{\mu-\lambda} \quad;\quad W = \frac{1}{\mu-\lambda}$$
+- **File M/D/1 (service déterministe)** : $L_q$ et $W_q$ sont **divisés par 2** ; $W = W_q + \frac{1}{\mu}$ ; $L = L_q + \rho$.
+
+### 3.2 Forecasting (Prévision)
+- **SES** : $F_{t+1} = F_t + \alpha(A_t - F_t) = \alpha A_t + (1-\alpha)F_t$.
+- **Holt (tendance)** : $F_t = \alpha A_t + (1-\alpha)(F_{t-1} + T_{t-1})$ ; $T_t = \beta(F_t - F_{t-1}) + (1-\beta)T_{t-1}$ ; $FIT_{t+h} = F_t + h \cdot T_t$.
+- **Erreurs ($E_t = A_t - F_t$)** : $\text{Bias}=\sum E_t$ ; $\text{MAD}=\frac{1}{n}\sum|E_t|$ ; $\text{MSE}=\frac{1}{n}\sum E_t^2$ ; $\text{MAPE}=\frac{100}{n}\sum\frac{|E_t|}{A_t}$.
+- **Décomposition saisonnière multiplicative** : $\text{CMA} \to \text{Ratio } (y_t/\text{CMA}_t) \to \text{Indice } S_k \to \text{Désaisonnaliser } (y_t/S_t) \to \text{Régression } F_t=a+bt \to \text{Ré-saisonnaliser } (F_t \times S_t)$.
+
+### 3.3 Inventory Management (Stocks)
+- **EOQ** : $Q^* = \sqrt{\frac{2AD}{h}}$ (avec $h = r \cdot C$) ; coût annuel optimal (hors achat) $\tilde{Z}(Q^*) = \sqrt{2hAD}$ ; à $Q^*$, **Coût de commande = Coût de stockage**.
+- **EPQ** : $Q_p^* = \sqrt{\frac{2DA}{h(1 - d/p)}}$ ; stock max $I_{\max} = Q_p^*(1 - d/p)$.
+- **Quantity Discounts** : tester $Q^*$ en partant du prix le plus bas jusqu'au premier $Q^*$ faisable, puis comparer son **Coût Total** ($PD + A\frac{D}{Q} + IP\frac{Q}{2}$) avec les bornes min (*price breaks*) des tranches moins chères.
+- **ROP $(Q, s)$** : $\text{ROP} = \bar{d} \cdot \bar{L} + Z \cdot \sigma_{dLT}$.
+  - Demande variable seule : $\sigma_{dLT} = \sigma_d \sqrt{L}$
+  - Délai variable seul : $\sigma_{dLT} = d \cdot \sigma_{LT}$
+  - Les deux variables : $\sigma_{dLT} = \sqrt{\bar{L}\sigma_d^2 + \bar{d}^2\sigma_{LT}^2}$
+- **Periodic Review $(T, S)$** : $S = D_j(T + L) + S_s$ ; commande $Q_r = S - S_v$.
+- **Newsvendor** : $c_s = P - C$ (pénurie) ; $c_o = C - \text{Salvage}$ (surstock) ; $CR = \frac{c_s}{c_s + c_o}$ ; $Q^* = \mu + Z\sigma$ (**$Z < 0$ si $CR < 0{,}50$**).
+
+### 3.4 Planning, MRP & Linear Programming
+- **Aggregate Planning** : *Chase* (effectifs variables, peu de stock, coûts embauche/licenciement) vs *Level* (cadence constante, coûts de stock/backorder).
+- **MRP** : lancer un lot **uniquement si $\text{Projected Balance} < \text{Safety Stock}$** (pas si égal) ; décaler du *Lead Time* vers la gauche (*Planned Order Release*). **Lowest-Level Coding** : traiter un composant multi-niveaux en une seule passe à son niveau le plus bas.
+- **LP Sensitivity** : *Shadow Price* = gain objectif pour +1 unité de RHS dans `[RHS - Allowable Decrease, RHS + Allowable Increase]` ; vaut **0** si contrainte non saturée (slack > 0). En IP, ne jamais juste arrondir la solution LP.
+
+---
+
+## 4. PERFORMANCE MANAGEMENT (Contrôle de Gestion & Budgets)
+
+### 4.1 Centres de Responsabilité, Coûts & Pricing
+- **5 Centres** : *Investment* (ROI/RI), *Profit* (Contribution/Profit), *Standard Cost* (Coût unitaire/qualité), *Discretionary Cost* (Budget + service), *Revenue* (CA).
+- **Segmented P&L** : `Sales − Variable Costs = Contribution Margin − Traceable Fixed Costs = Segment Margin − Common Fixed Costs = EBIT`.
+- **ROI** : $\text{ROI} = \frac{\text{Net Operating Income (EBIT)}}{\text{Average Operating Assets}}$.
+- **Variable vs Absorption Costing** : *Absorption* inclut $\frac{\text{Fixed Mfg OH}}{\text{Units Produced}}$ dans le coût unitaire stocké (si Production > Ventes, Profit Absorption > Profit Variable).
+- **Absorption Cost-Plus Pricing** :
+$$\text{Mark-up \%} = \frac{\text{Target ROI} \times \text{Investment} + \text{Var. S\&A} + \text{Fixed S\&A}}{\text{Absorption Unit Cost} \times \text{Planned Volume}} \quad;\quad P = \text{Unit Cost} \times (1 + \text{Mark-up \%})$$
+- **High-Low Method** : $v = \frac{\text{Cost}_{\text{High}} - \text{Cost}_{\text{Low}}}{\text{Vol}_{\text{High}} - \text{Vol}_{\text{Low}}}$ ; $F = \text{Total Cost} - v \times \text{Vol}$.
+- **Break-Even Point** : $\text{BEP (units)} = \frac{\text{Total Fixed Costs}}{\text{UCM}}$ ; $\text{BEP (€)} = \frac{\text{Total Fixed Costs}}{\text{CM Ratio}}$.
+
+### 4.2 Master Budget & Cash Budget
+- **Production Budget** : $\text{Prod} = \text{Budgeted Sales} + \text{Ending FG} - \text{Beginning FG}$.
+- **RM Purchases Budget** : $\text{Purchases} = (\text{Prod} \times \text{RM/unit}) + \text{Ending RM} - \text{Beginning RM}$.
+- **WAUC (CUMP)** : $\frac{\text{Beginning Inv. €} + \text{Purchases/COGM €}}{\text{Beginning Inv. units} + \text{Purchases/Prod units}}$.
+- **TVA & Cash Budget** : $\text{VAT Payable}(M) = \text{Collected VAT}(M) - \text{Deductible VAT}(M)$ → décaissée en **M+1**. Le Cash Budget est en **TTC** (sauf salaires/intérêts/emprunts) et **exclut toujours les amortissements**.
+- **Annuité constante d'emprunt** : $A = \frac{K \cdot i}{1 - (1 + i)^{-n}}$.
+
+### 4.3 Analyse des Écarts (Variance Analysis)
+> **Règle d'or des signes :** **Favorable (F)** = augmente l'EBIT (`Actual > Budget` pour revenus/marge ; `Actual < Budget` pour coûts). **Unfavorable (U / A)** = réduit l'EBIT.
+
+- **Architecture** : $\text{Total Variance} = \underbrace{\text{Sales Volume Variance}}_{\text{Flexible Budget} - \text{Static Budget}} + \underbrace{\text{Flexible Budget Variance}}_{\text{Actual} - \text{Flexible Budget}}$.
+- **Revenus & Marge** :
+  - $\text{Sales Volume Variance} = (Q_A - Q_B) \times P_B$
+  - $\text{Sales Price Variance} = (P_A - P_B) \times Q_A$
+  - $\text{CM Volume Variance} = (Q_A - Q_B) \times \text{UCM}_B$
+  - $\text{CM Unit Margin Variance} = (\text{UCM}_A - \text{UCM}_B) \times Q_A$
+- **Direct Materials (MP)** :
+  - $\text{DM Usage (Efficiency) Variance} = Q_A \times (u_B - u_A) \times c_B$
+  - $\text{DM Price Variance} = Q_A \times u_A \times (c_B - c_A)$
+- **Direct Labor (MOD)** :
+  - $\text{DL Efficiency Variance} = Q_A \times (h_B - h_A) \times r_B$
+  - $\text{DL Wage Rate Variance} = Q_A \times h_A \times (r_B - r_A)$
+
+---
+
+## 5. OBM — ORGANIZATIONAL BEHAVIOUR MANAGEMENT (MODÈLES & CHIFFRES CLÉS)
+
+### 5.1 Équations & Modèles Synthétiques
+- **Performance Individuelle (Big 5 + GMA)** : $\text{GMA} + (\text{Conscientiousness} + \text{Emotional Stability}) = \text{Job Performance}$
+- **Performance en Équipe** : $\text{GMA} + (\text{Conscientiousness} + \text{Agreeableness} + \text{Emotional Stability}) = \text{Job Performance}$
+- **Productivité d'Équipe (Steiner, 1972)** : $\text{Actual Productivity} = \text{Potential Productivity} - \text{Process Loss (Coordination + Motivation)}$ ; mais avec **Group Cohesion** (Holt, 1987) : $\text{Actual} > \text{Potential}$ de **+19 %**.
+- **Expectancy Theory (VIE)** : $\text{Motivation} = E \times I \times V$ (si $E = 0$, $I = 0$ ou $\sum V = 0 \implies \text{Motivation} = 0$).
+- **Equity Theory (Adams, 1965)** : comparaison $\frac{\text{Output}_{\text{self}}}{\text{Input}_{\text{self}}}$ vs $\frac{\text{Output}_{\text{other}}}{\text{Input}_{\text{other}}}$.
+- **PsyCap (Luthans et al., 2007)** : **HERO** = **H**ope + **E**fficacy (Self-Efficacy) + **R**esiliency + **O**ptimism (*state-like*, développable).
+
+### 5.2 Chiffres & Méta-Analyses Incontournables
+- **Barrick, Mount & Judge (2001 — Big 5)** : Conscientiousness ($r = .27$) & Emotional Stability ($r = .13$) = **tous métiers** ; Extraversion ($r = .17$) = managers **seulement** (PAS ventes, où c'est un **U inversé**) ; Teamwork = Agreeableness ($r = .34$) & ES ($r = .22$) ; Openness ($r = .33$) = **indirect** via *Learning in Training*.
+- **Judge et al. (2002 — Leadership & Big 5)** : Big 5 explique **30 %** de *Leader Emergence* ($C=.36, E=.30, O=.21$, **low** $A=-.14$) vs **15 %** de *Leader Effectiveness* ($O=.19, E=.18$).
+- **Judge & Piccolo (2004 — Transformational vs Transactional)** : Transformational = **50 %** satisfaction, **30 %** motivation, **40 %** effectiveness, **10 %** hard financial ; **Contingent Reward** = **45 %** satisfaction, **35 %** motivation, **30 %** effectiveness → **compatibles et complémentaires**.
+- **Stress & Burnout** : Stress ↔ Santé psychologique $r = .43$ (Viswesvaran, 1999) ; Work Strain = jusqu'à **29 % de l'absentéisme** (Darr & Johns, 2008) ; Stress = **> 50 % des accidents/erreurs** (Cooper et al., 1996).
+
+---
+
+## 6. TOP 30 DES PIÈGES D'EXAMEN À ÉVITER ABSOLUMENT
+
+1. **Data** : Confondre `NULL` avec `0` ou `""` → fausse moyennes et concaténations (`ZN()` / `IFNULL()`).
+2. **Data** : Faire un `INNER JOIN` sans vérifier la perte silencieuse de lignes non matchées.
+3. **Data** : Ne pas faire commencer l'axe Y d'un **Bar Chart** à **0** (distorsion visuelle).
+4. **Data** : Conclure à une **causalité** à partir d'une corrélation ou d'une régression ($R^2$ élevé $\neq$ causalité).
+5. **Data** : Utiliser la moyenne arithmétique au lieu de la **moyenne géométrique** sur des taux de croissance multi-périodes.
+6. **Data** : Confondre *Data Residency* (où est le serveur) et *Data Sovereignty* (quelle loi s'applique — Cloud Act US).
+7. **Finance** : Oublier qu'en **IFRS**, LIFO est **interdit** et la reprise de dépréciation de stock est **autorisée** (inverse en US GAAP).
+8. **Finance** : Provisionner ou passer au P&L un **gain latent de change (`477`)** en French GAAP → **0 impact P&L !**
+9. **Finance** : Compenser un gain latent (`477`) et une perte latente (`476`) en French GAAP → **interdit**.
+10. **Finance** : Oublier de **contre-passer** `476`/`477` au 01/01 ou oublier la **reprise de provision (`1515`)** au règlement.
+11. **Finance** : Confondre **`% droits de vote`** (méthode de conso) et **`% capital`** (partage Groupe / NCI).
+12. **Finance** : Additionner le capital de la filiale dans le capital consolidé → **jamais** (Capital Groupe = Capital Parent).
+13. **Finance** : Déduire la TVA sur une **voiture de tourisme** ou un **hôtel de salarié**, ou oublier que la TVA sur **services** est exigible au paiement.
+14. **Finance** : Oublier la quote-part de **5 %** imposable sur les dividendes de filiales (exonérés à 95 %, pas 100 %).
+15. **FOM** : Mélanger les **unités de temps** dans EOQ/ROP/M/M/1 (ex. demande annuelle $D$ avec coût de stockage mensuel ou délai en jours).
+16. **FOM** : Oublier d'arrondir $N_{\min}$ à l'**entier supérieur** ($\lceil \cdot \rceil$) en Line Balancing.
+17. **FOM** : Dans **M/M/1**, calculer si $\lambda \ge \mu$ (file instable/infinie) ou oublier de **diviser par 2** $L_q$ et $W_q$ en **M/D/1**.
+18. **FOM** : Dans **Quantity Discounts**, choisir la tranche la moins chère sans comparer le **Coût Total** (incluant $P \times D$ !).
+19. **FOM** : Dans **Newsvendor**, prendre un $Z$ positif alors que $CR < 0{,}50$ (si $CR < 0{,}50$, $Z$ est **négatif**).
+20. **FOM** : Dans **MRP**, lancer une commande quand `Projected Balance == Safety Stock` → on ne lance que si **strictement inférieur** (`<`).
+21. **FOM** : Appliquer un *Shadow Price* en dehors de `[RHS - Allowable Decrease, RHS + Allowable Increase]`.
+22. **Perf Mgmt** : Inclure les **amortissements (*Depreciation*)** dans le **Cash Budget** → jamais (charge non décaissable).
+23. **Perf Mgmt** : Oublier que le **Cash Budget** est en **TTC** (ventes/achats) et que la TVA du mois $M$ est payée en **$M+1$**.
+24. **Perf Mgmt** : Inverser **Favorable (F)** et **Unfavorable (U)** sur les coûts : un coût réel **supérieur** au budget est **Unfavorable (U)** !
+25. **Perf Mgmt** : Comparer le réel directement au **Static Budget** pour évaluer la performance opérationnelle → toujours passer par le **Flexible Budget** (au volume réel $Q_A$).
+26. **OBM** : Croire que **Maslow** est une théorie de motivation validée → conçu comme théorie de la personnalité, soutien empirique insuffisant ; citer **Herzberg** (Hygiene = neutre, Motivators = positif) et **Locke** (*Goal-Setting* = meilleure technologie).
+27. **OBM** : Croire que les équipes battent automatiquement les individus → **FAUX** sans **Group Cohesion** (Holt, 1987) ; sinon *Process Loss* & *Social Loafing* (absent en cultures collectivistes, Earley 1993).
+28. **OBM** : Opposer **Transformational** et **Transactional Leadership** → ils sont **complémentaires** (*Contingent Reward* pose les fondations).
+29. **OBM** : Croire aux **Generational Differences** (Gen X / Millennials / Boomers) → **mythe perceptuel** sans preuve empirique (Constanza, 2012/2015 ; Parry, 2011).
+30. **OBM** : Recommander uniquement du *counselling* (**Tertiary Intervention**, preuve anecdotique) contre le stress → privilégier **Primary** (réduire les stressors) + **Secondary** (coping).
+</script>
+<script>
+// Theme toggle
+const savedTheme = localStorage.getItem("bba_theme") || "dark";
+document.documentElement.setAttribute("data-theme", savedTheme);
+document.getElementById("theme-btn").onclick = () => {
+  const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", next);
+  localStorage.setItem("bba_theme", next);
+};
+
+// Reading progress bar
+window.addEventListener("scroll", () => {
+  const h = document.documentElement;
+  const pct = (h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)) * 100;
+  document.getElementById("read-bar").style.width = pct + "%";
+});
+
+// Clean self-contained Markdown -> HTML renderer (preserves LaTeX $...$ and $$...$$ for KaTeX)
+function escHtml(s) {
+  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+function inlineFmt(s) {
+  // Protect inline code
+  const codes = [];
+  s = s.replace(/`([^`]+)`/g, (_, c) => { codes.push("<code>" + escHtml(c) + "</code>"); return "@@CODE" + (codes.length - 1) + "@@"; });
+  // Protect math $...$
+  const maths = [];
+  s = s.replace(/\$([^$\n]+)\$/g, (m) => { maths.push(m); return "@@MATH" + (maths.length - 1) + "@@"; });
+
+  s = escHtml(s);
+  // Links [text](url)
+  s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, txt, url) => {
+    url = url.replace(/\.md(#|$)/i, ".html$1");
+    if (url.includes("youtube.com")) return `<a class="yt-btn" href="${url}" target="_blank" rel="noopener">${txt}</a>`;
+    const ext = url.startsWith("http") ? ' target="_blank" rel="noopener"' : "";
+    return `<a href="${url}"${ext}>${txt}</a>`;
+  });
+  s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+  s = s.replace(/\*([^*\n]+)\*/g, "<em>$1</em>");
+
+  s = s.replace(/@@MATH(\d+)@@/g, (_, i) => maths[i]);
+  s = s.replace(/@@CODE(\d+)@@/g, (_, i) => codes[i]);
+  return s;
+}
+
+function renderMarkdown(md) {
+  const lines = md.replace(/\r\n/g, "\n").split("\n");
+  let out = [], i = 0, headingId = 0;
+  const pageKey = "chk_" + location.pathname.split("/").pop();
+  const savedChk = JSON.parse(localStorage.getItem(pageKey) || "{}");
+  let chkIdx = 0;
+
+  while (i < lines.length) {
+    const line = lines[i];
+
+    // Fenced code block
+    if (/^```/.test(line.trim())) {
+      let code = [];
+      i++;
+      while (i < lines.length && !/^```/.test(lines[i].trim())) { code.push(lines[i]); i++; }
+      i++;
+      out.push("<pre><code>" + escHtml(code.join("\n")) + "</code></pre>");
+      continue;
+    }
+
+    // Display math $$ ... $$
+    if (/^\$\$/.test(line.trim())) {
+      let mathLines = [line];
+      if (!/\$\$\s*$/.test(line.trim()) || line.trim() === "$$") {
+        i++;
+        while (i < lines.length) {
+          mathLines.push(lines[i]);
+          if (/\$\$\s*$/.test(lines[i].trim())) break;
+          i++;
+        }
+      }
+      i++;
+      out.push('<div class="math-block">' + escHtml(mathLines.join("\n")) + "</div>");
+      continue;
+    }
+
+    // Horizontal rule
+    if (/^---+$/.test(line.trim())) { out.push("<hr>"); i++; continue; }
+
+    // Headings
+    const hm = line.match(/^(#{1,4})\s+(.*)$/);
+    if (hm) {
+      const lvl = hm[1].length;
+      const id = "sec-" + (++headingId);
+      out.push(`<h${lvl} id="${id}">${inlineFmt(hm[2])}</h${lvl}>`);
+      i++; continue;
+    }
+
+    // Blockquote
+    if (/^>\s?/.test(line)) {
+      let bq = [];
+      while (i < lines.length && /^>\s?/.test(lines[i])) { bq.push(lines[i].replace(/^>\s?/, "")); i++; }
+      out.push("<blockquote>" + bq.map(x => "<p>" + inlineFmt(x) + "</p>").join("") + "</blockquote>");
+      continue;
+    }
+
+    // Table
+    if (line.includes("|") && i + 1 < lines.length && /^\s*\|?[\s:-]+\|[\s|:-]+$/.test(lines[i + 1])) {
+      const parseRow = r => r.trim().replace(/^\||\|$/g, "").split("|").map(c => c.trim());
+      const headers = parseRow(line);
+      i += 2;
+      let rows = [];
+      while (i < lines.length && lines[i].includes("|") && lines[i].trim() !== "") {
+        rows.push(parseRow(lines[i]));
+        i++;
+      }
+      let th = "<thead><tr>" + headers.map(h => `<th>${inlineFmt(h)}</th>`).join("") + "</tr></thead>";
+      let tb = "<tbody>" + rows.map(r => "<tr>" + r.map(c => `<td>${inlineFmt(c)}</td>`).join("") + "</tr>").join("") + "</tbody>";
+      out.push('<div class="tbl-wrap"><table>' + th + tb + "</table></div>");
+      continue;
+    }
+
+    // Lists (unordered & checkboxes)
+    if (/^\s*[-*]\s+/.test(line)) {
+      let items = [];
+      while (i < lines.length && /^\s*[-*]\s+/.test(lines[i])) {
+        const raw = lines[i].replace(/^\s*[-*]\s+/, "");
+        const cm = raw.match(/^\[([ xX])\]\s+(.*)$/);
+        if (cm) {
+          const cid = chkIdx++;
+          const checked = savedChk[cid] !== undefined ? savedChk[cid] : (cm[1].toLowerCase() === "x");
+          items.push(`<li class="chk-item${checked ? " done" : ""}"><input type="checkbox" data-cid="${cid}" ${checked ? "checked" : ""}><span>${inlineFmt(cm[2])}</span></li>`);
+        } else {
+          items.push(`<li>${inlineFmt(raw)}</li>`);
+        }
+        i++;
+      }
+      out.push("<ul>" + items.join("") + "</ul>");
+      continue;
+    }
+
+    // Ordered lists
+    if (/^\s*\d+\.\s+/.test(line)) {
+      let items = [];
+      while (i < lines.length && /^\s*\d+\.\s+/.test(lines[i])) {
+        items.push(`<li>${inlineFmt(lines[i].replace(/^\s*\d+\.\s+/, ""))}</li>`);
+        i++;
+      }
+      out.push("<ol>" + items.join("") + "</ol>");
+      continue;
+    }
+
+    if (line.trim() === "") { i++; continue; }
+
+    // Paragraph
+    let p = [];
+    while (i < lines.length && lines[i].trim() !== "" && !/^(#{1,4}\s|>|```|\$\$|---+$|\s*[-*]\s+|\s*\d+\.\s+)/.test(lines[i])) {
+      if (lines[i].includes("|") && i + 1 < lines.length && /^\s*\|?[\s:-]+\|/.test(lines[i + 1])) break;
+      p.push(lines[i]);
+      i++;
+    }
+    out.push("<p>" + inlineFmt(p.join(" ")) + "</p>");
+  }
+
+  return { html: out.join("\n"), pageKey, savedChk };
+}
+
+const rawMd = document.getElementById("raw-md").textContent;
+const rendered = renderMarkdown(rawMd);
+const art = document.getElementById("content");
+art.innerHTML = rendered.html;
+
+// Interactive checkboxes persistence
+art.querySelectorAll('input[type="checkbox"][data-cid]').forEach(cb => {
+  cb.addEventListener("change", () => {
+    rendered.savedChk[cb.dataset.cid] = cb.checked;
+    localStorage.setItem(rendered.pageKey, JSON.stringify(rendered.savedChk));
+    cb.closest("li").classList.toggle("done", cb.checked);
+  });
+});
+
+// Build Sidebar TOC
+const toc = document.getElementById("toc");
+art.querySelectorAll("h2, h3").forEach(h => {
+  const li = document.createElement("li");
+  const a = document.createElement("a");
+  a.href = "#" + h.id;
+  a.textContent = h.textContent;
+  if (h.tagName === "H3") a.className = "sub";
+  li.appendChild(a);
+  toc.appendChild(li);
+});
+
+// Live search jump
+document.getElementById("search-box").addEventListener("input", e => {
+  const q = e.target.value.trim().toLowerCase();
+  art.querySelectorAll("mark").forEach(m => m.replaceWith(document.createTextNode(m.textContent)));
+  if (q.length < 2) return;
+  const walker = document.createTreeWalker(art, NodeFilter.SHOW_TEXT);
+  let first = null, node;
+  const nodes = [];
+  while ((node = walker.nextNode())) {
+    if (node.parentElement && !["SCRIPT","STYLE","CODE"].includes(node.parentElement.tagName)) nodes.push(node);
+  }
+  nodes.forEach(n => {
+    const idx = n.nodeValue.toLowerCase().indexOf(q);
+    if (idx !== -1) {
+      const span = document.createElement("span");
+      span.innerHTML = escHtml(n.nodeValue.slice(0, idx)) + "<mark>" + escHtml(n.nodeValue.slice(idx, idx + q.length)) + "</mark>" + escHtml(n.nodeValue.slice(idx + q.length));
+      n.replaceWith(span);
+      if (!first) first = span;
+    }
+  });
+  if (first) first.scrollIntoView({ behavior: "smooth", block: "center" });
+});
+
+// Render KaTeX math if online
+window.addEventListener("load", () => {
+  if (window.renderMathInElement) {
+    renderMathInElement(art, {
+      delimiters: [
+        { left: "$$", right: "$$", display: true },
+        { left: "$", right: "$", display: false }
+      ],
+      throwOnError: false
+    });
+  }
+});
+</script>
+<script src="../sync.js"></script>
+</body>
+</html>

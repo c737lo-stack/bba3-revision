@@ -1,0 +1,25 @@
+{
+  "name": "3Y BBA Révision - Finance, FOM & Perf Mgmt",
+  "short_name": "BBA Révision",
+  "description": "Portail de révision hors ligne pour les partiels Finance, FOM et Performance Management.",
+  "start_url": "./INDEX_PORTAIL_REVISION.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#070d19",
+  "theme_color": "#070d19",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

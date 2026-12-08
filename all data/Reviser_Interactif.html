@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3Y BBA Interactive Exam Hub - Massive Slide-Verified Bank (EN)</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --card-hover: #263449;
+    --border: #334155;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --green: #22c55e;
+    --red: #ef4444;
+    --amber: #f59e0b;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    min-height: 100vh;
+    padding-bottom: 60px;
+  }
+  header {
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 24px;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    backdrop-filter: blur(8px);
+  }
+  .header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .brand h1 { font-size: 1.22rem; font-weight: 700; letter-spacing: -0.02em; }
+  .brand p { font-size: 0.84rem; color: var(--muted); }
+  .header-right { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .home-link {
+    text-decoration: none;
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 7px 13px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  .home-link:hover { border-color: var(--accent); }
+  .countdown {
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    padding: 7px 13px;
+    border-radius: 10px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+  .tabs {
+    max-width: 1100px;
+    margin: 20px auto 0;
+    padding: 0 20px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    background: var(--card);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .tab-btn:hover { color: var(--text); border-color: var(--accent); }
+  .tab-btn.active {
+    background: linear-gradient(135deg, #0284c7, #4f46e5);
+    color: #fff;
+    border-color: transparent;
+  }
+  main { max-width: 1100px; margin: 20px auto 0; padding: 0 20px; }
+  .section { display: none; }
+  .section.active { display: block; }
+
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; align-items: center; }
+  .sub-controls { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; align-items: center; }
+  .pill {
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+  .pill:hover { border-color: var(--accent); color: var(--text); }
+  .pill.active { background: var(--accent); color: #0f172a; border-color: var(--accent); }
+  .pill.warn.active { background: var(--amber); color: #0f172a; border-color: var(--amber); }
+  .pill.danger { border-color: rgba(239,68,68,0.45); color: #fca5a5; }
+  .pill.danger.active { background: var(--red); color: #fff; border-color: var(--red); }
+  .pill.sm { padding: 4px 10px; font-size: 0.75rem; }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 13px 15px;
+  }
+  .stat-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .stat-val { font-size: 1.35rem; font-weight: 700; margin-top: 2px; }
+
+  .fc-stage { perspective: 1200px; max-width: 780px; margin: 0 auto 18px; }
+  .fc-card {
+    position: relative;
+    width: 100%;
+    min-height: 310px;
+    transform-style: preserve-3d;
+    transition: transform 0.45s cubic-bezier(.2,.8,.2,1);
+    cursor: pointer;
+  }
+  .fc-card.flipped { transform: rotateY(180deg); }
+  .fc-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 24px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.28);
+    overflow-y: auto;
+  }
+  .fc-back {
+    transform: rotateY(180deg);
+    background: linear-gradient(160deg, #1e293b 0%, #172554 100%);
+    border-color: rgba(56, 189, 248, 0.45);
+  }
+  .fc-meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; color: var(--accent); font-weight: 600; gap: 8px; flex-wrap: wrap; }
+  .fc-badge { padding: 3px 10px; border-radius: 999px; background: rgba(56, 189, 248, 0.15); color: var(--accent); font-size: 0.78rem; font-weight: 700; }
+  .fc-body { font-size: 1.14rem; font-weight: 600; text-align: center; margin: 14px 0; white-space: pre-line; }
+  .fc-back .fc-body { font-size: 0.98rem; font-weight: 400; text-align: left; line-height: 1.55; }
+  .fc-ref-bar {
+    font-size: 0.78rem;
+    color: #bae6fd;
+    background: rgba(15, 23, 42, 0.65);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    border-radius: 9px;
+    padding: 7px 11px;
+    margin-bottom: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .slide-btn {
+    display: inline-block;
+    text-decoration: none;
+    background: rgba(56, 189, 248, 0.18);
+    border: 1px solid var(--accent);
+    color: #e0f2fe;
+    padding: 3px 9px;
+    border-radius: 7px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .slide-btn:hover { background: rgba(56, 189, 248, 0.34); }
+  .fc-hint { font-size: 0.76rem; color: var(--muted); text-align: center; }
+  .fc-actions { max-width: 780px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+  .btn:hover { background: var(--card-hover); border-color: var(--accent); }
+  .btn-green { background: rgba(34, 197, 94, 0.16); border-color: var(--green); color: #86efac; }
+  .btn-amber { background: rgba(245, 158, 11, 0.16); border-color: var(--amber); color: #fcd34d; }
+  .btn-primary { background: linear-gradient(135deg, #0284c7, #4f46e5); border-color: transparent; color: #fff; }
+
+  .quiz-box { max-width: 820px; margin: 0 auto; background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 26px; }
+  .q-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; font-size: 0.84rem; color: var(--muted); flex-wrap: wrap; gap: 8px; }
+  .q-text { font-size: 1.08rem; font-weight: 600; margin-bottom: 18px; white-space: pre-line; }
+  .options { display: flex; flex-direction: column; gap: 10px; }
+  .opt-btn {
+    text-align: left;
+    background: #0f172a;
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 13px 16px;
+    border-radius: 12px;
+    font-size: 0.94rem;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--accent); background: #162238; }
+  .opt-btn.correct { border-color: var(--green); background: rgba(34, 197, 94, 0.18); color: #bbf7d0; }
+  .opt-btn.wrong { border-color: var(--red); background: rgba(239, 68, 68, 0.18); color: #fecaca; }
+  .q-explain {
+    margin-top: 16px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: rgba(56, 189, 248, 0.1);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    font-size: 0.92rem;
+    display: none;
+  }
+  .q-explain.show { display: block; }
+  .q-explain.wrong-box {
+    background: rgba(239, 68, 68, 0.1);
+    border-color: rgba(239, 68, 68, 0.45);
+  }
+  .ref-callout {
+    margin-top: 10px;
+    padding: 9px 12px;
+    border-radius: 9px;
+    background: rgba(245, 158, 11, 0.14);
+    border: 1px solid rgba(245, 158, 11, 0.45);
+    color: #fde68a;
+    font-size: 0.84rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .ref-callout.ok {
+    background: rgba(34, 197, 94, 0.1);
+    border-color: rgba(34, 197, 94, 0.35);
+    color: #bbf7d0;
+  }
+  .q-footer { margin-top: 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+
+  .cl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; }
+  .cl-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; }
+  .cl-card h3 { font-size: 1rem; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+  .prog-bar { height: 8px; background: #0f172a; border-radius: 999px; overflow: hidden; margin-bottom: 14px; }
+  .prog-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--green)); width: 0%; transition: width 0.25s; }
+  .cl-item { display: flex; align-items: flex-start; gap: 10px; padding: 7px 0; border-bottom: 1px solid rgba(51, 65, 85, 0.45); font-size: 0.88rem; cursor: pointer; }
+  .cl-item:last-child { border-bottom: none; }
+  .cl-item input { margin-top: 3px; accent-color: var(--green); width: 16px; height: 16px; cursor: pointer; }
+  .cl-item.done span { text-decoration: line-through; color: var(--muted); }
+  .kbd { display: inline-block; padding: 1px 6px; font-size: 0.74rem; background: #0f172a; border: 1px solid var(--border); border-radius: 5px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <h1>3Y BBA Interactive Exam Hub (EN)</h1>
+      <p>Slide-verified question bank + infinite parametric calculators + chapter &amp; slide citations</p>
+    </div>
+    <div class="header-right">
+      <a class="home-link" href="../INDEX_PORTAIL_REVISION.html">🏠 Portal</a>
+      <div class="countdown" id="countdown">Loading...</div>
+    </div>
+  </div>
+</header>
+
+<div class="tabs">
+  <button class="tab-btn active" data-tab="flashcards">🗂️ Flashcards (<span id="fc-total-badge">0</span>)</button>
+  <button class="tab-btn" data-tab="quiz">📝 Exam MCQs (<span id="q-total-badge">0</span> + ♾️)</button>
+  <button class="tab-btn" data-tab="checklist">✅ Progress Checklist</button>
+</div>
+
+<main>
+  <section id="sec-flashcards" class="section active">
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-label">Cards in Deck</div><div class="stat-val" id="st-fc-shown">0</div></div>
+      <div class="stat-card"><div class="stat-label">Mastered</div><div class="stat-val" style="color:var(--green)" id="st-fc-known">0</div></div>
+      <div class="stat-card"><div class="stat-label">To Review</div><div class="stat-val" style="color:var(--amber)" id="st-fc-review">0</div></div>
+    </div>
+
+    <div class="controls" id="fc-filters"></div>
+    <div class="sub-controls" id="fc-topics"></div>
+
+    <div class="fc-stage">
+      <div class="fc-card" id="fc-card">
+        <div class="fc-face fc-front">
+          <div class="fc-meta">
+            <span class="fc-badge" id="fc-subj">Subject</span>
+            <span id="fc-counter">1 / 1</span>
+          </div>
+          <div class="fc-body" id="fc-q">Question</div>
+          <div class="fc-hint">Click the card or press <span class="kbd">Space</span> to flip</div>
+        </div>
+        <div class="fc-face fc-back">
+          <div class="fc-meta">
+            <span class="fc-badge" id="fc-subj-back">Answer</span>
+            <span id="fc-status-label"></span>
+          </div>
+          <div class="fc-body" id="fc-a">Answer</div>
+          <div>
+            <div class="fc-ref-bar" id="fc-ref-bar"></div>
+            <div class="fc-hint"><span class="kbd">←</span> Prev • <span class="kbd">→</span> Next • <span class="kbd">1</span> Mastered • <span class="kbd">2</span> To Review</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc-actions">
+      <button class="btn" id="fc-prev">← Prev</button>
+      <button class="btn btn-amber" id="fc-mark-review">🔁 To Review (2)</button>
+      <button class="btn btn-green" id="fc-mark-known">✅ Mastered (1)</button>
+      <button class="btn" id="fc-next">Next →</button>
+      <button class="btn" id="fc-shuffle">🔀 Shuffle</button>
+    </div>
+  </section>
+
+  <section id="sec-quiz" class="section">
+    <div class="controls" id="quiz-filters"></div>
+    <div class="sub-controls" id="quiz-topics"></div>
+    <div class="sub-controls" id="quiz-size-bar"></div>
+
+    <div class="quiz-box" id="quiz-box">
+      <div class="q-header">
+        <span class="fc-badge" id="q-subj">Subject</span>
+        <span id="q-unseen-badge" style="color:#a5b4fc;font-weight:600"></span>
+        <span id="q-progress">Question 1 / 25 • Score: 0</span>
+      </div>
+      <div id="fom-exam-bar" style="display:none;margin-bottom:14px">
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px">
+          <button type="button" class="btn" id="fom-formula-toggle" style="padding:6px 12px;font-size:0.82rem">📄 FOM Formula Sheet (Exam Provided)</button>
+          <span id="fom-timer" style="display:none;font-family:monospace;font-weight:800;font-size:0.95rem;padding:5px 11px;border-radius:8px;background:rgba(34,211,238,0.12);border:1px solid rgba(34,211,238,0.4);color:#22d3ee">⏱️ 90:00</span>
+        </div>
+        <div id="fom-rules-banner" style="display:none;font-size:0.8rem;color:#cbd5e1;background:rgba(99,102,241,0.12);border:1px solid rgba(99,102,241,0.35);border-radius:10px;padding:8px 12px;margin-bottom:8px">
+          <strong>Paper Final Exam Rules:</strong> 90 min • Calculator (memory OFF) • Formula Sheet provided • 80% quick calc / 20% theory • 1 answer by default • <strong>0 penalty for wrong answers</strong> (never leave blank).
+        </div>
+        <div id="fom-formula-panel" style="display:none;background:#0b1220;border:1px solid #334155;border-radius:12px;padding:12px 14px;font-size:0.8rem;line-height:1.55;color:#cbd5e1;max-height:260px;overflow-y:auto">
+          <strong>FOM Exam Formula Sheet (Provided - Practice picking the right one):</strong><br>
+          • <strong>Line Balancing:</strong> C = Available Time / Required Units ; N_min = ceil(Sum(t_i) / C) ; Efficiency = Sum(t_i) / (N_actual * C_max) ; Idle = (N_actual * C) - Sum(t_i)<br>
+          • <strong>Capacity:</strong> Utilization = Actual / Design ; Efficiency = Actual / Effective<br>
+          • <strong>Little's Law:</strong> I = R * T (or L = lambda * W ; Lq = lambda * Wq)<br>
+          • <strong>M/M/1 (lambda &lt; mu):</strong> rho = lambda/mu ; P0 = 1-rho ; Lq = lambda^2 / [mu(mu-lambda)] ; Wq = lambda / [mu(mu-lambda)] ; L = lambda/(mu-lambda) ; W = 1/(mu-lambda)<br>
+          • <strong>M/D/1 (constant service):</strong> Lq and Wq = half of M/M/1 ; L = Lq + rho ; W = Wq + 1/mu<br>
+          • <strong>Forecasting:</strong> WMA = Sum(w_i*A_i) / Sum(w_i) ; SES: F_{t+1} = F_t + alpha(A_t - F_t)<br>
+          • <strong>Holt:</strong> F_t = alpha*A_t + (1-alpha)(F_{t-1}+T_{t-1}) ; T_t = beta(F_t-F_{t-1}) + (1-beta)T_{t-1} ; FIT_{t+h} = F_t + h*T_t<br>
+          • <strong>Errors (E_t = A_t - F_t):</strong> Bias = Sum(E_t) ; MAD = (1/n)Sum|E_t| ; MSE = (1/n)Sum(E_t^2) ; MAPE = (100/n)Sum(|E_t|/A_t) ; Seasonal: F_adj = F_unadj * S_k<br>
+          • <strong>EOQ:</strong> h = r*C ; Q* = sqrt(2AD / h) ; Z(Q*) = sqrt(2hAD) ; N* = D/Q* ; T* = Q*/D<br>
+          • <strong>EPQ:</strong> Q_p* = sqrt[2DA / (h(1 - d/p))] ; I_max = Q_p*(1 - d/p)<br>
+          • <strong>Discounts:</strong> TC(Q) = P*D + A(D/Q) + (I*P)(Q/2)<br>
+          • <strong>ROP &amp; Periodic Review:</strong> ROP = mu_dLT + Z*sigma_dLT ; sigma_dLT = sigma_d*sqrt(L) (demand var) | d*sigma_LT (LT var) | sqrt(L_bar*sigma_d^2 + d_bar^2*sigma_LT^2) (both var) ; Periodic (T,S): S = D_j(T+L) + S_s ; Q_r = S - S_v<br>
+          • <strong>Newsvendor:</strong> c_s = P - C ; c_o = C - Salvage ; CR = c_s / (c_s + c_o) ; Q* = mu + Z*sigma
+        </div>
+      </div>
+      <div id="fin-written-banner" style="display:none;font-size:0.8rem;color:#fde68a;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.35);border-radius:10px;padding:8px 12px;margin-bottom:12px">
+        <strong>Finance Written Final Exam (NO MCQs!):</strong> Drill rules &amp; slide details fast here, then write full formulas &amp; intermediate steps on paper for partial credit. Simple calculator only (formulas NOT provided).
+      </div>
+      <div class="q-text" id="q-text"></div>
+      <label id="q-unsure-wrap" style="display:flex;align-items:center;gap:10px;padding:10px 14px;margin:10px 0 12px;border-radius:11px;background:rgba(245,158,11,0.10);border:1px dashed rgba(245,158,11,0.55);cursor:pointer;font-size:0.86rem;color:#fde68a;font-weight:600">
+        <input type="checkbox" id="q-unsure" style="width:17px;height:17px;accent-color:#f59e0b;cursor:pointer">
+        <span>Je ne sais pas — réponse au feeling (si juste, reste à revoir pour confirmer)</span>
+      </label>
+      <div class="options" id="q-options"></div>
+      <div class="q-explain" id="q-explain"></div>
+      <div class="q-footer">
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn" id="q-restart">↻ New Set</button>
+          <button class="btn" id="q-reset-seen" style="font-size:0.8rem;color:var(--muted)">🧹 Reset Seen History</button>
+        </div>
+        <button class="btn btn-primary" id="q-next" style="display:none">Next Question →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-checklist" class="section">
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-label">Overall Progress</div><div class="stat-val" id="cl-global-pct">0%</div></div>
+      <div class="stat-card"><div class="stat-label">Topics Completed</div><div class="stat-val" id="cl-global-cnt">0 / 0</div></div>
+      <div class="stat-card" style="display:flex;align-items:center;justify-content:center">
+        <button class="btn" id="cl-reset">Reset Progress</button>
+      </div>
+    </div>
+    <div class="cl-grid" id="cl-grid"></div>
+  </section>
+</main>
+
+<script src="banks/bank_data_bus.js"></script>
+<script src="banks/bank_data_ia.js"></script>
+<script src="banks/bank_finance.js"></script>
+<script src="banks/bank_fom.js"></script>
+<script src="banks/bank_perf.js"></script>
+<script src="banks/bank_obm.js"></script>
+<script src="banks/generators.js"></script>
+<script>
+const BANKS = window.BBA_BANKS || {};
+const ALL_BANK_VALUES = Object.values(BANKS);
+const FLASHCARDS = ALL_BANK_VALUES.flatMap(b => b.flashcards || []);
+const QUIZ = ALL_BANK_VALUES.flatMap(b => b.mcqs || []);
+
+const SUBJECTS = [
+  { id: "all", label: "All Subjects" },
+  { id: "big5", label: "🔥 Big Five Mastery" },
+  { id: "obm", label: "🧠 OBM (Full Course)" },
+  { id: "data_bus", label: "💻 Data Business" },
+  { id: "data_ia", label: "🤖 Data & AI" },
+  { id: "finance", label: "💸 Finance & Tax" },
+  { id: "fom", label: "⚙️ FOM (Operations)" },
+  { id: "perf", label: "📊 Performance Mgmt" }
+];
+
+const CHECKLIST_DATA = [
+  { subj: "Data Business", items: [
+    "IS vs IT & IS Pyramid (TPS, PCS, MIS, DSS, EIS)",
+    "ETL vs ELT & Data Warehouse vs Data Lake",
+    "Cloud Service Models (On-prem, IaaS, PaaS, SaaS)",
+    "Data Regulations (GDPR, DSA, DMA, US Cloud Act)",
+    "PK/FK, UNION vs UNION ALL & 4 Join Types",
+    "Descriptive Stats, Skewness, CV, Empirical vs Chebyshev, Z-score",
+    "Exercises redone: Join Exercises & Reading the Numbers"
+  ]},
+  { subj: "Data & AI", items: [
+    "Data vs Information, Types (Discrete/Continuous, Nominal/Ordinal) & Formats",
+    "6 Data Quality dimensions, NULL values, ZN() & IFNULL()",
+    "4 types of Analytics & Geometric Mean",
+    "Excel Linear Regression (R^2, p-value < 0.05, Type I/II, Correlation != Causation)",
+    "Data Viz (zero baseline, chart selection) & Tableau Desktop/Prep",
+    "Practice redone: Regression Excel Guide & Tableau Prep Case"
+  ]},
+  { subj: "Finance & Tax (100% Written • 0 MCQs)", items: [
+    "Exam Rules: Written concepts + exercises, NO formulas provided, simple calculator, write ALL steps for partial credit!",
+    "Globalization (pros/limits) & MNI = avg of 3 ratios",
+    "Accounting Diversity (causes, cultural values, 'probable' word trap) + Student Presentations",
+    "Foreign Currency French GAAP (payable/receivable, 476 + 1515 vs 477, Jan 1 reversal, settlement)",
+    "Consolidation (% voting vs % ownership, Consolidated Capital = Parent, Consolidated Reserves & NCI)",
+    "French VAT (Collected vs Deductible on assets/expenses, /1.2 TTC->HT, Assets vs Liabilities balance)",
+    "French Corporate Tax (Reintegration vs Deduction, 476 - / 477 + / Prov N + / Prov N-1 -)",
+    "5 Ratios memorized: DSO (2 formulas), Gross Margin & %, ROA (Avg Assets), ROE & DuPont + Written Mock Exam (03_Finance)"
+  ]},
+  { subj: "FOM (Paper MCQ • 90 min • Formulas Provided)", items: [
+    "Exam Setup: Scientific calculator (memory OFF / exam mode), pen, 0 penalty -> never leave blank",
+    "Line Balancing (C, N_min round UP, Efficiency), Capacity (Util vs Eff) & TOC bottleneck shift",
+    "Queuing (M/M/1, M/D/1 /2, convert min to mu/hr!) & Little's Law (I = R * T)",
+    "Forecasting: WMA (/ Sum(w_i)), SES, Holt 1-step, Errors (Bias/MAD/MAPE), Seasonalized F * S",
+    "Inventory: EOQ (h = r*C!), EPQ (1 - d/p), Quantity Discounts (compare full TC!)",
+    "ROP, Periodic Review (T,S), Normal Safety Stock (3 cases) & Newsvendor (CR < 0.50 => Z < 0)",
+    "MRP (strict < SS, Lead Time offset, Lowest-Level Coding) & LP Shadow Price reading",
+    "4-5 min Paper Drills (FOM Arcade) + FOM Final Sim (20 QCM) + Exclude Dec 1 bonus topic"
+  ]},
+  { subj: "Performance Mgmt", items: [
+    "PMS, 5 Responsibility Centers, Segmented P&L & ROI",
+    "Variable vs Absorption Costing, Cost-Plus Pricing, High-Low & BEP",
+    "Master Budget (Sales, Production, RM Purchases, WAUC)",
+    "VAT Budget, Cash Budget (TTC, no depreciation) & Loan Annuities",
+    "Variance Analysis: Static vs Flexible, Sales & CM Variances",
+    "DM (Usage/Price) & DL (Efficiency/Rate) Variances + F/U signs",
+    "Cases redone: Chap 2, PMR, Tiny House/Budgex, Cittadoro, Miramar, Wheeler, Wilson"
+  ]},
+  { subj: "OBM (Final Written Exam Dec 17 - 60%)", items: [
+    "OB Approaches (Scientific, HR, Symbolic Interactionism, Contingency) + Valve vs IKEA",
+    "Big Five (Barrick 2001), HEXACO, Personality Change & Fluid vs Crystallized GMA",
+    "Organizational Structure (4 elements; Bureaucratic/McDonald's, Flat, Hollow/Nike, Network/Haier, Virtual/GitLab)",
+    "Teams (Tuckman, Steiner Process Loss, Social Loafing, Holt +19% Cohesion, Groupthink, Atlassian)",
+    "Motivation (VIE Expectancy, 3 Justices/Adams, Maslow vs Herzberg, Locke Goal-Setting & Cautions, Porter-Lawler, Generational Myth)",
+    "Leadership (Judge 2002, Ohio asymmetry, Fiedler LPC, Transformational 4 I's + Transactional, Substitutes, Servant/Faber, Kelleher vs O'Leary)",
+    "Emotions & Stress (Surface/Deep Acting, PsyCap HERO, Burnout Maslach, Stressors vs Strains, Primary/Secondary/Tertiary)"
+  ]}
+];
+
+const LS_KEY = "rev_3ybba_en_2026_v1";
+let state = JSON.parse(localStorage.getItem(LS_KEY) || "{}");
+if (!state.fcStatus) state.fcStatus = {};
+if (!state.clDone) state.clDone = {};
+if (!state.seenMcqIds) state.seenMcqIds = {};
+if (!state.mistakes) state.mistakes = {};
+function saveState() { localStorage.setItem(LS_KEY, JSON.stringify(state)); }
+
+function escHtml(s) {
+  return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+function safeFileHref(f) {
+  if (!f) return "";
+  const parts = String(f).split("#");
+  return encodeURI(parts[0]) + (parts[1] ? "#" + parts[1] : "");
+}
+function matchesSubj(itemSubj, filterSubj) {
+  if (filterSubj === "all") return true;
+  if (filterSubj === "obm") return itemSubj === "obm" || itemSubj === "big5";
+  return itemSubj === filterSubj;
+}
+function subjLabel(id) {
+  const f = SUBJECTS.find(x => x.id === id);
+  return f ? f.label : id;
+}
+
+function updateCountdown() {
+  const target = new Date("2026-12-14T08:30:00+01:00").getTime();
+  const diff = target - Date.now();
+  const el = document.getElementById("countdown");
+  if (diff <= 0) { el.textContent = "Exam week is here - Good luck!"; return; }
+  const d = Math.floor(diff / 86400000);
+  const h = Math.floor((diff % 86400000) / 3600000);
+  const m = Math.floor((diff % 3600000) / 60000);
+  el.textContent = `⏳ Exams (Dec 14): D-${d} • ${h}h ${m}m`;
+}
+updateCountdown();
+setInterval(updateCountdown, 30000);
+
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById("sec-" + btn.dataset.tab).classList.add("active");
+  });
+});
+
+document.getElementById("fc-total-badge").textContent = FLASHCARDS.length;
+document.getElementById("q-total-badge").textContent = QUIZ.length;
+
+// --- FLASHCARDS ---
+let fcSubj = "all", fcTopic = "all", fcOnlyReview = false, fcDeck = [...FLASHCARDS], fcIdx = 0;
+
+function buildFcFilters() {
+  const box = document.getElementById("fc-filters");
+  box.innerHTML = "";
+  SUBJECTS.forEach(s => {
+    const b = document.createElement("button");
+    b.className = "pill" + (fcSubj === s.id ? " active" : "");
+    b.textContent = s.label;
+    b.onclick = () => { fcSubj = s.id; fcTopic = "all"; refreshFcDeck(); };
+    box.appendChild(b);
+  });
+  const rev = document.createElement("button");
+  rev.className = "pill warn" + (fcOnlyReview ? " active" : "");
+  rev.textContent = "🔁 To Review Only";
+  rev.onclick = () => { fcOnlyReview = !fcOnlyReview; refreshFcDeck(); };
+  box.appendChild(rev);
+
+  const tBox = document.getElementById("fc-topics");
+  tBox.innerHTML = "";
+  if (fcSubj !== "all") {
+    const topics = Array.from(new Set(FLASHCARDS.filter(c => matchesSubj(c.s, fcSubj)).map(c => c.topic).filter(Boolean)));
+    if (topics.length > 1) {
+      ["all", ...topics].forEach(tp => {
+        const b = document.createElement("button");
+        b.className = "pill sm" + (fcTopic === tp ? " active" : "");
+        b.textContent = tp === "all" ? "All Chapters" : tp;
+        b.onclick = () => { fcTopic = tp; refreshFcDeck(); };
+        tBox.appendChild(b);
+      });
+    }
+  }
+}
+
+function refreshFcDeck() {
+  buildFcFilters();
+  fcDeck = FLASHCARDS.filter(c => {
+    if (!matchesSubj(c.s, fcSubj)) return false;
+    if (fcTopic !== "all" && c.topic !== fcTopic) return false;
+    if (fcOnlyReview && state.fcStatus[c.id] !== "review") return false;
+    return true;
+  });
+  fcIdx = 0;
+  renderFc();
+}
+
+function renderFc() {
+  document.getElementById("st-fc-shown").textContent = fcDeck.length;
+  document.getElementById("st-fc-known").textContent = FLASHCARDS.filter(c => state.fcStatus[c.id] === "known").length;
+  document.getElementById("st-fc-review").textContent = FLASHCARDS.filter(c => state.fcStatus[c.id] === "review").length;
+
+  const cardEl = document.getElementById("fc-card");
+  cardEl.classList.remove("flipped");
+  if (fcDeck.length === 0) {
+    document.getElementById("fc-subj").textContent = "No cards";
+    document.getElementById("fc-counter").textContent = "0 / 0";
+    document.getElementById("fc-q").textContent = "No cards in this filter (awesome if 'To Review' is empty!).";
+    document.getElementById("fc-a").textContent = "";
+    document.getElementById("fc-ref-bar").innerHTML = "";
+    return;
+  }
+  const c = fcDeck[fcIdx];
+  document.getElementById("fc-subj").textContent = subjLabel(c.s) + (c.topic ? " • " + c.topic : "");
+  document.getElementById("fc-subj-back").textContent = subjLabel(c.s) + " - Answer";
+  document.getElementById("fc-counter").textContent = `${fcIdx + 1} / ${fcDeck.length}`;
+  document.getElementById("fc-q").textContent = c.q;
+  document.getElementById("fc-a").textContent = c.a;
+  const st = state.fcStatus[c.id];
+  document.getElementById("fc-status-label").textContent = st === "known" ? "✅ Mastered" : (st === "review" ? "🔁 To Review" : "New");
+
+  const refBar = document.getElementById("fc-ref-bar");
+  const href = safeFileHref(c.file);
+  refBar.innerHTML = `<span>📍 ${escHtml(c.ref || "Course Slide")}</span>` +
+    (href ? `<a class="slide-btn" href="${href}" target="_blank" rel="noopener" onclick="event.stopPropagation()">📖 Open Slide</a>` : "");
+}
+
+document.getElementById("fc-card").addEventListener("click", () => { if (fcDeck.length) document.getElementById("fc-card").classList.toggle("flipped"); });
+document.getElementById("fc-prev").onclick = () => { if (!fcDeck.length) return; fcIdx = (fcIdx - 1 + fcDeck.length) % fcDeck.length; renderFc(); };
+document.getElementById("fc-next").onclick = () => { if (!fcDeck.length) return; fcIdx = (fcIdx + 1) % fcDeck.length; renderFc(); };
+document.getElementById("fc-shuffle").onclick = () => {
+  for (let i = fcDeck.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [fcDeck[i], fcDeck[j]] = [fcDeck[j], fcDeck[i]]; }
+  fcIdx = 0; renderFc();
+};
+function markFc(status) {
+  if (!fcDeck.length) return;
+  const c = fcDeck[fcIdx];
+  state.fcStatus[c.id] = status;
+  saveState();
+  if (fcOnlyReview && status === "known") {
+    fcDeck.splice(fcIdx, 1);
+    if (fcIdx >= fcDeck.length) fcIdx = 0;
+  } else {
+    fcIdx = (fcIdx + 1) % fcDeck.length;
+  }
+  renderFc();
+}
+document.getElementById("fc-mark-known").onclick = () => markFc("known");
+document.getElementById("fc-mark-review").onclick = () => markFc("review");
+
+document.addEventListener("keydown", e => {
+  if (!document.getElementById("sec-flashcards").classList.contains("active")) return;
+  if (e.code === "Space") { e.preventDefault(); document.getElementById("fc-card").classList.toggle("flipped"); }
+  else if (e.code === "ArrowRight") document.getElementById("fc-next").click();
+  else if (e.code === "ArrowLeft") document.getElementById("fc-prev").click();
+  else if (e.key === "1") markFc("known");
+  else if (e.key === "2") markFc("review");
+});
+refreshFcDeck();
+
+// --- QUIZ ---
+let qSubj = "all", qTopic = "all", qSetSize = 25;
+let qList = [], qIdx = 0, qScore = 0, qWrong = [], qAnswered = false;
+let fomTimerId = null, fomSecLeft = 5400;
+
+function stopFomTimer() {
+  if (fomTimerId) { clearInterval(fomTimerId); fomTimerId = null; }
+}
+function updateFomTimerUI() {
+  const el = document.getElementById("fom-timer");
+  if (!el) return;
+  const m = String(Math.floor(fomSecLeft / 60)).padStart(2, "0");
+  const s = String(fomSecLeft % 60).padStart(2, "0");
+  el.textContent = `⏱️ ${m}:${s}`;
+  el.style.color = fomSecLeft <= 600 ? "#f87171" : "#22d3ee";
+}
+function startFomTimer() {
+  stopFomTimer();
+  fomSecLeft = 5400;
+  updateFomTimerUI();
+  fomTimerId = setInterval(() => {
+    if (fomSecLeft > 0) { fomSecLeft--; updateFomTimerUI(); }
+    else { stopFomTimer(); }
+  }, 1000);
+}
+document.getElementById("fom-formula-toggle").onclick = () => {
+  const p = document.getElementById("fom-formula-panel");
+  p.style.display = p.style.display === "none" ? "block" : "none";
+};
+
+function getMistakePool() {
+  return QUIZ.filter(q => (state.mistakes[q.id] || 0) > 0);
+}
+
+function buildQuizFilters() {
+  const box = document.getElementById("quiz-filters");
+  box.innerHTML = "";
+  const mistakeCnt = getMistakePool().length;
+  const modes = [
+    ...SUBJECTS,
+    { id: "fom_exam", label: "⚙️ FOM Final Sim (20 QCM • 80% Calc • 90m)" },
+    { id: "exam30", label: "🎯 Mock Exam (30 Unseen)" },
+    { id: "mistakes", label: `❌ My Mistake Bank (${mistakeCnt})`, danger: true }
+  ];
+  modes.forEach(m => {
+    const b = document.createElement("button");
+    b.className = "pill" + (m.danger ? " danger" : "") + (qSubj === m.id ? " active" : "");
+    b.textContent = m.label;
+    b.onclick = () => { qSubj = m.id; qTopic = "all"; startQuiz(); };
+    box.appendChild(b);
+  });
+
+  const tBox = document.getElementById("quiz-topics");
+  tBox.innerHTML = "";
+  if (!["all", "fom_exam", "exam30", "mistakes"].includes(qSubj)) {
+    const topics = Array.from(new Set(QUIZ.filter(q => matchesSubj(q.s, qSubj)).map(q => q.topic).filter(Boolean)));
+    if (topics.length > 1) {
+      ["all", ...topics].forEach(tp => {
+        const b = document.createElement("button");
+        b.className = "pill sm" + (qTopic === tp ? " active" : "");
+        b.textContent = tp === "all" ? "All Chapters" : tp;
+        b.onclick = () => { qTopic = tp; startQuiz(); };
+        tBox.appendChild(b);
+      });
+    }
+  }
+
+  const sBox = document.getElementById("quiz-size-bar");
+  sBox.innerHTML = "";
+  if (!["fom_exam", "exam30", "mistakes"].includes(qSubj)) {
+    const sizes = [
+      { id: 15, label: "15 Qs" },
+      { id: 25, label: "25 Qs" },
+      { id: 50, label: "50 Qs" },
+      { id: "all", label: "All Unseen" },
+      { id: "inf", label: "♾️ Infinite Mix (Slides + Dynamic)" }
+    ];
+    sizes.forEach(sz => {
+      const b = document.createElement("button");
+      b.className = "pill sm" + (qSetSize === sz.id ? " active" : "");
+      b.textContent = sz.label;
+      b.onclick = () => { qSetSize = sz.id; startQuiz(); };
+      sBox.appendChild(b);
+    });
+  }
+}
+
+function pickUnseenFirst(pool, limit) {
+  const unseen = pool.filter(x => !state.seenMcqIds[x.id]).sort(() => Math.random() - 0.5);
+  const seen = pool.filter(x => state.seenMcqIds[x.id]).sort(() => Math.random() - 0.5);
+  const combined = [...unseen, ...seen];
+  return limit === "all" ? (unseen.length ? unseen : combined) : combined.slice(0, limit);
+}
+
+function startQuiz(customList) {
+  buildQuizFilters();
+  stopFomTimer();
+
+  const basePool = QUIZ.filter(x => matchesSubj(x.s, qSubj) && (qTopic === "all" || x.topic === qTopic));
+  const unseenCount = basePool.filter(x => !state.seenMcqIds[x.id]).length;
+  const unseenEl = document.getElementById("q-unseen-badge");
+
+  if (customList) {
+    qList = [...customList];
+    unseenEl.textContent = "";
+  } else if (qSubj === "mistakes") {
+    qList = getMistakePool().sort(() => Math.random() - 0.5);
+    unseenEl.textContent = `Mistakes to clear: ${qList.length}`;
+  } else if (qSubj === "fom_exam") {
+    const fomPool = QUIZ.filter(x => x.s === "fom");
+    const calcPool = pickUnseenFirst(fomPool.filter(x => x.calc), 16);
+    const theoPool = pickUnseenFirst(fomPool.filter(x => !x.calc), 4);
+    while (calcPool.length < 16 && window.generateDynamicMcq) calcPool.push(window.generateDynamicMcq("fom"));
+    qList = [...calcPool, ...theoPool].sort(() => Math.random() - 0.5);
+    unseenEl.textContent = `FOM Unseen: ${fomPool.filter(x => !state.seenMcqIds[x.id]).length} / ${fomPool.length}`;
+    startFomTimer();
+  } else if (qSubj === "exam30") {
+    qList = pickUnseenFirst(QUIZ, 30);
+    unseenEl.textContent = `Total Unseen: ${QUIZ.filter(x => !state.seenMcqIds[x.id]).length} / ${QUIZ.length}`;
+  } else if (qSetSize === "inf") {
+    const stat = pickUnseenFirst(basePool, 25);
+    const dyn = [];
+    for (let i = 0; i < 15 && window.generateDynamicMcq; i++) {
+      dyn.push(window.generateDynamicMcq(qSubj));
+    }
+    qList = [...stat, ...dyn].sort(() => Math.random() - 0.5);
+    unseenEl.textContent = `Unseen Slides: ${unseenCount} / ${basePool.length} + ♾️ Dynamic`;
+  } else {
+    qList = pickUnseenFirst(basePool, qSetSize);
+    unseenEl.textContent = `Unseen: ${unseenCount} / ${basePool.length}`;
+  }
+
+  const bar = document.getElementById("fom-exam-bar");
+  const timerEl = document.getElementById("fom-timer");
+  const bannerEl = document.getElementById("fom-rules-banner");
+  const finBannerEl = document.getElementById("fin-written-banner");
+  const showBar = qSubj === "fom" || qSubj === "fom_exam";
+  bar.style.display = showBar ? "block" : "none";
+  timerEl.style.display = qSubj === "fom_exam" && !customList ? "inline-block" : "none";
+  bannerEl.style.display = qSubj === "fom_exam" ? "block" : "none";
+  finBannerEl.style.display = qSubj === "finance" ? "block" : "none";
+  if (!showBar) document.getElementById("fom-formula-panel").style.display = "none";
+
+  qIdx = 0; qScore = 0; qWrong = []; qFeelingOk = 0; qFeelingWrong = 0;
+  renderQuestion();
+}
+
+function renderQuestion() {
+  qAnswered = false;
+  const nextBtn = document.getElementById("q-next");
+  const expEl = document.getElementById("q-explain");
+  const unsureCb = document.getElementById("q-unsure");
+  const unsureWrap = document.getElementById("q-unsure-wrap");
+  if (unsureCb) { unsureCb.checked = false; unsureCb.disabled = false; }
+  if (unsureWrap) unsureWrap.style.display = qIdx >= qList.length || qList.length === 0 ? "none" : "flex";
+  expEl.className = "q-explain";
+  expEl.innerHTML = "";
+  nextBtn.style.display = "none";
+
+  if (qList.length === 0) {
+    document.getElementById("q-subj").textContent = "Empty";
+    document.getElementById("q-progress").textContent = "0 / 0";
+    document.getElementById("q-text").textContent = qSubj === "mistakes"
+      ? "Your Mistake Bank is empty! Great job - switch to a subject to keep training."
+      : "No questions match this filter.";
+    document.getElementById("q-options").innerHTML = "";
+    return;
+  }
+
+  if (qIdx >= qList.length) {
+    stopFomTimer();
+    const pct = Math.round((qScore / qList.length) * 100);
+    const qLog = JSON.parse(localStorage.getItem("bba_quiz_log_v1") || "[]");
+    qLog.push({ date: new Date().toISOString(), mode: qSubj, score: qScore, total: qList.length, pct, wrongSubjects: qWrong.map(x => x.s) });
+    localStorage.setItem("bba_quiz_log_v1", JSON.stringify(qLog.slice(-50)));
+    document.getElementById("q-subj").textContent = "Final Score";
+    document.getElementById("q-progress").textContent = `${qScore} / ${qList.length} (${pct}%)`;
+    const feelInfo = (qFeelingOk + qFeelingWrong) > 0
+      ? ` | Feeling : ${qFeelingOk} juste(s) (chance), ${qFeelingWrong} raté(s).`
+      : "";
+    document.getElementById("q-text").textContent = (pct >= 80
+      ? `Great job! ${qScore}/${qList.length} (${pct}%) - Strong exam readiness on this set.`
+      : `Score: ${qScore}/${qList.length} (${pct}%) - Replay your mistakes below and check the cited course slides.`) + feelInfo;
+    const optBox = document.getElementById("q-options");
+    optBox.innerHTML = "";
+    if (qWrong.length > 0) {
+      const btnErr = document.createElement("button");
+      btnErr.className = "btn btn-amber";
+      btnErr.textContent = `🔁 Retry my ${qWrong.length} mistake(s) only`;
+      btnErr.onclick = () => startQuiz(qWrong);
+      optBox.appendChild(btnErr);
+    }
+    buildQuizFilters();
+    return;
+  }
+
+  const item = qList[qIdx];
+  document.getElementById("q-subj").textContent = subjLabel(item.s) + (item.topic ? " • " + item.topic : "") + (item.dynamic ? " • ♾️ Dynamic" : "");
+  document.getElementById("q-progress").textContent = `Question ${qIdx + 1} / ${qList.length} • Score: ${qScore}`;
+  document.getElementById("q-text").textContent = item.q;
+  const optBox = document.getElementById("q-options");
+  optBox.innerHTML = "";
+  item.opts.forEach((txt, i) => {
+    const b = document.createElement("button");
+    b.className = "opt-btn";
+    b.textContent = `${String.fromCharCode(65 + i)}. ${txt}`;
+    b.onclick = () => selectOption(i, b);
+    optBox.appendChild(b);
+  });
+}
+
+function selectOption(choice, btnEl) {
+  if (qAnswered) return;
+  qAnswered = true;
+  const item = qList[qIdx];
+  const isOk = choice === item.ans;
+  const unsureCb = document.getElementById("q-unsure");
+  const isUnsure = !!(unsureCb && unsureCb.checked);
+  if (unsureCb) unsureCb.disabled = true;
+
+  if (!item.dynamic) {
+    state.seenMcqIds[item.id] = true;
+    if (isOk) {
+      if (isUnsure) {
+        state.mistakes[item.id] = 1;
+      } else if (state.mistakes[item.id]) {
+        state.mistakes[item.id]--;
+        if (state.mistakes[item.id] <= 0) delete state.mistakes[item.id];
+      }
+    } else {
+      state.mistakes[item.id] = 2;
+    }
+    saveState();
+  }
+
+  const btns = document.querySelectorAll("#q-options .opt-btn");
+  btns.forEach((b, i) => {
+    b.disabled = true;
+    if (i === item.ans) b.classList.add("correct");
+  });
+  if (isOk) {
+    qScore++;
+    if (isUnsure) qFeelingOk++;
+  } else {
+    btnEl.classList.add("wrong");
+    qWrong.push(item);
+    if (isUnsure) qFeelingWrong++;
+  }
+
+  const expEl = document.getElementById("q-explain");
+  const href = safeFileHref(item.file);
+  const refHtml = item.ref
+    ? `<div class="ref-callout ${isOk ? "ok" : ""}">
+         <div><strong>📍 Où retrouver cette notion dans le cours :</strong><br>${escHtml(item.ref)}</div>
+         ${href ? `<a class="slide-btn" href="${href}" target="_blank" rel="noopener">📖 Ouvrir la slide du cours</a>` : ""}
+       </div>`
+    : "";
+  const statusLabel = isOk
+    ? (isUnsure ? "🎲 Bon feeling (chance) ! Réponse juste, gardée en révision pour confirmer." : "✅ Correct!")
+    : (isUnsure ? "❌ Feeling raté (lacune identifiée)." : "❌ Incorrect.");
+  expEl.className = "q-explain show" + (isOk ? "" : " wrong-box");
+  expEl.innerHTML = `<strong>${statusLabel}</strong><br>${escHtml(item.exp)}${refHtml}`;
+
+  document.getElementById("q-progress").textContent = `Question ${qIdx + 1} / ${qList.length} • Score: ${qScore}`;
+  const nextBtn = document.getElementById("q-next");
+  nextBtn.textContent = qIdx + 1 < qList.length ? "Next Question →" : "See Results →";
+  nextBtn.style.display = "inline-block";
+}
+
+document.getElementById("q-next").onclick = () => {
+  qIdx++;
+  if (qSetSize === "inf" && qIdx >= qList.length - 1 && window.generateDynamicMcq) {
+    qList.push(window.generateDynamicMcq(qSubj));
+  }
+  renderQuestion();
+};
+document.getElementById("q-restart").onclick = () => startQuiz();
+document.getElementById("q-reset-seen").onclick = () => {
+  if (confirm("Reset seen MCQ history so all questions become unseen again? (Your Mistake Bank stays saved.)")) {
+    state.seenMcqIds = {};
+    saveState();
+    startQuiz();
+  }
+};
+startQuiz();
+
+// --- CHECKLIST ---
+function renderChecklist() {
+  const grid = document.getElementById("cl-grid");
+  grid.innerHTML = "";
+  let total = 0, done = 0;
+
+  CHECKLIST_DATA.forEach((grp, gi) => {
+    const card = document.createElement("div");
+    card.className = "cl-card";
+    let gDone = 0;
+    grp.items.forEach((_, ii) => { total++; if (state.clDone[`${gi}_${ii}`]) { done++; gDone++; } });
+    const gPct = Math.round((gDone / grp.items.length) * 100);
+    card.innerHTML = `
+      <h3><span>${grp.subj}</span><span style="font-size:0.82rem;color:var(--accent)">${gDone}/${grp.items.length} (${gPct}%)</span></h3>
+      <div class="prog-bar"><div class="prog-fill" style="width:${gPct}%"></div></div>
+    `;
+    grp.items.forEach((txt, ii) => {
+      const k = `${gi}_${ii}`;
+      const checked = !!state.clDone[k];
+      const lbl = document.createElement("label");
+      lbl.className = "cl-item" + (checked ? " done" : "");
+      lbl.innerHTML = `<input type="checkbox" ${checked ? "checked" : ""}><span>${txt}</span>`;
+      lbl.querySelector("input").addEventListener("change", e => {
+        state.clDone[k] = e.target.checked;
+        saveState();
+        renderChecklist();
+      });
+      card.appendChild(lbl);
+    });
+    grid.appendChild(card);
+  });
+
+  document.getElementById("cl-global-pct").textContent = Math.round((done / total) * 100) + "%";
+  document.getElementById("cl-global-cnt").textContent = `${done} / ${total}`;
+}
+document.getElementById("cl-reset").onclick = () => {
+  if (confirm("Reset all saved progress (checklist + flashcards + seen history)?")) {
+    state = { fcStatus: {}, clDone: {}, seenMcqIds: {}, mistakes: {} };
+    saveState();
+    renderChecklist();
+    refreshFcDeck();
+    startQuiz();
+  }
+};
+renderChecklist();
+</script>
+<script src="../sync.js"></script>
+</body>
+</html>

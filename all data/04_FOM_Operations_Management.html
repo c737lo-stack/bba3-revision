@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>⚙️ FOM — Operations Management — 3Y BBA</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+  :root {
+    --accent: #10b981;
+    --bg: #0b1120;
+    --bg-2: #111827;
+    --card: #162033;
+    --border: #263449;
+    --text: #e2e8f0;
+    --heading: #f8fafc;
+    --muted: #94a3b8;
+    --code-bg: #0f172a;
+    --table-hover: rgba(56, 189, 248, 0.08);
+    --quote-bg: rgba(56, 189, 248, 0.08);
+  }
+  [data-theme="light"] {
+    --bg: #f8fafc;
+    --bg-2: #ffffff;
+    --card: #ffffff;
+    --border: #e2e8f0;
+    --text: #334155;
+    --heading: #0f172a;
+    --muted: #64748b;
+    --code-bg: #f1f5f9;
+    --table-hover: #f1f5f9;
+    --quote-bg: #eff6ff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 16px;
+  }
+  #read-bar {
+    position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+    background: linear-gradient(90deg, var(--accent), #818cf8);
+    z-index: 100; transition: width 0.08s;
+  }
+  header {
+    position: sticky; top: 0; z-index: 40;
+    background: color-mix(in srgb, var(--bg-2) 88%, transparent);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 20px;
+  }
+  .nav-inner {
+    max-width: 1320px; margin: 0 auto;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .nav-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .brand-link {
+    text-decoration: none; color: var(--heading); font-weight: 800; font-size: 0.98rem;
+    padding: 6px 12px; border-radius: 10px; background: var(--card); border: 1px solid var(--border);
+  }
+  .brand-link:hover { border-color: var(--accent); }
+  .badge {
+    padding: 4px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 800;
+    background: color-mix(in srgb, var(--accent) 18%, transparent);
+    color: var(--accent); letter-spacing: 0.04em;
+  }
+  .nav-links { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .nav-pill {
+    text-decoration: none; color: var(--text); font-size: 0.84rem; font-weight: 600;
+    padding: 6px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--card);
+    cursor: pointer; transition: 0.15s;
+  }
+  .nav-pill:hover { border-color: var(--accent); color: var(--heading); }
+  .nav-pill.game {
+    background: linear-gradient(135deg, #06b6d4, #6366f1); color: #fff; border-color: transparent;
+  }
+  .search-input {
+    background: var(--code-bg); border: 1px solid var(--border); color: var(--text);
+    padding: 6px 12px; border-radius: 10px; font-size: 0.85rem; width: 190px;
+  }
+  .search-input:focus { outline: none; border-color: var(--accent); }
+
+  .layout {
+    max-width: 1320px; margin: 24px auto 80px; padding: 0 20px;
+    display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 28px;
+  }
+  @media (max-width: 960px) {
+    .layout { grid-template-columns: 1fr; }
+    aside { display: none; }
+  }
+  aside {
+    position: sticky; top: 76px; align-self: start;
+    max-height: calc(100vh - 96px); overflow-y: auto;
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px;
+  }
+  aside h4 {
+    font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.06em;
+    color: var(--muted); margin-bottom: 10px;
+  }
+  .toc-list { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+  .toc-list a {
+    display: block; text-decoration: none; color: var(--muted); font-size: 0.84rem;
+    padding: 5px 8px; border-radius: 8px; line-height: 1.35; transition: 0.12s;
+  }
+  .toc-list a:hover { color: var(--heading); background: var(--table-hover); }
+  .toc-list a.sub { padding-left: 18px; font-size: 0.8rem; }
+
+  article {
+    background: var(--card); border: 1px solid var(--border); border-radius: 20px;
+    padding: 36px 42px; box-shadow: 0 12px 32px rgba(0,0,0,0.18);
+    min-width: 0;
+  }
+  @media (max-width: 640px) { article { padding: 22px 18px; } }
+
+  article h1 {
+    font-size: 2rem; font-weight: 800; color: var(--heading);
+    letter-spacing: -0.025em; line-height: 1.25; margin-bottom: 18px;
+    padding-bottom: 14px; border-bottom: 2px solid var(--border);
+  }
+  article h2 {
+    font-size: 1.42rem; font-weight: 800; color: var(--heading);
+    margin: 34px 0 14px; padding-left: 12px; border-left: 4px solid var(--accent);
+    scroll-margin-top: 84px;
+  }
+  article h3 {
+    font-size: 1.12rem; font-weight: 700; color: var(--accent);
+    margin: 24px 0 10px; scroll-margin-top: 84px;
+  }
+  article h4 { font-size: 1rem; font-weight: 700; color: var(--heading); margin: 16px 0 8px; }
+  article p { margin: 10px 0 14px; }
+  article ul, article ol { margin: 10px 0 16px 22px; }
+  article li { margin: 6px 0; }
+  article strong { color: var(--heading); font-weight: 700; }
+  article hr { border: none; border-top: 1px solid var(--border); margin: 28px 0; }
+  article blockquote {
+    background: var(--quote-bg); border-left: 4px solid var(--accent);
+    padding: 14px 18px; border-radius: 0 12px 12px 0; margin: 16px 0;
+  }
+  article code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    background: var(--code-bg); border: 1px solid var(--border);
+    padding: 2px 6px; border-radius: 6px; font-size: 0.88em; color: var(--accent);
+  }
+  article pre {
+    background: var(--code-bg); border: 1px solid var(--border);
+    padding: 16px; border-radius: 12px; overflow-x: auto; margin: 16px 0;
+  }
+  article pre code { border: none; padding: 0; background: transparent; color: var(--text); }
+  .tbl-wrap { overflow-x: auto; margin: 18px 0; border-radius: 12px; border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+  th {
+    background: var(--code-bg); color: var(--heading); font-weight: 700;
+    text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--border);
+  }
+  td { padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: var(--table-hover); }
+
+  article a { color: var(--accent); font-weight: 600; text-decoration: none; }
+  article a:hover { text-decoration: underline; }
+  a.yt-btn {
+    display: inline-block; padding: 6px 12px; border-radius: 9px;
+    background: rgba(239, 68, 68, 0.18); border: 1px solid #ef4444;
+    color: #fca5a5 !important; font-size: 0.84rem; font-weight: 700; white-space: nowrap;
+  }
+  [data-theme="light"] a.yt-btn { color: #b91c1c !important; background: #fee2e2; }
+  a.yt-btn:hover { background: rgba(239, 68, 68, 0.34); text-decoration: none; }
+
+  .chk-item { list-style: none; margin-left: -18px; display: flex; align-items: flex-start; gap: 9px; }
+  .chk-item input { margin-top: 5px; width: 16px; height: 16px; accent-color: #22c55e; cursor: pointer; }
+  .chk-item.done { text-decoration: line-through; color: var(--muted); }
+  mark { background: #f59e0b; color: #0f172a; padding: 0 3px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<div id="read-bar"></div>
+<header>
+  <div class="nav-inner">
+    <div class="nav-left">
+      <a class="brand-link" href="../INDEX_PORTAIL_REVISION.html">🏠 Portail 3Y BBA</a>
+      <span class="badge">⚙️ OPERATIONS</span>
+    </div>
+    <div class="nav-links">
+      <input class="search-input" id="search-box" type="search" placeholder="🔍 Chercher dans la page...">
+      <a class="nav-pill" href="07_PLAYLISTS_YOUTUBE_EN.html">🎬 Vidéos EN</a>
+      <a class="nav-pill game" href="Jeux_Revision_3YBBA.html">🎮 Arcade Jeux</a>
+      <a class="nav-pill" href="Reviser_Interactif.html">🗂️ Flashcards & QCM</a>
+      <button class="nav-pill" id="theme-btn">☀️ / 🌙</button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside>
+    <h4>Sommaire rapide</h4>
+    <ul class="toc-list" id="toc"></ul>
+  </aside>
+  <article id="content"></article>
+</div>
+
+<script id="raw-md" type="text/plain"># Fiche de Révision Complète — FOM (Fundamentals of Operations Management)
+
+> **Cours** : Fundamentals of Operations Management (emlyon business school — Prof. Wissam El Hachem)
+> **Sources vérifiées** : `Introduction.pdf`, `Forecasting.pdf`, `Inventory Management.pdf`, `Inventory_Game.pdf`, `Planning.pdf`, `Intro to Linear Programming.pdf` + 7 fichiers d'exercices corrigés Excel (`OM_Exercises_Answers`, `Forecasting - Exercise Seasonality - Solved`, `INV_Exercises_Answers`, `Aggregate Planning - Solved Student Version`, `PL_Exercises_Answers`, `Linear Programming Solved - ROI`, `Linear programming Exercise - Holiday Meal`).
+
+---
+
+## 0. Modalités officielles du partiel final FOM (Audio du 01/12/2026)
+
+Le professeur a précisé le format exact de l'examen final dans son audio de briefing :
+
+- Durée et format : **90 minutes**, sur campus, **sur papier** (aucun ordinateur, aucun Excel).
+- Matériel autorisé : uniquement un **stylo** et une **calculatrice scientifique** (examen à livre fermé, aucun document personnel). Si la calculatrice possède une mémoire (graphique ou avancée), il faut obligatoirement **désactiver la mémoire (mode examen)** ; les surveillants vérifieront. Des feuilles de brouillon devraient être fournies.
+- Format des questions et notation : **100 % QCM**, mis en forme par un prestataire externe, donc **tout ou rien** (aucun point intermédiaire pour la démarche). Par défaut, **1 seule bonne réponse** par question (si 1 ou 2 questions ont plusieurs réponses, ce sera indiqué très clairement). **Aucune pénalité pour mauvaise réponse (0 point négatif)** : ne jamais laisser une question vide, cocher au hasard si le temps manque.
+- Pondération et rythme : **au moins 80 % de questions de calcul** (>= 80 % de la note) et environ **20 % de questions théoriques** directes sans calcul. L'examen est composé de nombreux **petits exercices rapides de 4 à 5 minutes** (similaires aux exercices vus en cours), et non de longs cas Excel de 30 minutes. Le rythme est serré pour occuper les 90 minutes (seuls les étudiants qui maîtrisent très bien le cours finissent en ~60 min).
+- Formules : **ne pas les apprendre par coeur**. Une **longue liste de formules du cours est fournie** avec le sujet. L'épreuve teste la capacité à **choisir la bonne formule** et à l'appliquer vite et sans erreur d'unité.
+- Périmètre et exclusion : porte sur presque tout le cours, **sauf la dernière partie de la séance du 01/12/2026** que le professeur n'a pas eu le temps de traiter (elle fera l'objet d'une vidéo bonus, **exclue du partiel final**). *Note : l'audio ne nomme pas ce dernier sous-thème ; le barrer dès réception de la vidéo bonus.*
+
+| Priorité maximale (papier + calculatrice, 4-5 min) | Hors focus examen (trop long sans Excel ou exclu) |
+| :--- | :--- |
+| Line Balancing ($C$, $N_{\min}$, Efficiency, Idle Time) | Construction complète d'un modèle Excel Solver |
+| Capacity (Utilization vs Efficiency) & TOC (changement de goulot) | Décomposition saisonnière complète sur 40 trimestres (CMA manuelle) |
+| Files d'attente M/M/1, M/D/1 ($\div 2$), Little's Law (conversions min/h) | Optimisation Holt-Winters via Solver |
+| Prévision rapide : WMA ($\sum w_i$), SES, Holt à 1 pas, Bias/MAD/MAPE, ré-saisonnalisation ($F \times S$) | Dernier sous-thème du 01/12/2026 (vidéo bonus, exclu du partiel) |
+| Stocks : EOQ ($h = r \cdot C$), EPQ, Quantity Discounts (comparer $TC$), ROP $(Q, s)$, Periodic Review $(T, S)$, Safety Stock normal (3 cas), Newsvendor ($CR$) | |
+| MRP (règle `< SS`, Lead Time, Lowest-Level Coding) & Lecture rapide d'un Sensitivity Report LP (*Shadow Price*, slack) | |
+
+Stratégie le jour J : garder un rythme d'environ **4 min 30 par question de calcul**, repérer immédiatement la formule sur la feuille fournie, vérifier les **unités de temps** avant de taper sur la calculatrice, et répondre à **100 % des QCM** avant la fin des 90 minutes.
+
+---
+
+## 1. Vue d'ensemble & Cartographie des 5 modules
+
+La gestion des opérations (*Operations Management — OM*) désigne l'ensemble des activités qui créent de la valeur sous forme de biens et de services en transformant des intrants (*inputs*) en extrants (*outputs*). Elle s'articule avec le **Marketing** (génère la demande) et la **Finance/Comptabilité** (suit la performance, paie les factures, encaisse les ventes) via le processus **S&OP** (*Sales & Operations Planning*).
+
+| Module | Thème central | Horizon décisionnel | Outils & Modèles clés |
+| :--- | :--- | :--- | :--- |
+| **1. Introduction, Flow & Capacity** | Organisation des flux, implantations, capacité, goulots et files d'attente | Long à court terme | *Line Balancing*, *Takt time*, *Muther Grid*, *Push/Pull*, *Utilization/Efficiency*, *Theory of Constraints (TOC)*, *M/M/1*, *M/D/1*, *M/M/C*, *Little's Law* |
+| **2. Forecasting** | Prévision de la demande (qualitative & quantitative) | Court, moyen et long terme | *Naïve*, *MA*, *WMA*, *SES*, *Holt*, *Damped Holt*, *Linear Regression*, *Classical Decomposition* (indices saisonniers), *Holt-Winters*, *SARIMA*, *Bias / MAD / MSE / RMSE / MAPE* |
+| **3. Inventory Management** | Pilotage des stocks, quantités optimales et incertitude | Court et moyen terme | *ABC Analysis*, *EOQ (Wilson)*, *EPQ*, *Quantity Discounts*, *ROP $(Q, s)$*, *Periodic Review $(T, S)$*, *$(s, S)$*, *Wagner-Whitin*, *Safety Stock* (discret & normal), *Newsvendor* |
+| **4. Planning (S&OP, MPS, MRP)** | Planification hiérarchique de la production et des besoins composants | Moyen et court terme | *S&OP / Aggregate Planning* (*Chase*, *Level*, *Hybrid*, PL), *MPS*, *BOM*, *MRP* (*Lowest-Level Coding*), *MRP II*, *ERP* |
+| **5. Linear Programming** | Optimisation sous contraintes linéaires et analyse de sensibilité | Tactique & opérationnel | Formulation PL, méthode graphique (*Iso-profit / Iso-cost*), *Excel Solver*, *Shadow Price*, *Reduced Cost*, *Integer / Binary Programming*, *Goal Programming* |
+
+### Articulation logique des modules (de la demande à l'exécution)
+1. **Prévoir la demande** (Module 2 : *Forecasting*) → fournit les entrées de planification.
+2. **Dimensionner la capacité et organiser les flux** (Module 1 : *Layout*, *Line Balancing*, *TOC*, *Queuing*).
+3. **Planifier la production de façon hiérarchique** (Module 4 : *Aggregate Planning / S&OP* → *MPS* → *MRP*), éventuellement optimisée par **Programmation Linéaire** (Module 5 : ex. cas *Red Tomato Tools*).
+4. **Piloter les stocks et absorber l'incertitude** (Module 3 : *EOQ*, *ROP*, *Safety Stock*, *Newsvendor*).
+
+> [!NOTE]
+> **Transparence sur le périmètre des documents** : Les formules de productivité simple/multifactorielle et le *Tracking Signal* ne figurent pas dans les PDF du cours fournis. Cette fiche couvre strictement et intégralement tout le contenu présent dans les 6 PDF et les 7 classeurs Excel corrigés.
+
+---
+
+## 2. Cours détaillé par module
+
+---
+
+### Module 1 : Introduction to Operations Management, Flow & Capacity Management
+
+#### 1.1 Fondamentaux de l'OM & Création de valeur
+- **10 décisions stratégiques de l'OM** : (1) Design of goods & services, (2) Managing quality, (3) Process & capacity strategy, (4) Location strategy, (5) Layout strategy, (6) Human resources & job design, (7) Supply chain management, (8) Inventory management, (9) Scheduling, (10) Maintenance.
+- **Décomposition de la valeur** :
+  $$\text{Value (WTP max)} = \text{COGS (coût)} + \text{Margin (valeur captée par le vendeur)} + \text{Free Value (surplus consommateur)}$$
+- **Horizons de planification** :
+  - **Long terme / Stratégique** (> 3 ans) : conception produit, investissements capacitaires, localisation.
+  - **Moyen terme / Tactique** (3 à 36 mois) : planification agrégée, équilibre charge/capacité.
+  - **Court terme / Opérationnel** (< 3 mois) : gestion des flux, stocks, ordonnancement (*scheduling*).
+
+#### 1.2 Systèmes de production (arbitrage Productivité ↔ Flexibilité)
+1. **Production Line** (*Product-oriented*) : très forte productivité, faible flexibilité ; tous les produits passent par tous les postes dans le même ordre (exige un équilibrage de ligne).
+2. **Flow-Shop** : flux unidirectionnel, mais tous les produits ne passent pas par chaque poste (ex. cantine universitaire).
+3. **Cellular Workshop** : îlots/cellules dédiés à des familles de produits.
+4. **Job-Shop** (*Process-oriented layout*) : très forte flexibilité, faible productivité ; petits lots personnalisés (ex. atelier de peinture).
+
+#### 1.3 Équilibrage de ligne (*Assembly-Line Balancing*)
+- **Temps de cycle (*Cycle time*)** : temps maximal autorisé par poste pour atteindre la cible de production.
+  $$C = \frac{\text{Production time available per day}}{\text{Units required per day}}$$
+  *(Distinction : le **Takt time** $T = T_a / D$ utilise strictement la demande client $D$, tandis que le Cycle time peut refléter un objectif interne.)*
+- **Nombre minimal théorique de postes (*Minimum number of workstations*)** :
+  $$N_{\min} = \left\lceil \frac{\sum_{i=1}^{n} t_i}{C} \right\rceil$$
+- **Efficacité (*Efficiency*)** et **Temps mort (*Idle Time*)** :
+  $$\text{Efficiency} = \frac{\sum_{i=1}^{n} t_i}{N_{\text{actual}} \times C_{\max}} \qquad ; \qquad \text{Idle Time} = (N_{\text{actual}} \times C) - \sum_{i=1}^{n} t_i$$
+- **5 heuristiques d'affectation des tâches** (en respectant les antériorités) :
+  1. *Longest task time* (tâche la plus longue d'abord)
+  2. *Most following tasks* (tâche ayant le plus de successeurs)
+  3. *Ranked positional weight* (somme de la durée de la tâche + durée de tous ses successeurs)
+  4. *Shortest task time*
+  5. *Least following tasks*
+
+#### 1.4 Implantation par atelier (*Process-Oriented / Job-Shop Layout*)
+- Objectif : minimiser le coût total de manutention entre départements :
+  $$\min \text{Cost} = \sum_{i=1}^{n} \sum_{j=1}^{n} X_{ij} C_{ij}$$
+  où $X_{ij}$ = nombre de charges déplacées entre $i$ et $j$, et $C_{ij}$ = coût (ou distance) par charge.
+- **Muther Grid** (codes de proximité) : **A** (*Absolutely necessary*), **E** (*Especially important*), **I** (*Important*), **O** (*Ordinary OK*), **U** (*Unimportant*), **X** (*Not desirable*).
+
+#### 1.5 Flux Poussé (*Push*), Flux Tiré (*Pull*) & Différenciation Retardée
+- **Push flow** (flux poussé) : en amont, piloté par les **prévisions**. Nécessaire dès que le temps de cycle interne dépasse le délai accepté par le client (*Customer Lead Time*) → on anticipe par un stock tampon $S_1$.
+- **Pull flow** (flux tiré) : en aval, déclenché par les **commandes fermes clients**.
+- Plus on avance vers l'aval, plus le produit coûte cher (valeur ajoutée) et moins il est flexible (spécialisé) → **garder le stock le plus en amont possible** et pratiquer la **différenciation retardée** (*Late Differentiation / Postponement*).
+
+#### 1.6 Mesure de la capacité (*Capacity Measurement*)
+- **Design Capacity** : production théorique maximale dans des conditions idéales.
+- **Effective Capacity** : $\text{Design Capacity} - \text{Pertes planifiées}$ (maintenance préventive, pauses programmées, changements de série/*setups*).
+- **Actual Output** : $\text{Effective Capacity} - \text{Pertes non planifiées}$ (pannes, absentéisme, retards de pièces, non-qualité).
+- **Ratios clés** :
+  $$\text{Utilization} = \frac{\text{Actual Output}}{\text{Design Capacity}} \qquad ; \qquad \text{Efficiency} = \frac{\text{Actual Output}}{\text{Effective Capacity}}$$
+- **Lissage de charge (*Load Leveling*)** : lissage en série (*serial smoothing* = dans le temps via du stock) vs lissage en parallèle (*parallel smoothing* = dans l'espace via d'autres sites/lignes).
+
+#### 1.7 Théorie des Contraintes (*Theory of Constraints — TOC*)
+Le débit global (*throughput*) d'un processus est limité par son **goulot d'étranglement (*bottleneck*)**.
+- **5 étapes de focalisation (*5 Focusing Steps*)** :
+  1. **Identify** the constraint (identifier le goulot).
+  2. **Exploit** the constraint (maximiser son utilisation sans investissement lourd).
+  3. **Subordinate** everything else to the constraint (caler tout le système sur le rythme du goulot).
+  4. **Elevate** the constraint (investir pour augmenter sa capacité).
+  5. **Repeat** (le goulot s'est déplacé : recommencer pour éviter l'inertie).
+
+#### 1.8 Théorie des files d'attente (*Waiting Line Theory*) & Loi de Little
+- **Arrivées de Poisson** (taux $\lambda$) : $P_n = \frac{(\lambda T)^n}{n!} e^{-\lambda T}$.
+- **Condition de stabilité** : $\lambda < \mu$ (1 serveur) ou $\lambda < C\mu$ ($C$ serveurs). Si $\lambda \ge C\mu$, la file tend vers l'infini.
+
+| Modèle | Hypothèses | Formules exactes |
+| :--- | :--- | :--- |
+| **M/M/1** | 1 serveur, arrivées Poisson ($\lambda$), service exponentiel ($\mu$) | $\rho = \dfrac{\lambda}{\mu}$ ; $P_0 = 1 - \rho$ <br> $C_w = L_q = \dfrac{\lambda^2}{\mu(\mu-\lambda)} = \dfrac{\rho^2}{1-\rho}$ ; $C_s = L = C_w + \dfrac{\lambda}{\mu} = \dfrac{\lambda}{\mu-\lambda}$ <br> $T_w = W_q = \dfrac{\lambda}{\mu(\mu-\lambda)}$ ; $T_s = W = T_w + \dfrac{1}{\mu} = \dfrac{1}{\mu-\lambda}$ |
+| **M/D/1** | 1 serveur, arrivées Poisson ($\lambda$), service **constant** ($\mu$) | $C_w = L_q = \dfrac{\lambda^2}{2\mu(\mu-\lambda)}$ ; $T_w = W_q = \dfrac{\lambda}{2\mu(\mu-\lambda)}$ *(exactement la moitié du M/M/1 !)* <br> $C_s = C_w + \dfrac{\lambda}{\mu}$ ; $T_s = T_w + \dfrac{1}{\mu}$ |
+| **M/M/C** | $C$ serveurs parallèles, arrivées Poisson ($\lambda$), service exponentiel ($\mu$) | $P_0 = \left[\displaystyle\sum_{n=0}^{C-1} \frac{1}{n!}\left(\frac{\lambda}{\mu}\right)^n + \frac{1}{C!}\left(\frac{\lambda}{\mu}\right)^C \left(\frac{C\mu}{C\mu-\lambda}\right)\right]^{-1}$ <br> $C_s = \dfrac{\lambda\mu(\lambda/\mu)^C}{(C-1)!(C\mu-\lambda)^2} P_0 + \dfrac{\lambda}{\mu}$ ; $C_w = C_s - \dfrac{\lambda}{\mu}$ <br> $T_s = \dfrac{\mu(\lambda/\mu)^C}{(C-1)!(C\mu-\lambda)^2} P_0 + \dfrac{1}{\mu}$ ; $T_w = T_s - \dfrac{1}{\mu}$ |
+
+- **Loi de Little (*Little's Law*)** (en régime permanent / *steady state*) :
+  $$I = R \times T \quad \Longleftrightarrow \quad L = \lambda \times W \quad (\text{et } L_q = \lambda \times W_q)$$
+  avec $I$ (ou $L$) = encours moyen (*WIP*), $R$ (ou $\lambda$) = débit (*throughput rate*), $T$ (ou $W$) = temps de traversée (*flow time*).
+- **Note M/G/1 (impact de la variance, Devigili et al., 2026)** : $E[W_q] \propto \frac{\lambda \sigma^2}{2(1-\rho)}$ — réduire la variance du temps de service $\sigma^2$ (ex. via l'IA générative) réduit fortement le temps d'attente et élargit le *span of control* managérial.
+
+---
+
+### Module 2 : Forecasting (Prévision de la demande)
+
+#### 2.1 Principes généraux & Méthodes qualitatives
+- **5 caractéristiques fondamentales** : (1) Les prévisions sont presque toujours fausses ; (2) Une prévision est plus qu'un seul chiffre (intervalle) ; (3) L'erreur de prévision rend la prévision exploitable ; (4) Court terme > Long terme en précision ; (5) Agrégé > Désagrégé en précision.
+- **Horizons** : *Short-range* (< 3 mois, jusqu'à 1 an), *Medium-range* (3 mois – 3 ans), *Long-range* (> 3 ans).
+- **4 méthodes qualitatives** :
+  1. *Delphi Method* : consensus itératif et anonyme d'experts.
+  2. *Jury of Executive Opinion* : panel de dirigeants.
+  3. *Sales Force Composite* : remontée agrégée de la force de vente.
+  4. *Market Survey* : enquêtes clients.
+
+#### 2.2 Composantes d'une série temporelle (*Time Series*)
+- **Trend ($T$)** : tendance de fond croissante ou décroissante.
+- **Seasonality ($S$)** : motif répétitif à période fixe (semaine, trimestre, année).
+- **Cycles ($C$)** : fluctuations pluriannuelles (macroéconomie).
+- **Random / Irregular ($I$)** : bruit aléatoire imprévisible.
+
+#### 2.3 Modèles de séries temporelles (sans saisonnalité)
+- **Naïve** : $F_t = A_{t-1}$
+- **Moving Average (MA)** sur $n$ périodes :
+  $$F_t = \frac{\sum_{i=1}^{n} A_{t-i}}{n}$$
+  *(En prévision, la moyenne est placée à la période $t$ ; en lissage/décomposition, elle est centrée.)*
+- **Weighted Moving Average (WMA)** :
+  $$F_t = \frac{\sum w_i A_i}{\sum w_i}$$
+  > [!WARNING]
+  > **Erratum repéré dans les slides** : `Forecasting.pdf` (slides 44–45) divisait initialement l'exemple WMA (poids 1, 2, 3, 4) par 4 au lieu de la somme des poids $1+2+3+4=10$ ; l'erreur a été corrigée à la slide 46 ($\frac{100(1)+110(2)+120(3)+130(4)}{10} = 120$). Toujours diviser par $\sum w_i$ !
+- **Simple Exponential Smoothing (SES)** ($0 \le \alpha \le 1$, en pratique $0{,}05 \le \alpha \le 0{,}50$) :
+  $$F_{t+1} = F_t + \alpha (A_t - F_t) = \alpha A_t + (1-\alpha) F_t$$
+  - $\alpha$ élevé → plus réactif aux variations récentes (mais plus sensible au bruit).
+  - $\alpha$ faible → plus lisse (mais retard important en présence de tendance).
+  - **Limite** : SES ne suit pas bien une tendance (*lags behind*).
+- **Holt's Local Trend Model** (*Trend-Adjusted Exponential Smoothing*, paramètres $\alpha$ et $\beta$) :
+  $$F_t = \alpha A_t + (1-\alpha)(F_{t-1} + T_{t-1})$$
+  $$T_t = \beta (F_t - F_{t-1}) + (1-\beta) T_{t-1}$$
+  $$FIT_{t+h} = F_t + h \cdot T_t \qquad (\text{pour } h=1 : FIT_{t+1} = F_t + T_t)$$
+- **Damped Holt Model** ($0 < \phi < 1$, amortit la tendance à long terme) :
+  - Additif : $FIT_{t+h} = F_t + (\phi + \phi^2 + \dots + \phi^h) T_t \xrightarrow{h\to\infty} F_t + \frac{\phi}{1-\phi} T_t$.
+  - Multiplicatif : $FIT_{t+h} = F_t \cdot T_t^{(\phi + \phi^2 + \dots + \phi^h)}$.
+
+#### 2.4 Mesures d'erreur de prévision ($E_t = A_t - F_t$)
+| Mesure | Formule | Interprétation |
+| :--- | :--- | :--- |
+| **Bias** | $\displaystyle\sum_{t=1}^{n} (A_t - F_t)$ | Biais systématique (> 0 : sous-prévision ; < 0 : sur-prévision) |
+| **MAD** (*Mean Absolute Deviation*) | $\dfrac{1}{n} \displaystyle\sum_{t=1}^{n} |A_t - F_t|$ | Erreur absolue moyenne (même unité que $A_t$) |
+| **MSE** (*Mean Squared Error*) | $\dfrac{1}{n} \displaystyle\sum_{t=1}^{n} (A_t - F_t)^2$ | Pénalise fortement les grosses erreurs |
+| **RMSE** | $\sqrt{\text{MSE}}$ | Racine de la MSE (utilisée dans l'Excel Holt-Winters) |
+| **MAPE** (*Mean Absolute Percent Error*) | $\dfrac{100}{n} \displaystyle\sum_{t=1}^{n} \dfrac{|A_t - F_t|}{A_t}$ | Erreur relative en %, comparable entre produits/échelles |
+
+#### 2.5 Régression linéaire & Corrélation (*Trend Projection & Associative Models*)
+- Droite des moindres carrés : $\hat{y} = a + bx$
+  $$b = \frac{\sum xy - n\bar{x}\bar{y}}{\sum x^2 - n\bar{x}^2} \qquad ; \qquad a = \bar{y} - b\bar{x}$$
+- **Erreur standard de l'estimation** :
+  $$S_{y,x} = \sqrt{\frac{\sum (y - \hat{y})^2}{n - 2}} = \sqrt{\frac{\sum y^2 - a\sum y - b\sum xy}{n - 2}}$$
+- **Coefficient de corrélation ($r \in [-1, 1]$)** et **Coefficient de détermination ($r^2 \in [0, 1]$)** :
+  $$r = \frac{n\sum xy - \sum x \sum y}{\sqrt{\left[n\sum x^2 - (\sum x)^2\right]\left[n\sum y^2 - (\sum y)^2\right]}}$$
+  $r^2$ = pourcentage de la variance de $y$ expliquée par $x$. **Attention : corrélation $\neq$ causalité.**
+- **Régression multiple** : $\hat{y} = a + b_1 x_1 + b_2 x_2$.
+
+#### 2.6 Saisonnalité : Décomposition Classique & Holt-Winters
+- **Modèle multiplicatif** ($y_t = T_t \times S_t \times C_t \times I_t$) : utilisé quand l'amplitude saisonnière croît avec le niveau de la série (modèle **additif** quand l'amplitude reste constante).
+- **7 étapes de la décomposition classique multiplicative** :
+  1. Calculer la moyenne mobile d'ordre $m$ ($m = 4$ trimestres, $m = 12$ mois).
+  2. Calculer la **Centered Moving Average (CMA)** $= T_t \times C_t$ (moyenne de 2 MA consécutives lorsque $m$ est pair).
+  3. **Ratio-to-Moving-Average** : $S_t \times I_t = \dfrac{y_t}{\text{CMA}_t}$.
+  4. **Indice saisonnier ($S_k$)** : moyenne des ratios pour chaque saison $k$ (vérifier que $\sum S_k \approx m$).
+  5. **Désaisonnaliser** : $y_t^{\text{deseas}} = \dfrac{y_t}{S_t} = T_t \times C_t \times I_t$.
+  6. Ajuster une tendance linéaire $F_t = a + bt$ sur $y_t^{\text{deseas}}$.
+  7. **Prévision désaisonnalisée puis ré-saisonnalisée** : $F_{t,\text{adj}} = F_{t,\text{unadj}} \times S_t$.
+
+- **Méthode de Holt-Winters Multiplicative** ($\alpha, \beta, \gamma$, période $m$) :
+  $$F_t = \alpha \frac{A_t}{S_{t-m}} + (1-\alpha)(F_{t-1} + T_{t-1})$$
+  $$T_t = \beta (F_t - F_{t-1}) + (1-\beta) T_{t-1}$$
+  $$S_t = \gamma \frac{A_t}{F_t} + (1-\gamma) S_{t-m}$$
+  $$FIT_{t+h} = (F_t + h \cdot T_t) \cdot S_{t+h-m}$$
+  *Initialisation* : $S_t = \dfrac{A_t}{\text{Moy}(A_1\dots A_m)}$ pour $t = 1\dots m$ ; $F_{m+1} = \dfrac{A_{m+1}}{S_1}$ ; $T_{m+1} = F_{m+1} - \dfrac{A_m}{S_m}$.
+
+#### 2.7 Aperçu ARIMA, Régression non linéaire & Réseaux de neurones
+- **Stationnarité** : moyenne et variance constantes dans le temps (ACF chute vite vers 0). Sinon, appliquer une **différenciation** ($d$) pour la tendance et un $\log$ pour stabiliser la variance.
+- **SARIMA** : `ARIMA(y ~ pdq(p,d,q) + PDQ(P,D,Q)[period])` ($p$: AR, $d$: différenciation, $q$: MA ; $P, D, Q$: équivalents saisonniers).
+- **Formes non linéaires** : Log-linéaire ($\ln Y = \alpha + B_1 X \Rightarrow +100 B_1\%$ par unité de $X$), Log-log ($\ln Y = \alpha + B_1 \ln X \Rightarrow B_1$ = élasticité), Linéaire-log, Quadratique, *Piecewise linear* ($x_2 = (x-c)_+$) ; utiliser $\log(x+1)$ s'il existe des zéros.
+- **Neural Networks** : couches d'entrée, cachée (transfert non linéaire) et sortie ; risque majeur d'**overfitting** (erreur d'entraînement baisse mais erreur de validation remonte).
+
+---
+
+### Module 3 : Inventory Management (Gestion des stocks)
+
+#### 3.1 Typologie, Analyse ABC & Coûts
+- **4 types de stocks** : *Raw Materials (RM)*, *Work-in-Process (WIP)*, *MRO* (*Maintenance, Repair, Operating*), *Finished Products (FP)*.
+- **Analyse ABC (Pareto 20/80)** :
+  - **Classe A** (~20% des références, ~80% de la valeur annuelle) : contrôle strict, inventaire permanent / *cycle counting*, politique *Reorder Point*.
+  - **Classe B** : suivi intermédiaire.
+  - **Classe C** (grand nombre d'articles à faible valeur) : réapprovisionnement automatique ou périodique.
+- **Structure des coûts** :
+  - Coût d'achat : $C \cdot D$
+  - Coût de passation de commande (*Ordering / Setup cost*) : $A \cdot \dfrac{D}{Q}$
+  - Coût de stockage (*Holding cost*) : $h \cdot \dfrac{Q}{2}$ avec $h = r \cdot C$ ($r$ = taux de possession annuel, typiquement 15–40%, moyenne 26%)
+  - Coût de rupture (*Shortage / Backlog cost*) : ventes perdues ou commandes différées.
+
+#### 3.2 Modèle EOQ (Formule de Wilson) & Sensibilité
+- **Coût total** : $Z(Q) = C \cdot D + A \dfrac{D}{Q} + h \dfrac{Q}{2}$ ; **Coût variable pertinent** : $\tilde{Z}(Q) = A \dfrac{D}{Q} + h \dfrac{Q}{2}$.
+- **Quantité économique de commande ($Q^*$)** :
+  $$Q^* = \sqrt{\frac{2AD}{h}}$$
+  *(Propriété clé : à l'optimum $Q^*$, le coût annuel de commande est **strictement égal** au coût annuel de stockage !)*
+- **Formules dérivées à l'optimum** :
+  $$\tilde{Z}(Q^*) = \sqrt{2hAD} \qquad ; \qquad N^* = \frac{D}{Q^*} = \sqrt{\frac{hD}{2A}} \qquad ; \qquad T^* = \frac{Q^*}{D} = \sqrt{\frac{2A}{hD}}$$
+  $$\text{Prix de revient unitaire : } P_r = \frac{Z(Q^*)}{D} = C + \frac{\tilde{Z}(Q^*)}{D}$$
+- **Sensibilité autour de $Q^*$** : la courbe $\tilde{Z}(Q)$ est plate autour de $Q^*$. Pour trouver l'intervalle $[Q_1, Q_2]$ tolérant $+k\%$ de surcoût sur $\tilde{Z}(Q^*)$, on résout l'équation du second degré :
+  $$\frac{h}{2} Q^2 - (1+k)\tilde{Z}(Q^*) Q + AD = 0$$
+
+#### 3.3 Modèle EPQ (*Production Order Quantity* — production interne progressive)
+Lorsque les unités sont produites au rythme $p$ tout en étant consommées au rythme $d$ ($p > d$) :
+- **Stock maximum** : $I_{\max} = Q \left(1 - \dfrac{d}{p}\right)$ ; **Stock moyen** : $\dfrac{I_{\max}}{2} = \dfrac{Q}{2}\left(1 - \dfrac{d}{p}\right)$.
+- **Quantité optimale de production ($Q_p^*$)** :
+  $$Q_p^* = \sqrt{\frac{2DA}{h\left(1 - \frac{d}{p}\right)}} \quad \left(\text{ou en taux annuels : } \sqrt{\frac{2DA}{h\left(1 - \frac{D}{P}\right)}}\right)$$
+- **Durée d'un lot de production (*Run length*)** : $t = \dfrac{Q_p^*}{p}$.
+
+#### 3.4 Modèle avec remises sur quantité (*Quantity Discounts — All-Units*)
+$$TC(Q) = P \cdot D + A \frac{D}{Q} + (I \cdot P) \frac{Q}{2} \qquad ; \qquad Q^* = \sqrt{\frac{2DA}{I \cdot P}}$$
+**Algorithme exact** :
+1. Partir du **prix unitaire le plus bas** et calculer $Q^*$.
+2. Si $Q^*$ tombe dans la tranche de ce prix (*feasible*), c'est l'optimum global — on s'arrête.
+3. Sinon, monter à la tranche de prix supérieure jusqu'à trouver le **premier $Q^*$ faisable**.
+4. Comparer le **coût total $TC$** de ce $Q^*$ faisable avec le $TC$ calculé aux **quantités minimales de rupture de prix** (*price breaks*) de toutes les tranches moins chères.
+5. Choisir la quantité donnant le $TC$ minimum.
+
+#### 3.5 Matrice des 4 politiques de réapprovisionnement
+| | **Date fixe** | **Date variable** |
+| :--- | :--- | :--- |
+| **Quantité fixe** | Réapprovisionnement automatique (Classe C) | **Reorder Point $(Q, s)$** (Classe A, suivi continu) |
+| **Quantité variable** | **Periodic Review $(T, S)$** (Classe C, revue périodique) | Achats opportunistes / MRP |
+
+#### 3.6 Reorder Point $(Q, s)$ & Periodic Review $(T, S)$
+- **Reorder Point $(Q, s)$** :
+  - Stock de couverture déterministe : $S_c = D_j \times L$ ($D_j$ = demande journalière, $L$ = délai en jours).
+  - Point de commande : $\text{ROP} = S_c + S_s = D_j \times L + S_s$.
+  - **Cas pire scénario déterministe** (demande max $D_{j,\max}$, délai max $L_{\max}$) :
+    $$\text{ROP} = D_{j,\max} \times L_{\max} \qquad ; \qquad S_s = \text{ROP} - S_c = (L_{\max} - L)D_{j,\max} + (D_{j,\max} - D_j)L$$
+- **Periodic Review $(T, S)$** (revue tous les $T$ jours, stock constaté $S_v$) :
+  - Niveau de recomplètement (*Order-up-to level*) : $S = D_j (T + L) + S_s$ *(ou $S = Q^* + D_j L + S_s$ si $T$ est inconnu)*.
+  - Quantité commandée à la date de revue : $Q_r = S - S_v$.
+- **Politique $(s, S)$ & Jeu *He Shoots, He Scores* (`Inventory_Game.pdf`)** :
+  - **Théorème de Scarf (1960)** : en revue périodique avec demande aléatoire et coût fixe de commande $K$, la politique optimale est **$(s, S)$** : si la position de stock $\le s$, commander jusqu'à $S$ ; si $> s$, commander $0$ (évite de payer $K$ pour de petits compléments).
+  - **Wagner-Whitin** : benchmark déterministe à information parfaite (regroupe les mois consécutifs tant que le coût de stockage additionnel $< K$). L'écart entre le profit Wagner-Whitin et le profit réel mesure l'**EVPI** (*Expected Value of Perfect Information*).
+
+#### 3.7 Stock de sécurité probabiliste (*Probabilistic Safety Stock*)
+- **Demande discrète (minimisation du coût total)** :
+  $$\text{Annual Stockout Cost} = \left[\sum (\text{Units Short}_i \times P_i)\right] \times \text{Stockout Cost/unit} \times N_{\text{orders/yr}}$$
+  $$\text{Total Cost}(S_s) = (S_s \times h) + \text{Annual Stockout Cost}$$
+- **Demande normale (politique de niveau de service $Z$)** :
+  $$\text{ROP} = \mu_{dLT} + Z \cdot \sigma_{dLT} \qquad ; \qquad S_s = Z \cdot \sigma_{dLT}$$
+  - **Cas 1** (Demande variable $\sigma_d$, délai constant $L$) : $\sigma_{dLT} = \sigma_d \sqrt{L}$
+  - **Cas 2** (Demande constante $d$, délai variable $\sigma_{LT}$) : $\sigma_{dLT} = d \cdot \sigma_{LT}$
+  - **Cas 3** (Demande et délai tous deux variables et indépendants) :
+    $$\sigma_{dLT} = \sqrt{\bar{L}\,\sigma_d^2 + \bar{d}^2\,\sigma_{LT}^2}$$
+  > [!WARNING]
+  > **Erratum repéré dans les slides** : `Inventory Management.pdf` (slide 126) écrit `(5 days + 16^2)` avec un signe `+` au lieu de `×`, mais le calcul numérique de la ligne suivante utilise bien la multiplication ($5 \times 256 = 1\,280$). La formule exacte comporte bien $\bar{L} \times \sigma_d^2$.
+
+#### 3.8 Modèle à période unique (*Single-Period / Newsvendor Model*)
+Pour les biens périssables ou saisonniers commandés en une seule fois :
+- Coût de sous-stockage (*shortage / underage*) : $c_s = \text{Price} - \text{Cost}$
+- Coût de sur-stockage (*overage*) : $c_o = \text{Cost} - \text{Salvage Value}$
+- **Ratio critique (*Critical Ratio* = niveau de service optimal)** :
+  $$CR = \frac{c_s}{c_s + c_o}$$
+- **Quantité optimale** (si demande $\sim \mathcal{N}(\mu, \sigma)$) :
+  $$Q^* = \mu + Z \cdot \sigma \quad \text{avec } P(Z_{\text{std}} \le Z) = CR \qquad ; \qquad \text{Risque de rupture} = 1 - CR$$
+  *(Attention : si $CR < 0{,}50$, alors $Z < 0$ et $Q^* < \mu$ !)*
+
+---
+
+### Module 4 : Planning — S&OP, Aggregate Planning, MPS, MRP / MRP II / ERP
+
+#### 4.1 Modèle hiérarchique de planification (MRP II)
+1. **Strategic / Industrial Plan** (1 à 3+ ans) : investissements, usines.
+2. **S&OP / Aggregate Plan** (3 à 18 mois, maille mensuelle, familles de produits) : aligne capacité, stocks et demande entre fonctions.
+3. **MPS (*Master Production Schedule*)** (3 à 6 mois, maille hebdomadaire, produits finis précis) : désagrégation du S&OP, horizon glissant (*rolling*) et zone gelée (*frozen*) à très court terme.
+   - *MTS* (*Make-to-Stock*) : planifie les produits finis.
+   - *MTO* (*Make-to-Order*) : planifie les matières premières / commandes.
+   - *ATO* (*Assemble-to-Order*) : planifie les modules standards.
+4. **MRP (*Material Requirements Planning*)** : calcule les besoins **dépendants** en composants et matières premières (*Quoi, Combien, Quand*).
+5. **Scheduling** (1 à 2 semaines, maille jour/heure) : affectation machines/opérateurs.
+
+#### 4.2 Gérer la variabilité prévisible (*Predictable Variability*)
+- **Agir sur l'offre (*Manage Supply*)** : heures supplémentaires, main-d'œuvre saisonnière, sous-traitance, usines dédiées/flexibles, composants communs, stock d'anticipation.
+- **Agir sur la demande (*Manage Demand*)** : promotions (3 effets : *Market growth*, *Stealing share*, *Forward buying*).
+  - **Promouvoir en période creuse** si : fort *forward buying*, faibles marges, coûts de stockage ou de variation de capacité élevés.
+  - **Promouvoir en période de pic** si : fortes marges, fort effet *market growth* ou *stealing share*.
+
+#### 4.3 Stratégies de Planification Agrégée (*Aggregate Planning*)
+| Stratégie | Mécanisme | Avantages | Inconvénients |
+| :--- | :--- | :--- | :--- |
+| **Chase** | Ajuste effectifs/capacité chaque mois à la demande | Stocks quasi nuls | Coûts d'embauche/licenciement élevés, impact social/moral |
+| **Level** | Production et effectif constants ; stock/ruptures absorbent les écarts | Stabilité sociale, qualité régulière | Coûts de stockage et/ou de *backorders* élevés |
+| **Utilization Flexibility** | Effectif stable, variation des heures (heures sup. / sous-activité) | Évite embauches/licenciements | Surcoût des heures sup. (ex. 1,5×), plafond légal/capacitaire |
+| **Hybrid / Subcontracting** | Combinaison optimisée (ex. via Programmation Linéaire) | Coût global minimum | Complexité de coordination |
+
+#### 4.4 Établissement du MPS & du MRP (*BOM* et *Lowest-Level Coding*)
+- **Règle MPS** :
+  $$\text{Projected Stock}_t = \text{Ending Stock}_{t-1} - \text{Need}_t$$
+  Si $\text{Projected Stock}_t < \text{Safety Stock}$, on déclenche le plus petit multiple de la taille de lot (*batch size*) tel que $\text{Ending Stock}_t \ge \text{Safety Stock}$.
+  *(Cas limite vérifié dans l'Excel `PL_Exercises_Answers` T2-Ex1 : si $\text{Projected Stock}_t = \text{Safety Stock}$, on ne déclenche **pas** de production.)*
+- **Demande indépendante vs dépendante** : la demande des produits finis est **indépendante** (prévue) ; celle des sous-ensembles et composants est **dépendante** (calculée exactement via la nomenclature *BOM — Bill of Materials*).
+- **Règle du *Lowest-Level Coding*** : lorsqu'un composant apparaît à plusieurs niveaux d'une BOM (directement sous le produit fini et indirectement via un sous-ensemble), on le code à son **niveau le plus bas** afin d'additionner tous ses besoins bruts directs et indirects en une seule passe avant de calculer ses ordres planifiés.
+- **Logique d'une fiche MRP** :
+  1. *Gross Requirements* (besoins bruts = somme des *Planned Order Releases* des parents × coefficient BOM).
+  2. *Projected Balance* $= \text{Ending Balance}_{t-1} + \text{Scheduled Receipts}_t - \text{Gross Req}_t$.
+  3. Si *Projected Balance* $< \text{Safety Stock}$ → déclencher *Planned Order Receipt* (multiple du lot).
+  4. **Décaler dans le temps** (*Time-phasing*) vers la gauche de la durée du *Lead Time* pour obtenir le **Planned Order Release** (qui génère à son tour les besoins bruts des composants enfants).
+- **Limites du MRP → MRP II → ERP** : le MRP classique suppose des délais fixes et ignore la capacité finie des machines (nécessite *CRP / Finite Scheduling*). **MRP II** intègre finance, main-d'œuvre et comptabilité ; **ERP** unifie toute l'entreprise (CRM, SCM, RH, Finance) sur une base de données temps réel.
+
+---
+
+### Module 5 : Linear Programming (Programmation Linéaire)
+
+#### 5.1 Structure & Hypothèses d'un programme linéaire
+- **4 composantes** : (1) Fonction objectif (Max ou Min), (2) Contraintes ($\le, \ge, =$ et non-négativité $X_i \ge 0$), (3) Choix d'alternatives, (4) **Linéarité** (pas de $X_1 X_2$, ni $X_1^2$).
+- **4 hypothèses** : *Proportionality* (proportionnalité), *Divisibility* (variables continues réelles), *Additivity* (additivité), *Certainty* (paramètres connus avec certitude).
+
+#### 5.2 Méthode graphique (2 variables)
+1. Tracer chaque contrainte comme une droite et identifier le demi-plan admissible → **Feasible Region** (région réalisable).
+2. Tracer une droite **Iso-profit** (déplacer vers l'extérieur pour un Max) ou **Iso-cost** (vers l'intérieur pour un Min).
+3. L'optimum se trouve toujours à un **sommet (*corner point*)** de la région réalisable → résoudre le système des 2 contraintes saturées (*binding*) à ce sommet.
+
+#### 5.3 Analyse de sensibilité (*Excel Solver Sensitivity Report*)
+| Indicateur | Définition exacte | Règle d'interprétation |
+| :--- | :--- | :--- |
+| **Shadow Price** (*Dual Value*) | Gain sur la fonction objectif pour **+1 unité** du membre de droite (*RHS*) d'une contrainte | Valide **uniquement** dans `[RHS - Allowable Decrease, RHS + Allowable Increase]`. Si la contrainte n'est **pas saturée** (*non-binding*, slack > 0), alors **Shadow Price = 0**. |
+| **Allowable Increase / Decrease** (Coeff. objectif) | Plage de variation du coefficient d'une variable dans l'objectif | Tant que le coefficient reste dans cette plage, le **sommet optimal $(X_1^*, X_2^*)$ ne change pas** (seule la valeur de l'objectif change). |
+| **Reduced Cost** | Amélioration minimale nécessaire du coefficient objectif pour qu'une variable actuellement à 0 devienne positive | Toujours égal à **0** pour une variable déjà positive à l'optimum. |
+
+#### 5.4 Programmation en nombres entiers (*IP / MIP*) & Binaire (0–1)
+- **3 types** : *Pure IP* (toutes variables entières), *Mixed-IP (MIP)* (certaines entières), *0–1 Binary IP* (décisions oui/non).
+- **Règle d'or** : **ne jamais simplement arrondir la solution continue (LP) !** L'arrondi peut être irréalisable ou sous-optimal. Par ailleurs, la valeur optimale d'un IP ne peut **jamais** être meilleure que celle du LP relaxé.
+- **Contraintes binaires classiques** ($Y_i \in \{0, 1\}$) :
+  - Au plus 2 projets : $Y_1 + Y_2 + Y_3 \le 2$
+  - Exactement 2 projets : $Y_1 + Y_2 + Y_3 = 2$
+  - Dépendance ($Y_1$ seulement si $Y_2$ est choisi) : $Y_1 \le Y_2$
+  - Choix liés (les deux ou aucun) : $Y_1 = Y_2$
+
+#### 5.5 Goal Programming (Optimisation multi-objectifs)
+- Remplace l'optimisation d'un critère unique par la recherche d'une solution satisfaisante (*satisficing*) face à plusieurs objectifs concurrents.
+- Variables de déviation : $d_i^-$ (sous-réalisation / *underachievement*) et $d_i^+$ (sur-réalisation / *overachievement*), avec $d_i^- \cdot d_i^+ = 0$ (au plus une est positive).
+- **Construction de l'objectif** (minimiser les déviations indésirables) :
+  - Objectif « au moins $B$ » → pénaliser uniquement $d^-$ (on supprime $d^+$ de l'objectif).
+  - Objectif « au plus $B$ » → pénaliser uniquement $d^+$ (on supprime $d^-$).
+  - Objectif « exactement $B$ » → pénaliser $d^- + d^+$.
+- **Priorités préemptives** ($P_1 \gg P_2 \gg P_3$) et **poids** au sein d'une même priorité : ex. $\min P_3 d_1^- + P_2 d_2^- + P_2 d_3^+ + P_1(2 d_4^-) + P_1 d_5^-$.
+
+---
+
+## 3. Exercices types résolus pas à pas
+
+### Exercice 1 (Module 1 — Line Balancing : `OM_Exercises_Answers` T1-Ex1)
+**Données** : 480 min/jour disponibles, 60 unités/jour demandées, somme des temps de tâches $\sum t_i = 38\text{ min}$.
+1. **Cycle time** : $C = \dfrac{480}{60} = 8\text{ min/unité}$.
+2. **Nombre minimal théorique de postes** : $N_{\min} = \left\lceil \dfrac{38}{8} \right\rceil = \lceil 4{,}75 \rceil = 5\text{ postes}$.
+3. **Affectation** (heuristique *Longest task time*) : donne 7 postes réels.
+4. **Temps mort & Efficacité** :
+   - $\text{Idle Time} = (7 \times 8) - 38 = 56 - 38 = 18\text{ min}$
+   - $\text{Efficiency} = \dfrac{38}{7 \times 8} = \dfrac{38}{56} = 67{,}86\%$
+
+### Exercice 2 (Module 1 — Capacity & TOC : `OM_Exercises_Answers` T3-Ex1 & T4-Ex1)
+- **Capacité (*Granola Bars*, T3-Ex1)** : cadence 1 200 barres/h sur 18 h → **Design Capacity** $= 1\,200 \times 18 = 21\,600$. Pertes planifiées = 3,5 h (4 200 barres) → **Effective Capacity** $= 17\,400$. Pertes non planifiées = 0,75 h (900 barres) → **Actual Output** $= 16\,500$.
+  $$\text{Utilization} = \frac{16\,500}{21\,600} = 76{,}4\% \qquad ; \qquad \text{Efficiency} = \frac{16\,500}{17\,400} = 94{,}8\%$$
+- **TOC (*Print Shop*, T4-Ex1)** : 4 étapes de capacités 40, 25 (*Printing*), 45, 30 (*Binding*) unités/h.
+  - Goulot initial : **Printing (25/h)**.
+  - En ajoutant une 2ᵉ presse (*Elevate*) : Printing passe à 50/h → le nouveau goulot devient **Binding (30/h)** (étape 5 : *Repeat*).
+
+### Exercice 3 (Module 1 — File d'attente M/M/1 & Loi de Little : `OM_Exercises_Answers` T5-Ex1 & T5-Ex2)
+- **M/M/1 (*Coffee Kiosk*, T5-Ex1)** : $\lambda = 18\text{ clients/h}$, $\mu = 24\text{ clients/h}$ ($\lambda < \mu$, stable).
+  - $\rho = \dfrac{18}{24} = 0{,}75$ ; $P_0 = 1 - 0{,}75 = 0{,}25$ (serveur inactif 25% du temps).
+  - $L_q = \dfrac{18^2}{24(24-18)} = \dfrac{324}{144} = 2{,}25\text{ clients}$ ; $L = \dfrac{18}{24-18} = 3\text{ clients}$.
+  - $W_q = \dfrac{18}{24(24-18)} = 0{,}125\text{ h} = 7{,}5\text{ min}$ ; $W = \dfrac{1}{24-18} = \dfrac{1}{6}\text{ h} = 10\text{ min}$.
+  - *Vérification Little* : $L = \lambda W = 18 \times \frac{1}{6} = 3$ ✓.
+- **Loi de Little (*Fulfillment Center*, T5-Ex2)** : $\lambda = 150\text{ cmd/jour}$, encours $L = 60\text{ cmd}$ → $W = \dfrac{60}{150} = 0{,}4\text{ jour}$. Pour ramener $W$ à $0{,}25\text{ jour}$, il faut réduire le WIP à $L = 150 \times 0{,}25 = 37{,}5\text{ cmd}$.
+
+### Exercice 4 (Module 2 — Saisonnalité : `Forecasting - Exercise Seasonality - Solved` & *Majestic Mountain*)
+- **Décomposition classique (*Min Daily Temperature* 2010–2019, trimestriel)** :
+  1. Indices saisonniers moyens obtenus par *Ratio-to-CMA* : $S_{Q1} = 1{,}333$, $S_{Q2} = 0{,}875$, $S_{Q3} = 0{,}700$, $S_{Q4} = 1{,}091$ (somme $= 3{,}999 \approx 4$).
+  2. Régression linéaire sur données désaisonnalisées : $F_t = 10{,}857 + 0{,}0168\,t$ ($R^2 = 7{,}94\%$).
+  3. Prévisions 2020 ($t = 41\dots 44$) ré-saisonnalisées ($F_t \times S_k$) :
+     - Q1 ($t=41$) : $(10{,}857 + 0{,}0168 \times 41) \times 1{,}333 = 15{,}39$
+     - Q2 ($t=42$) : $10{,}11$ ; Q3 ($t=43$) : $8{,}10$ ; Q4 ($t=44$) : $12{,}65$.
+- **Holt-Winters multiplicatif (même série)** : paramètres optimisés par Solver ($\alpha = 0{,}620$, $\beta = 0{,}070$, $\gamma = 0{,}826$) donnant $\text{RMSE} = 0{,}817$ et prévisions 2020 : Q1 = 15,67 ; Q2 = 10,49 ; Q3 = 8,25 ; Q4 = 12,79.
+
+### Exercice 5 (Module 3 — EOQ, EPQ & Quantity Discount : `INV_Exercises_Answers` T2-Ex1, Ex2, Ex3)
+- **EOQ (*Nordic Bolts*, T2-Ex1)** : $D = 8\,000$, $C = €20$, $r = 20\%$, $A = €90$.
+  - $h = 0{,}20 \times 20 = €4/\text{unité/an}$.
+  - $Q^* = \sqrt{\dfrac{2 \times 8\,000 \times 90}{4}} = \sqrt{360\,000} = 600\text{ unités}$.
+  - $N^* = \dfrac{8\,000}{600} = 13{,}33\text{ commandes/an}$.
+  - $\tilde{Z}(Q^*) = \sqrt{2 \times 8\,000 \times 90 \times 4} = €2\,400$ (soit €1 200 commande + €1 200 stockage).
+  - Prix de revient unitaire : $P_r = \dfrac{8\,000 \times 20 + 2\,400}{8\,000} = €20{,}30$.
+- **EPQ (*Comet Toys*, T2-Ex2)** : $D = 6\,000$, $d = 24$/j, $p = 60$/j, $S = €150$, $h = €3$.
+  - $d/p = 24/60 = 0{,}4$ → $1 - d/p = 0{,}6$.
+  - $Q_p^* = \sqrt{\dfrac{2 \times 6\,000 \times 150}{3 \times 0{,}6}} = \sqrt{1\,000\,000} = 1\,000\text{ unités}$.
+  - $I_{\max} = 1\,000 \times 0{,}6 = 600\text{ unités}$.
+  - Coût stockage $= (600/2) \times 3 = €900$ = Coût setup $= (6\,000/1\,000) \times 150 = €900$ ✓.
+- **Quantity Discount (*Apex Bike Parts*, T2-Ex3)** : $D = 4\,800$, $S = €150$, $I = 25\%$. Tranches : T1 (1–299 : €12), T2 (300–799 : €11), T3 ($\ge 800$ : €10).
+  1. **Tranche 3 (€10)** : $Q_3^* = \sqrt{\dfrac{2 \times 4\,800 \times 150}{0{,}25 \times 10}} = 758{,}95 < 800$ → **non faisable**. On retient le seuil $Q = 800$ :
+     $$TC(800) = 10(4\,800) + 150\frac{4\,800}{800} + (0{,}25 \times 10)\frac{800}{2} = 48\,000 + 900 + 1\,000 = €49\,900$$
+  2. **Tranche 2 (€11)** : $Q_2^* = \sqrt{\dfrac{2 \times 4\,800 \times 150}{0{,}25 \times 11}} = 723{,}6 \in [300, 799]$ → **faisable** (inutile de tester T1).
+     $$TC(723{,}6) = 11(4\,800) + 150\frac{4\,800}{723{,}6} + (0{,}25 \times 11)\frac{723{,}6}{2} = 52\,800 + 995 + 995 = €54\,790$$
+  3. **Décision** : commander **800 unités à €10** (économie de €4 890/an).
+
+### Exercice 6 (Module 3 — Periodic Review & Newsvendor : `INV_Exercises_Answers` T4-Ex1 & T5-Ex2)
+- **Periodic Review $(T, S)$ (*GreenLeaf*, T4-Ex1)** : $D_j = 50$/j, $T = 30$ j, $L = 10$ j, $S_s = 300$, stock constaté $S_v = 600$.
+  - $S = 50 \times (30 + 10) + 300 = 2\,300$ ; $Q_r = 2\,300 - 600 = 1\,700\text{ unités}$.
+  - Si $L$ passe à 14 j : $S = 50 \times 44 + 300 = 2\,500$ ; $Q_r = 1\,900$ (+200 unités).
+- **Newsvendor (*Riverside News*, T5-Ex2)** : $\mu = 200$, $\sigma = 25$, prix $p = €1{,}35$, coût $c = €0{,}60$, reprise $s = €0{,}35$.
+  - $c_s = 1{,}35 - 0{,}60 = €0{,}75$ ; $c_o = 0{,}60 - 0{,}35 = €0{,}25$.
+  - $CR = \dfrac{0{,}75}{0{,}75 + 0{,}25} = 0{,}75 \implies Z \approx 0{,}67$.
+  - $Q^* = 200 + 0{,}67 \times 25 = 216{,}75 \approx 217\text{ journaux}$ ; risque de rupture $= 1 - 0{,}75 = 25\%$.
+
+### Exercice 7 (Module 4 — Chase vs Level : `PL_Exercises_Answers` T1-Ex1 & T1-Ex2)
+**Données (*TrailBlaze Tents*)** : 100 u/mois/ouvrier, effectif initial = 10, salaire = \$2 000/mois, embauche = \$300, licenciement = \$500, stockage = \$5/u/mois, *backorder* = \$8/u/mois. Demande M1–M6 : `1000, 1200, 1600, 1400, 900, 1100` (Total = 7 200).
+- **Stratégie Chase** : effectifs mensuels `10, 12, 16, 14, 9, 11` → Total embauches = 8 (\$2 400), licenciements = 7 (\$3 500), salaires = $72 \times \$2\,000 = \$144\,000$ → **Total = \$149 900**.
+- **Stratégie Level** : production constante = $7\,200 / 6 = 1\,200$/mois → effectif constant = 12 (+2 embauches en M1 = \$600), salaires = \$144 000. Positions de stock fin de mois : `+200, +200, -200, -400, -100, 0`.
+  - Coût stockage $= (200 + 200) \times \$5 = \$2\,000$.
+  - Coût *backorder* $= (200 + 400 + 100) \times \$8 = \$5\,600$.
+  - **Total = \$152 200**. → **Chase gagne de \$2 300**.
+
+### Exercice 8 (Module 4 — MRP Multi-niveaux & Lowest-Level Coding : `PL_Exercises_Answers` T3-Ex2)
+**Structure BOM** : 1 Alpha = 2 Beta + 1 Delta (direct) ; 1 Beta = 3 Delta (indirect).
+Alpha *Planned Order Releases* (S1–S3) : `100, 150, 120`.
+- **Beta** (Stock init 100, SS 20, Lot 250, LT 1 sem.) :
+  - *Gross Req* ($2 \times \text{Alpha}$) : `200, 300, 240`.
+  - *Projected Bal* : S1 $= 100 - 200 = -100$ (< 20 → Receipt 250, Ending 150) ; S2 $= 150 - 300 = -150$ (→ Receipt 250, Ending 100) ; S3 $= 100 - 240 = -140$ (→ Receipt 250, Ending 110).
+  - *Planned Order Releases* (décalé de 1 sem.) : S1 = `250`, S2 = `250`, S3 = `n/a` *(le reçu de S1 aurait dû être lancé en S0 : ordre « past due »)*.
+- **Delta — Lowest-Level Coding** (Stock init 500, SS 100, Lot 1 000, LT 1 sem.) :
+  - Besoin direct d'Alpha (`1 × Alpha`) : `100, 150, 120`.
+  - Besoin indirect de Beta (`3 × Beta Releases`) : `750, 750, 0`.
+  - **Total Gross Req Delta** : `850, 900, 120`.
+  - *Projected Bal* : S1 $= 500 - 850 = -350$ (→ Receipt 1 000, Ending 650) ; S2 $= 650 - 900 = -250$ (→ Receipt 1 000, Ending 750) ; S3 $= 750 - 120 = 630$ ($\ge 100$, pas de lot, Ending 630).
+  - *Planned Order Release* Delta : S1 = `1 000` (pour le reçu de S2).
+
+### Exercice 9 (Module 5 — Programmation Linéaire & Sensibilité : `Linear Programming Solved - ROI`)
+**Rio Credit Union** : investir \$250 000 en *Treasury Notes* ($X_1$, 8%) et *Bonds* ($X_2$, 9%) avec $X_1 \ge 125\,000$, $X_2 \le 100\,000$, $X_1 + X_2 \le 250\,000$.
+- **Solution optimale** : $X_1 = \$150\,000$, $X_2 = \$100\,000$, **ROI max = \$21 000**.
+- **Lecture du Rapport de Sensibilité** :
+  - *Treasury Notes* ($X_1 \ge 125\,000$) : valeur finale 150 000 → contrainte **non saturée** (excédent 25 000) → **Shadow Price = 0**.
+  - *Bonds* ($X_2 \le 100\,000$) : saturée → **Shadow Price = 0,01** (chaque dollar de plafond supplémentaire sur les obligations rapporte $9\% - 8\% = +\$0{,}01$ net, valide de 0 à \$125 000).
+  - *Total Money* ($X_1 + X_2 \le 250\,000$) : saturée → **Shadow Price = 0,08** (chaque dollar supplémentaire investi est placé en *Treasury Notes* à 8%, valide pour toute hausse $+\infty$ et toute baisse jusqu'à $-25\,000$).
+
+---
+
+## 4. Pièges d'examen à éviter absolument
+
+1. **Incohérence d'unités (jour / mois / an, min / h)** :
+   - En **EOQ/EPQ** : $D$ et $h$ doivent être sur la **même période** (généralement l'année), tandis que $d$ et $p$ dans $1 - d/p$ peuvent être journaliers ou annuels tant qu'ils ont la même unité.
+   - En **Files d'attente** : convertir les durées de service en **taux** ($\mu = 60 / \text{temps en min}$ pour avoir des clients/heure) avant d'utiliser $\lambda$ et $\mu$. Ne jamais mélanger $\lambda$ en clients/h et $1/\mu$ en minutes.
+2. **Oublier $h = r \cdot C$** : quand l'énoncé donne un taux de stockage $r$ (ex. 25%) et un prix unitaire $C$, ne pas mettre $0{,}25$ directement dans la formule EOQ ! Multiplier par $C$.
+3. **WMA : diviser par $n$ au lieu de $\sum w_i$** : le dénominateur est toujours la **somme des poids** (piège présent jusque dans les slides 44–45 du cours).
+4. **Erreur de racine sur $\sigma_{dLT}$** :
+   - Demande variable + délai constant : $\sigma_{dLT} = \sigma_d \sqrt{L}$ (et **non** $\sigma_d \times L$).
+   - Demande constante + délai variable : $\sigma_{dLT} = d \cdot \sigma_{LT}$ (ici pas de racine sur $d$).
+   - Les deux variables : $\sqrt{\bar{L}\sigma_d^2 + \bar{d}^2\sigma_{LT}^2}$ (attention au `×` et non `+` entre $\bar{L}$ et $\sigma_d^2$).
+5. **$Z$ négatif dans le modèle Newsvendor** : si le ratio critique $CR = \frac{c_s}{c_s + c_o} < 0{,}50$, alors $Z < 0$ et la quantité optimale $Q^* = \mu + Z\sigma$ est **inférieure** à la demande moyenne $\mu$.
+6. **Règle de déclenchement MPS / MRP (cas d'égalité)** : on ne déclenche un lot que si le stock projeté est **strictement inférieur** au stock de sécurité ($< SS$). S'il est exactement égal à $SS$, on ne lance rien.
+7. **Oublier le *Lowest-Level Coding* en MRP** : ne jamais calculer les ordres d'un composant avant d'avoir cumulé **toutes** ses demandes directes et indirectes (issues des *Planned Order Releases* des parents, et non de leurs *Receipts*).
+8. **Quantity Discounts : comparer le coût variable au lieu du coût total** : comme le prix d'achat $P$ change entre tranches, il est obligatoire d'inclure $P \cdot D$ dans la comparaison !
+9. **Programmation en nombres entiers (IP) : arrondir la solution LP** : arrondir $(3{,}75 ; 1{,}5)$ en $(4 ; 2)$ ou $(4 ; 1)$ peut violer une contrainte ou rater le vrai optimum $(5 ; 0)$ (*Harrison Electric*).
+10. **Shadow Price hors plage de validité** : un *Shadow Price* n'est valable que dans `[RHS - Allowable Decrease, RHS + Allowable Increase]`. Et une contrainte non saturée a **toujours** un *Shadow Price* de 0.
+
+---
+
+## 5. Examen blanc format partiel final (20 QCM : 80 % calculs rapides + 20 % théorie)
+
+Conditions : **45-50 min** (rythme 4-5 min sur les gros calculs, < 1 min sur la théorie), **papier + calculatrice scientifique uniquement** (mémoire désactivée), feuille de formules autorisée (`Section 2` ou `06_FORMULAIRE_ET_FICHES_FLASH.md`). **1 seule bonne réponse** par question, **0 pénalité** en cas d'erreur.
+
+### Partie A : Calculs rapides (16 QCM = 80 %)
+
+**Q1 (Module 1 - Line Balancing).** Une ligne fonctionne 480 min/jour pour produire 60 unités/jour. La somme des temps de tâches est $\sum t_i = 38\text{ min}$. Quels sont le *Cycle time* ($C$) et le nombre minimal théorique de postes ($N_{\min}$) ?
+- A) $C = 8$ min ; $N_{\min} = 4$
+- B) $C = 8$ min ; $N_{\min} = 5$
+- C) $C = 12{,}6$ min ; $N_{\min} = 5$
+- D) $C = 7{,}5$ min ; $N_{\min} = 6$
+
+**Q2 (Module 1 - Capacity).** Une usine a une *Design Capacity* de 1 000 unités/jour, des pertes planifiées de 200 unités/jour et des pertes non planifiées de 80 unités/jour. Quelle est son *Efficiency* ?
+- A) 72,0 %
+- B) 80,0 %
+- C) 90,0 %
+- D) 92,0 %
+
+**Q3 (Module 1 - M/M/1 avec conversion d'unités).** Dans un kiosque (modèle M/M/1), les clients arrivent au taux $\lambda = 12\text{ clients/heure}$ et le temps moyen de service est de **4 minutes**. Quel est le nombre moyen de clients qui attendent dans la file ($L_q$) ?
+- A) 1,60 client
+- B) 3,20 clients
+- C) 4,00 clients
+- D) 0,80 client
+
+**Q4 (Module 1 - M/D/1 & Little's Law).** Si le temps de service de la question Q3 devient parfaitement constant à 4 minutes (M/D/1, $\lambda = 12$/h, $\mu = 15$/h), quel est le temps moyen d'attente **dans la file** ($W_q$) en minutes ?
+- A) 4,0 minutes
+- B) 8,0 minutes
+- C) 12,0 minutes
+- D) 16,0 minutes
+
+**Q5 (Module 2 - Weighted Moving Average).** Les demandes des 4 derniers mois (du plus ancien au plus récent) sont `100, 110, 120, 130`. Avec des poids respectifs `1, 2, 3, 4`, quelle est la prévision WMA pour le mois suivant ?
+- A) 115
+- B) 120
+- C) 125
+- D) 300
+
+**Q6 (Module 2 - Simple Exponential Smoothing).** La prévision pour janvier était $F_1 = 100$ et la demande réelle $A_1 = 120$. Avec $\alpha = 0{,}30$, quelle est la prévision $F_2$ pour février ?
+- A) 106
+- B) 114
+- C) 110
+- D) 103
+
+**Q7 (Module 2 - Holt's Local Trend Model).** À la période $t-1$, on a $F_{t-1} = 200$ et $T_{t-1} = 10$. La demande réelle en $t$ est $A_t = 220$. Avec $\alpha = 0{,}40$ et $\beta = 0{,}50$, quelle est la prévision $FIT_{t+1}$ pour la période suivante ?
+- A) 214,0
+- B) 222,0
+- C) 226,0
+- D) 230,0
+
+**Q8 (Module 2 - Saisonnalité).** Une droite de tendance estimée sur données désaisonnalisées donne $F_t = 120 + 4t$. Pour le trimestre $t = 20$ (T4), dont l'indice saisonnier est $S_{T4} = 1{,}25$, quelle est la prévision finale ré-saisonnalisée ?
+- A) 160
+- B) 200
+- C) 250
+- D) 260
+
+**Q9 (Module 3 - EOQ avec taux de stockage $r$).** Pour $D = 8\,000$ unités/an, $A = €90$/commande, un prix d'achat unitaire $C = €20$ et un taux de possession annuel $r = 20\%$, quelle est la quantité économique $Q^*$ ?
+- A) 600 unités
+- B) 268 unités
+- C) 2 683 unités
+- D) 300 unités
+
+**Q10 (Module 3 - EPQ).** Une usine produit un article au rythme $p = 60$/jour tout en le consommant au rythme $d = 24$/jour. Demande annuelle $D = 6\,000$, coût de lancement $S = €150$, coût de stockage $h = €3$/unité/an. Quelle est la quantité optimale de production $Q_p^*$ ?
+- A) 775 unités
+- B) 1 000 unités
+- C) 1 291 unités
+- D) 600 unités
+
+**Q11 (Module 3 - Quantity Discounts).** Pour $D = 4\,800$/an, $S = €150$/commande et $I = 25\%$, le fournisseur propose : 1-299 à €12 ; 300-799 à €11 ; $\ge 800$ à €10. À €10, $Q_3^* = 758{,}95$ (non faisable). À €11, $Q_2^* = 723{,}6$ (faisable, coût total $TC = €54\,790$). Quel est le coût total annuel si l'on commande 800 unités à €10, et quelle décision prendre ?
+- A) $TC(800) = €49\,900$, donc commander 800 unités à €10
+- B) $TC(800) = €54\,900$, donc commander 724 unités à €11
+- C) $TC(800) = €48\,000$, donc commander 800 unités à €10
+- D) $TC(800) = €50\,900$, donc commander 800 unités à €10
+
+**Q12 (Module 3 - Stock de sécurité probabiliste, Cas 3).** La demande journalière suit $\mathcal{N}(\bar{d} = 50, \sigma_d = 8)$ et le délai de livraison suit $\mathcal{N}(\bar{L} = 4, \sigma_{LT} = 1)$ (indépendants). Quel est l'écart-type de la demande durant le délai ($\sigma_{dLT}$) ?
+- A) 16,00
+- B) 50,00
+- C) 52,50
+- D) 66,00
+
+**Q13 (Module 3 - Newsvendor avec $CR < 0{,}50$).** Un produit est acheté €15, vendu €20 et liquidé invendu à €5. La demande suit $\mathcal{N}(100, 20)$. Sachant que pour $P(Z_{\text{std}} \le Z) = 0{,}333$ on a $Z = -0{,}43$ (et pour $0{,}667$, $Z = +0{,}43$), quelle quantité $Q^*$ commander ?
+- A) 109 unités
+- B) 91 unités
+- C) 100 unités
+- D) 86 unités
+
+**Q14 (Module 4 - Periodic Review $(T, S)$).** Un article est revu tous les $T = 30$ jours, avec un délai $L = 10$ jours, une demande moyenne $D_j = 50$/jour et un stock de sécurité $S_s = 300$. À la date de revue, le stock disponible constaté est $S_v = 600$. Combien d'unités ($Q_r$) faut-il commander ?
+- A) 1 400 unités
+- B) 1 700 unités
+- C) 2 300 unités
+- D) 1 200 unités
+
+**Q15 (Module 4 - MRP).** Un produit fini P nécessite 2 unités de C. Le MPS de P prévoit un *Planned Order Release* de 100 P en Semaine 3. Le composant C a un stock initial de 50, un stock de sécurité de 20, une taille de lot de 100 et un *Lead Time* de 1 semaine. Quel est le *Planned Order Release* de C ?
+- A) 200 unités en Semaine 3
+- B) 100 unités en Semaine 2
+- C) 200 unités en Semaine 2
+- D) 300 unités en Semaine 2
+
+**Q16 (Module 5 - LP Sensitivity Report).** Dans un problème de maximisation de profit, la contrainte « Heures machine $\le 200$ » est saturée avec un *Shadow Price* de €15/heure et un *Allowable Increase* de 40 heures. Si l'on peut louer 25 heures supplémentaires au coût de €10/heure, quel est le **gain net** supplémentaire sur le profit ?
+- A) +€375
+- B) +€125
+- C) +€250
+- D) €0
+
+---
+
+### Partie B : Théorie pure sans calcul (4 QCM = 20 %)
+
+**Q17 (Module 1 - Flux Push/Pull & Différenciation).** Pourquoi cherche-t-on à garder les stocks le plus en amont possible et à pratiquer la différenciation retardée (*postponement*) ?
+- A) Parce que le produit en aval coûte moins cher et reste plus flexible
+- B) Parce que plus on avance vers l'aval, plus le produit intègre de valeur ajoutée (coût élevé) et devient spécialisé (moins flexible)
+- C) Parce que le flux *Pull* est piloté uniquement par les prévisions long terme
+- D) Pour supprimer totalement le besoin de prévision
+
+**Q18 (Module 2 - Principes de prévision & Méthodes qualitatives).** Laquelle de ces affirmations sur la prévision de la demande est **exacte** ?
+- A) Une prévision désagrégée (par référence et par magasin) est toujours plus précise qu'une prévision agrégée
+- B) La méthode *Delphi* réunit des dirigeants en face-à-face pour voter à main levée
+- C) Les prévisions à court terme sont plus précises que les prévisions à long terme, et les prévisions agrégées sont plus précises que les prévisions désagrégées
+- D) L'erreur de prévision rend la prévision inutilisable
+
+**Q19 (Module 3 - EOQ & Analyse ABC).** À la quantité économique de commande $Q^*$ (modèle EOQ standard sans remise), quelle propriété est toujours vérifiée, et quelle classe ABC exige le suivi le plus strict ?
+- A) Coût d'achat annuel = Coût de stockage annuel ; Classe C
+- B) Coût annuel de passation de commande = Coût annuel de stockage ; Classe A
+- C) Stock moyen = $Q^*$ ; Classe B
+- D) Coût de commande = 0 ; Classe A
+
+**Q20 (Module 4 & 5 - MRP & Integer Programming).** Quelle règle s'applique en MRP et en Programmation en Nombres Entiers (IP, maximisation) ?
+- A) En MRP, on déclenche un lot dès que le stock projeté est égal au stock de sécurité ; en IP, il suffit d'arrondir la solution continue du LP
+- B) En MRP, le *Lowest-Level Coding* consiste à traiter chaque composant à son niveau le plus bas dans la BOM ; en IP (max), la valeur optimale entière ne peut jamais dépasser la valeur optimale du LP relaxé
+- C) En MRP, les besoins dépendants sont estimés par lissage exponentiel ; en IP, l'arrondi garantit l'optimum
+- D) En MRP, on ne décale jamais les ordres du *Lead Time* ; en IP, l'optimum entier est toujours supérieur au LP relaxé
+
+---
+
+### Corrigé détaillé (avec formule à repérer)
+
+- **Q1 — Réponse B.** *Formule :* $C = \text{Temps dispo} / \text{Unités}$ et $N_{\min} = \lceil \sum t_i / C \rceil$. $C = 480 / 60 = 8\text{ min}$ ; $N_{\min} = \lceil 38 / 8 \rceil = \lceil 4{,}75 \rceil = 5$ postes (toujours arrondir à l'entier supérieur ; piège A = arrondi inférieur).
+- **Q2 — Réponse C.** *Formule :* $\text{Effective Cap.} = \text{Design} - \text{Pertes planifiées} = 1\,000 - 200 = 800$. $\text{Actual Output} = 800 - 80 = 720$. $\text{Efficiency} = 720 / 800 = 90{,}0\%$. (72,0 % = *Utilization* $= 720 / 1\,000$.)
+- **Q3 — Réponse B.** *Formule M/M/1 :* $L_q = \frac{\lambda^2}{\mu(\mu-\lambda)}$. Piège d'unité : 4 min/client donne $\mu = 60 / 4 = 15\text{ clients/h}$. Donc $L_q = \frac{12^2}{15(15-12)} = \frac{144}{45} = 3{,}20$ clients.
+- **Q4 — Réponse B.** *Formule M/D/1 :* $W_q = \frac{\lambda}{2\mu(\mu-\lambda)}$ (moitié du M/M/1). $W_q = \frac{12}{2 \times 15 \times 3} = \frac{12}{90} = \frac{2}{15}\text{ h} = \frac{2}{15} \times 60 = 8{,}0\text{ min}$. (16 min est le temps M/M/1 ; 12 min est $W = W_q + 1/\mu = 8 + 4$.)
+- **Q5 — Réponse B.** *Formule WMA :* $F_t = \frac{\sum w_i A_i}{\sum w_i}$. Numérateur $= 1(100) + 2(110) + 3(120) + 4(130) = 1\,200$. Somme des poids $= 1+2+3+4 = 10$. $F = 1\,200 / 10 = 120$. (Piège D : diviser par $n=4$ donne 300.)
+- **Q6 — Réponse A.** *Formule SES :* $F_{t+1} = F_t + \alpha(A_t - F_t) = 100 + 0{,}30(120 - 100) = 106$. (Piège B : inverser $\alpha$ et $1-\alpha$ donne 114.)
+- **Q7 — Réponse C.** *Formules Holt :* $F_t = 0{,}40(220) + 0{,}60(200 + 10) = 88 + 126 = 214$. $T_t = 0{,}50(214 - 200) + 0{,}50(10) = 7 + 5 = 12$. $FIT_{t+1} = F_t + T_t = 214 + 12 = 226{,}0$.
+- **Q8 — Réponse C.** *Formule :* $F_{20,\text{unadj}} = 120 + 4(20) = 200$. Ré-saisonnalisation : $F_{20,\text{adj}} = 200 \times 1{,}25 = 250$. (Piège A : diviser par 1,25.)
+- **Q9 — Réponse A.** *Formules :* $h = r \cdot C = 0{,}20 \times 20 = €4$. $Q^* = \sqrt{\frac{2AD}{h}} = \sqrt{\frac{2 \times 90 \times 8\,000}{4}} = \sqrt{360\,000} = 600$ unités. (Piège C : oublier de multiplier $r=0{,}20$ par $C=20$.)
+- **Q10 — Réponse B.** *Formule EPQ :* $Q_p^* = \sqrt{\frac{2DA}{h(1 - d/p)}}$. Ici $1 - d/p = 1 - 24/60 = 0{,}60$. $Q_p^* = \sqrt{\frac{2 \times 6\,000 \times 150}{3 \times 0{,}60}} = \sqrt{1\,000\,000} = 1\,000$ unités.
+- **Q11 — Réponse A.** *Formule :* $TC(Q) = P \cdot D + S \frac{D}{Q} + (I \cdot P) \frac{Q}{2}$. Pour $Q = 800$ et $P = €10$ : $TC(800) = 10(4\,800) + 150 \frac{4\,800}{800} + (0{,}25 \times 10) \frac{800}{2} = 48\,000 + 900 + 1\,000 = €49\,900 < €54\,790$.
+- **Q12 — Réponse C.** *Formule Cas 3 :* $\sigma_{dLT} = \sqrt{\bar{L}\sigma_d^2 + \bar{d}^2\sigma_{LT}^2} = \sqrt{4(8^2) + 50^2(1^2)} = \sqrt{256 + 2\,500} = \sqrt{2\,756} \approx 52{,}50$.
+- **Q13 — Réponse B.** *Formules Newsvendor :* $c_s = 20 - 15 = €5$ ; $c_o = 15 - 5 = €10$ ; $CR = \frac{5}{5+10} = 0{,}333 < 0{,}50 \implies Z = -0{,}43$ (négatif !). $Q^* = 100 + (-0{,}43) \times 20 = 91{,}4 \approx 91$ unités.
+- **Q14 — Réponse B.** *Formules $(T, S)$ :* $S = D_j(T + L) + S_s = 50(30 + 10) + 300 = 2\,300$. Commande $Q_r = S - S_v = 2\,300 - 600 = 1\,700$ unités.
+- **Q15 — Réponse C.** Besoin brut de C en S3 $= 2 \times 100 = 200$. Stock projeté $= 50 - 200 = -150 < 20$ (SS). Il faut recevoir un multiple de 100 pour remonter $\ge 20$ : **200 unités** reçues en S3 (stock final $= 50$). Avec *Lead Time* = 1 semaine, lancement en **Semaine 2**.
+- **Q16 — Réponse B.** 25 heures $\le$ *Allowable Increase* (40 h), donc le *Shadow Price* de €15/h reste valide. Gain brut $= 25 \times €15 = €375$. Moins le coût de location ($25 \times €10 = €250$) = **+€125 net**.
+- **Q17 — Réponse B.** En aval, chaque étape ajoute du coût et spécialise le produit (perte de flexibilité).
+- **Q18 — Réponse C.** Les prévisions court terme et agrégées sont toujours plus précises ; *Delphi* est anonyme et itératif (pas en face-à-face).
+- **Q19 — Réponse B.** À $Q^*$, $A \cdot D/Q^* = h \cdot Q^*/2$ ; la classe A (~80 % de la valeur) exige le suivi le plus strict.
+- **Q20 — Réponse B.** En MRP, on déclenche seulement si le stock projeté est strictement inférieur à SS (`< SS`) et *Lowest-Level Coding* évite de recalculer un composant partagé. En IP (max), ajouter des contraintes d'intégralité ne peut jamais améliorer la valeur optimale du LP relaxé.
+</script>
+<script>
+// Theme toggle
+const savedTheme = localStorage.getItem("bba_theme") || "dark";
+document.documentElement.setAttribute("data-theme", savedTheme);
+document.getElementById("theme-btn").onclick = () => {
+  const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", next);
+  localStorage.setItem("bba_theme", next);
+};
+
+// Reading progress bar
+window.addEventListener("scroll", () => {
+  const h = document.documentElement;
+  const pct = (h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)) * 100;
+  document.getElementById("read-bar").style.width = pct + "%";
+});
+
+// Clean self-contained Markdown -> HTML renderer (preserves LaTeX $...$ and $$...$$ for KaTeX)
+function escHtml(s) {
+  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+function inlineFmt(s) {
+  // Protect inline code
+  const codes = [];
+  s = s.replace(/`([^`]+)`/g, (_, c) => { codes.push("<code>" + escHtml(c) + "</code>"); return "@@CODE" + (codes.length - 1) + "@@"; });
+  // Protect math $...$
+  const maths = [];
+  s = s.replace(/\$([^$\n]+)\$/g, (m) => { maths.push(m); return "@@MATH" + (maths.length - 1) + "@@"; });
+
+  s = escHtml(s);
+  // Links [text](url)
+  s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, txt, url) => {
+    url = url.replace(/\.md(#|$)/i, ".html$1");
+    if (url.includes("youtube.com")) return `<a class="yt-btn" href="${url}" target="_blank" rel="noopener">${txt}</a>`;
+    const ext = url.startsWith("http") ? ' target="_blank" rel="noopener"' : "";
+    return `<a href="${url}"${ext}>${txt}</a>`;
+  });
+  s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+  s = s.replace(/\*([^*\n]+)\*/g, "<em>$1</em>");
+
+  s = s.replace(/@@MATH(\d+)@@/g, (_, i) => maths[i]);
+  s = s.replace(/@@CODE(\d+)@@/g, (_, i) => codes[i]);
+  return s;
+}
+
+function renderMarkdown(md) {
+  const lines = md.replace(/\r\n/g, "\n").split("\n");
+  let out = [], i = 0, headingId = 0;
+  const pageKey = "chk_" + location.pathname.split("/").pop();
+  const savedChk = JSON.parse(localStorage.getItem(pageKey) || "{}");
+  let chkIdx = 0;
+
+  while (i < lines.length) {
+    const line = lines[i];
+
+    // Fenced code block
+    if (/^```/.test(line.trim())) {
+      let code = [];
+      i++;
+      while (i < lines.length && !/^```/.test(lines[i].trim())) { code.push(lines[i]); i++; }
+      i++;
+      out.push("<pre><code>" + escHtml(code.join("\n")) + "</code></pre>");
+      continue;
+    }
+
+    // Display math $$ ... $$
+    if (/^\$\$/.test(line.trim())) {
+      let mathLines = [line];
+      if (!/\$\$\s*$/.test(line.trim()) || line.trim() === "$$") {
+        i++;
+        while (i < lines.length) {
+          mathLines.push(lines[i]);
+          if (/\$\$\s*$/.test(lines[i].trim())) break;
+          i++;
+        }
+      }
+      i++;
+      out.push('<div class="math-block">' + escHtml(mathLines.join("\n")) + "</div>");
+      continue;
+    }
+
+    // Horizontal rule
+    if (/^---+$/.test(line.trim())) { out.push("<hr>"); i++; continue; }
+
+    // Headings
+    const hm = line.match(/^(#{1,4})\s+(.*)$/);
+    if (hm) {
+      const lvl = hm[1].length;
+      const id = "sec-" + (++headingId);
+      out.push(`<h${lvl} id="${id}">${inlineFmt(hm[2])}</h${lvl}>`);
+      i++; continue;
+    }
+
+    // Blockquote
+    if (/^>\s?/.test(line)) {
+      let bq = [];
+      while (i < lines.length && /^>\s?/.test(lines[i])) { bq.push(lines[i].replace(/^>\s?/, "")); i++; }
+      out.push("<blockquote>" + bq.map(x => "<p>" + inlineFmt(x) + "</p>").join("") + "</blockquote>");
+      continue;
+    }
+
+    // Table
+    if (line.includes("|") && i + 1 < lines.length && /^\s*\|?[\s:-]+\|[\s|:-]+$/.test(lines[i + 1])) {
+      const parseRow = r => r.trim().replace(/^\||\|$/g, "").split("|").map(c => c.trim());
+      const headers = parseRow(line);
+      i += 2;
+      let rows = [];
+      while (i < lines.length && lines[i].includes("|") && lines[i].trim() !== "") {
+        rows.push(parseRow(lines[i]));
+        i++;
+      }
+      let th = "<thead><tr>" + headers.map(h => `<th>${inlineFmt(h)}</th>`).join("") + "</tr></thead>";
+      let tb = "<tbody>" + rows.map(r => "<tr>" + r.map(c => `<td>${inlineFmt(c)}</td>`).join("") + "</tr>").join("") + "</tbody>";
+      out.push('<div class="tbl-wrap"><table>' + th + tb + "</table></div>");
+      continue;
+    }
+
+    // Lists (unordered & checkboxes)
+    if (/^\s*[-*]\s+/.test(line)) {
+      let items = [];
+      while (i < lines.length && /^\s*[-*]\s+/.test(lines[i])) {
+        const raw = lines[i].replace(/^\s*[-*]\s+/, "");
+        const cm = raw.match(/^\[([ xX])\]\s+(.*)$/);
+        if (cm) {
+          const cid = chkIdx++;
+          const checked = savedChk[cid] !== undefined ? savedChk[cid] : (cm[1].toLowerCase() === "x");
+          items.push(`<li class="chk-item${checked ? " done" : ""}"><input type="checkbox" data-cid="${cid}" ${checked ? "checked" : ""}><span>${inlineFmt(cm[2])}</span></li>`);
+        } else {
+          items.push(`<li>${inlineFmt(raw)}</li>`);
+        }
+        i++;
+      }
+      out.push("<ul>" + items.join("") + "</ul>");
+      continue;
+    }
+
+    // Ordered lists
+    if (/^\s*\d+\.\s+/.test(line)) {
+      let items = [];
+      while (i < lines.length && /^\s*\d+\.\s+/.test(lines[i])) {
+        items.push(`<li>${inlineFmt(lines[i].replace(/^\s*\d+\.\s+/, ""))}</li>`);
+        i++;
+      }
+      out.push("<ol>" + items.join("") + "</ol>");
+      continue;
+    }
+
+    if (line.trim() === "") { i++; continue; }
+
+    // Paragraph
+    let p = [];
+    while (i < lines.length && lines[i].trim() !== "" && !/^(#{1,4}\s|>|```|\$\$|---+$|\s*[-*]\s+|\s*\d+\.\s+)/.test(lines[i])) {
+      if (lines[i].includes("|") && i + 1 < lines.length && /^\s*\|?[\s:-]+\|/.test(lines[i + 1])) break;
+      p.push(lines[i]);
+      i++;
+    }
+    out.push("<p>" + inlineFmt(p.join(" ")) + "</p>");
+  }
+
+  return { html: out.join("\n"), pageKey, savedChk };
+}
+
+const rawMd = document.getElementById("raw-md").textContent;
+const rendered = renderMarkdown(rawMd);
+const art = document.getElementById("content");
+art.innerHTML = rendered.html;
+
+// Interactive checkboxes persistence
+art.querySelectorAll('input[type="checkbox"][data-cid]').forEach(cb => {
+  cb.addEventListener("change", () => {
+    rendered.savedChk[cb.dataset.cid] = cb.checked;
+    localStorage.setItem(rendered.pageKey, JSON.stringify(rendered.savedChk));
+    cb.closest("li").classList.toggle("done", cb.checked);
+  });
+});
+
+// Build Sidebar TOC
+const toc = document.getElementById("toc");
+art.querySelectorAll("h2, h3").forEach(h => {
+  const li = document.createElement("li");
+  const a = document.createElement("a");
+  a.href = "#" + h.id;
+  a.textContent = h.textContent;
+  if (h.tagName === "H3") a.className = "sub";
+  li.appendChild(a);
+  toc.appendChild(li);
+});
+
+// Live search jump
+document.getElementById("search-box").addEventListener("input", e => {
+  const q = e.target.value.trim().toLowerCase();
+  art.querySelectorAll("mark").forEach(m => m.replaceWith(document.createTextNode(m.textContent)));
+  if (q.length < 2) return;
+  const walker = document.createTreeWalker(art, NodeFilter.SHOW_TEXT);
+  let first = null, node;
+  const nodes = [];
+  while ((node = walker.nextNode())) {
+    if (node.parentElement && !["SCRIPT","STYLE","CODE"].includes(node.parentElement.tagName)) nodes.push(node);
+  }
+  nodes.forEach(n => {
+    const idx = n.nodeValue.toLowerCase().indexOf(q);
+    if (idx !== -1) {
+      const span = document.createElement("span");
+      span.innerHTML = escHtml(n.nodeValue.slice(0, idx)) + "<mark>" + escHtml(n.nodeValue.slice(idx, idx + q.length)) + "</mark>" + escHtml(n.nodeValue.slice(idx + q.length));
+      n.replaceWith(span);
+      if (!first) first = span;
+    }
+  });
+  if (first) first.scrollIntoView({ behavior: "smooth", block: "center" });
+});
+
+// Render KaTeX math if online
+window.addEventListener("load", () => {
+  if (window.renderMathInElement) {
+    renderMathInElement(art, {
+      delimiters: [
+        { left: "$$", right: "$$", display: true },
+        { left: "$", right: "$", display: false }
+      ],
+      throwOnError: false
+    });
+  }
+});
+</script>
+<script src="../sync.js"></script>
+</body>
+</html>

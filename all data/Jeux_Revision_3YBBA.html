@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3Y BBA Exam Arcade - 6 Mini-Games + Slide Citations (EN)</title>
+<style>
+  :root {
+    --bg: #0b1120;
+    --panel: #151f32;
+    --panel-2: #1e293b;
+    --border: #2e3d56;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --cyan: #22d3ee;
+    --indigo: #818cf8;
+    --green: #22c55e;
+    --red: #ef4444;
+    --amber: #f59e0b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    background: radial-gradient(circle at top, #172554 0%, #0b1120 55%);
+    color: var(--text);
+    min-height: 100vh;
+    padding-bottom: 60px;
+  }
+  header {
+    background: rgba(11, 17, 32, 0.88);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 22px;
+    position: sticky;
+    top: 0;
+    z-index: 30;
+  }
+  .top-bar {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .logo { font-size: 1.18rem; font-weight: 800; letter-spacing: -0.02em; display:flex; align-items:center; gap:10px; }
+  .logo span { color: var(--cyan); }
+  .home-link {
+    text-decoration: none;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 5px 11px;
+    border-radius: 9px;
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+  .home-link:hover { border-color: var(--cyan); }
+  .hud { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .hud-pill {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    font-weight: 700;
+  }
+  .hud-pill.xp { border-color: var(--cyan); color: var(--cyan); }
+  .hud-pill.streak { border-color: var(--amber); color: var(--amber); }
+  .hud-pill.rank { border-color: var(--indigo); color: #c7d2fe; }
+
+  .nav {
+    max-width: 1120px;
+    margin: 18px auto 0;
+    padding: 0 18px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .nav-btn {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 9px 14px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+  .nav-btn:hover { color: var(--text); border-color: var(--cyan); }
+  .nav-btn.active {
+    background: linear-gradient(135deg, #06b6d4, #6366f1);
+    color: #fff;
+    border-color: transparent;
+    box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);
+  }
+
+  main { max-width: 1120px; margin: 22px auto 0; padding: 0 18px; }
+  .game-view { display: none; }
+  .game-view.active { display: block; }
+
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 24px;
+    max-width: 820px;
+    margin: 0 auto;
+    box-shadow: 0 14px 36px rgba(0,0,0,0.35);
+  }
+  .card-wide { max-width: 1060px; }
+  .card-top { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px; }
+  .tag {
+    display: inline-block;
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    background: rgba(34, 211, 238, 0.14);
+    color: var(--cyan);
+  }
+  .unseen-pill {
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(129, 140, 248, 0.16);
+    border: 1px solid rgba(129, 140, 248, 0.4);
+    color: #c7d2fe;
+  }
+  h2 { font-size: 1.32rem; margin-bottom: 6px; }
+  .sub { color: var(--muted); font-size: 0.88rem; margin-bottom: 16px; }
+
+  .prompt-box {
+    background: #0b1120;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    font-size: 1.08rem;
+    font-weight: 600;
+    line-height: 1.55;
+    margin-bottom: 16px;
+    white-space: pre-line;
+  }
+
+  .btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn {
+    flex: 1;
+    min-width: 150px;
+    padding: 12px 15px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--panel-2);
+    color: var(--text);
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+  .btn:hover:not(:disabled) { border-color: var(--cyan); transform: translateY(-1px); }
+  .btn:disabled { opacity: 0.65; cursor: not-allowed; }
+  .btn-green { background: rgba(34, 197, 94, 0.15); border-color: var(--green); color: #86efac; }
+  .btn-red { background: rgba(239, 68, 68, 0.15); border-color: var(--red); color: #fca5a5; }
+  .btn-primary { background: linear-gradient(135deg, #06b6d4, #6366f1); border-color: transparent; color: #fff; flex: 0 0 auto; }
+
+  .input-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+  input[type="number"] {
+    background: #0b1120;
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    width: 190px;
+  }
+  input:focus { outline: none; border-color: var(--cyan); }
+
+  .feedback {
+    margin-top: 16px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    font-size: 0.92rem;
+    line-height: 1.5;
+    display: none;
+  }
+  .feedback.ok { display: block; background: rgba(34, 197, 94, 0.14); border: 1px solid var(--green); color: #dcfce7; }
+  .feedback.ko { display: block; background: rgba(239, 68, 68, 0.14); border: 1px solid var(--red); color: #fee2e2; }
+  .fb-body { white-space: pre-line; }
+  .ref-box {
+    margin-top: 10px;
+    padding: 9px 12px;
+    border-radius: 9px;
+    background: rgba(245, 158, 11, 0.16);
+    border: 1px solid rgba(245, 158, 11, 0.5);
+    color: #fde68a;
+    font-size: 0.84rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .ref-box.ok {
+    background: rgba(34, 197, 94, 0.12);
+    border-color: rgba(34, 197, 94, 0.4);
+    color: #bbf7d0;
+  }
+  .slide-btn {
+    display: inline-block;
+    text-decoration: none;
+    background: rgba(34, 211, 238, 0.18);
+    border: 1px solid var(--cyan);
+    color: #e0f2fe;
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .slide-btn:hover { background: rgba(34, 211, 238, 0.34); }
+
+  .pills { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 16px; }
+  .pill {
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: #0b1120;
+    color: var(--muted);
+    font-size: 0.79rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .pill.active { background: var(--cyan); color: #0b1120; border-color: var(--cyan); }
+
+  .match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 680px) { .match-grid { grid-template-columns: 1fr; } }
+  .match-col { display: flex; flex-direction: column; gap: 10px; }
+  .m-tile {
+    background: #0b1120;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 13px 14px;
+    font-size: 0.89rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.15s;
+    text-align: left;
+    color: var(--text);
+  }
+  .m-tile:hover:not(.matched) { border-color: var(--cyan); }
+  .m-tile.selected { border-color: var(--amber); background: rgba(245, 158, 11, 0.15); }
+  .m-tile.matched { border-color: var(--green); background: rgba(34, 197, 94, 0.15); color: #86efac; opacity: 0.7; cursor: default; }
+  .m-tile.err { border-color: var(--red); background: rgba(239, 68, 68, 0.2); }
+
+  .vid-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+  .vid-card {
+    background: #0b1120;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .vid-card h3 { font-size: 0.98rem; color: var(--text); }
+  .vid-card p { font-size: 0.84rem; color: var(--muted); }
+  .vid-link {
+    display: inline-block;
+    text-align: center;
+    text-decoration: none;
+    background: rgba(239, 68, 68, 0.18);
+    border: 1px solid #ef4444;
+    color: #fecaca;
+    padding: 8px 12px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+  .vid-link:hover { background: rgba(239, 68, 68, 0.32); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="top-bar">
+    <div class="logo">
+      <a class="home-link" href="../INDEX_PORTAIL_REVISION.html">🏠 Portal</a>
+      <div>🎮 Exam Arcade <span>3Y BBA</span></div>
+    </div>
+    <div class="hud">
+      <div class="hud-pill xp" id="hud-xp">⚡ 0 XP</div>
+      <div class="hud-pill streak" id="hud-streak">🔥 Streak x0</div>
+      <div class="hud-pill rank" id="hud-rank">🏅 Rookie</div>
+    </div>
+  </div>
+</header>
+
+<div class="nav">
+  <button class="nav-btn active" data-view="fin">💸 Finance Reflex &amp; Calc</button>
+  <button class="nav-btn" data-view="fom">⚙️ FOM Drills &amp; Traps</button>
+  <button class="nav-btn" data-view="perf">📊 Perf Mgmt Boss</button>
+  <button class="nav-btn" data-view="data">💻 Data &amp; AI Lab</button>
+  <button class="nav-btn" data-view="obm">🧠 OBM &amp; Big 5 Arena</button>
+  <button class="nav-btn" data-view="match">🔗 Speed Match-Up</button>
+  <button class="nav-btn" data-view="videos">🎬 Express Videos</button>
+</div>
+
+<main>
+  <!-- 1. FINANCE REFLEX & CALC -->
+  <section id="view-fin" class="game-view active">
+    <div class="card">
+      <div class="card-top">
+        <span class="tag">FINANCE • WRITTEN FINAL EXAM (0 MCQs) - RULE &amp; CALC DRILL</span>
+        <span class="unseen-pill" id="fin-unseen">Unseen: 0</span>
+      </div>
+      <h2>Finance Reflex &amp; Calc - Lock Rules Before Writing</h2>
+      <p class="sub">No formulas provided on exam day. Drill every trap &amp; calculation from the slides, and click the cited slide immediately when wrong.</p>
+      <div class="pills" id="fin-modes"></div>
+      <div class="prompt-box" id="fin-prompt"></div>
+      <div class="btn-row" id="fin-btns"></div>
+      <div class="input-row" id="fin-calc-row" style="display:none">
+        <input type="number" step="any" id="fin-input" placeholder="Your answer...">
+        <button class="btn btn-primary" id="fin-check">Check</button>
+        <button class="btn" id="fin-hint-btn" style="flex:0 0 auto">💡 Formula Hint</button>
+      </div>
+      <div class="feedback" id="fin-hint" style="background:rgba(245,158,11,0.12);border:1px solid var(--amber);color:#fde68a"></div>
+      <div class="feedback" id="fin-fb"></div>
+      <div style="margin-top:16px;text-align:right">
+        <button class="btn btn-primary" id="fin-next" style="display:none">Next Challenge →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. FOM INFINITE DRILLS & TRAPS -->
+  <section id="view-fom" class="game-view">
+    <div class="card">
+      <div class="card-top">
+        <span class="tag">FOM • 90 MIN PAPER MCQ • 80% QUICK 4-5 MIN CALCULATIONS</span>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <span class="unseen-pill" id="fom-unseen">Slide Traps: 0</span>
+          <span id="fom-pace" style="font-family:monospace;font-weight:800;font-size:0.86rem;padding:4px 10px;border-radius:8px;background:rgba(34,211,238,0.12);border:1px solid rgba(34,211,238,0.35);color:#22d3ee">⏱️ 00:00 / 04:30</span>
+        </div>
+      </div>
+      <h2>FOM Infinite Drills &amp; Slide Traps</h2>
+      <p class="sub">18 parametric calculation drills (tolerance ±1%) + 55+ slide theory/trap challenges. Formula sheet is provided at the exam.</p>
+      <div class="pills" id="fom-modes"></div>
+      <div class="prompt-box" id="fom-prompt"></div>
+      <div class="input-row" id="fom-calc-row">
+        <input type="number" step="any" id="fom-input" placeholder="Your answer...">
+        <button class="btn btn-primary" id="fom-check">Check</button>
+        <button class="btn" id="fom-hint-btn" style="flex:0 0 auto">📄 Provided Formula</button>
+        <button class="btn" id="fom-new" style="flex:0 0 auto">🎲 New Problem</button>
+      </div>
+      <div class="btn-row" id="fom-theo-btns" style="display:none"></div>
+      <div class="feedback" id="fom-hint" style="background:rgba(245,158,11,0.12);border:1px solid var(--amber);color:#fde68a"></div>
+      <div class="feedback" id="fom-fb"></div>
+      <div style="margin-top:14px;text-align:right">
+        <button class="btn btn-primary" id="fom-theo-next" style="display:none">Next Slide Trap →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. PERFORMANCE MANAGEMENT BOSS -->
+  <section id="view-perf" class="game-view">
+    <div class="card">
+      <div class="card-top">
+        <span class="tag">PERFORMANCE MANAGEMENT • INFINITE VARIANCES, BUDGETS &amp; TRAPS</span>
+        <span class="unseen-pill" id="perf-unseen">Unseen Traps: 0</span>
+      </div>
+      <h2>Perf Mgmt Boss - Variances (F/U), Costing &amp; Cash Traps</h2>
+      <p class="sub">Switch between infinite Variance F/U calculations, Absorption/Budget calculations, and 65+ slide reflex questions across Chapters 1-6.</p>
+      <div class="pills" id="perf-modes"></div>
+      <div class="prompt-box" id="perf-prompt"></div>
+      <div class="input-row" id="perf-var-row">
+        <input type="number" step="any" id="perf-val" placeholder="Amount (€)...">
+        <button class="btn btn-green" id="perf-btn-f" style="flex:0 0 auto">✅ Favorable (F)</button>
+        <button class="btn btn-red" id="perf-btn-u" style="flex:0 0 auto">❌ Unfavorable (U)</button>
+        <button class="btn" id="perf-hint-btn" style="flex:0 0 auto">💡 Formula</button>
+      </div>
+      <div class="input-row" id="perf-num-row" style="display:none">
+        <input type="number" step="any" id="perf-num-val" placeholder="Your answer...">
+        <button class="btn btn-primary" id="perf-num-check">Check</button>
+        <button class="btn" id="perf-num-hint-btn" style="flex:0 0 auto">💡 Formula</button>
+      </div>
+      <div class="btn-row" id="perf-reflex-row" style="display:none"></div>
+      <div class="feedback" id="perf-hint" style="background:rgba(245,158,11,0.12);border:1px solid var(--amber);color:#fde68a"></div>
+      <div class="feedback" id="perf-fb"></div>
+      <div style="margin-top:14px;text-align:right">
+        <button class="btn btn-primary" id="perf-next">🎲 Next Challenge →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. DATA & AI LAB -->
+  <section id="view-data" class="game-view">
+    <div class="card">
+      <div class="card-top">
+        <span class="tag">DATA BUSINESS &amp; DATA AI • 90+ SLIDE CHALLENGES + STATS LAB</span>
+        <span class="unseen-pill" id="data-unseen">Unseen: 0</span>
+      </div>
+      <h2>Data &amp; AI Lab - Joins, Cloud, Tableau, Regression &amp; Stats</h2>
+      <p class="sub">Drill Data Business (4M3DAB) &amp; Data &amp; AI (4H3DAI) slide traps plus infinite Z-score, Chebyshev, IQR &amp; Regression calculations.</p>
+      <div class="pills" id="data-modes"></div>
+      <div class="prompt-box" id="data-prompt"></div>
+      <div class="btn-row" id="data-btns"></div>
+      <div class="input-row" id="data-calc-row" style="display:none">
+        <input type="number" step="any" id="data-input" placeholder="Your answer...">
+        <button class="btn btn-primary" id="data-check">Check</button>
+        <button class="btn" id="data-hint-btn" style="flex:0 0 auto">💡 Formula</button>
+      </div>
+      <div class="feedback" id="data-hint" style="background:rgba(245,158,11,0.12);border:1px solid var(--amber);color:#fde68a"></div>
+      <div class="feedback" id="data-fb"></div>
+      <div style="margin-top:16px;text-align:right">
+        <button class="btn btn-primary" id="data-next" style="display:none">Next Challenge →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. OBM & BIG 5 ARENA -->
+  <section id="view-obm" class="game-view">
+    <div class="card">
+      <div class="card-top">
+        <span class="tag">OBM • FINAL WRITTEN EXAM DEC 17 (60%) • 70+ SLIDE CHALLENGES</span>
+        <span class="unseen-pill" id="obm-unseen">Unseen: 0</span>
+      </div>
+      <h2>OBM &amp; Big Five Arena - Studies, Theories &amp; Cases</h2>
+      <p class="sub">Master Barrick (2001), Judge (2002), HEXACO, Valve vs IKEA, Steiner/Holt/Groupthink, VIE/Locke/Herzberg, and Stress interventions.</p>
+      <div class="pills" id="obm-modes"></div>
+      <div class="prompt-box" id="obm-prompt"></div>
+      <div class="btn-row" id="obm-btns"></div>
+      <div class="input-row" id="obm-calc-row" style="display:none">
+        <input type="number" step="any" id="obm-input" placeholder="Motivation score...">
+        <button class="btn btn-primary" id="obm-check">Check</button>
+        <button class="btn" id="obm-hint-btn" style="flex:0 0 auto">💡 Formula</button>
+      </div>
+      <div class="feedback" id="obm-hint" style="background:rgba(245,158,11,0.12);border:1px solid var(--amber);color:#fde68a"></div>
+      <div class="feedback" id="obm-fb"></div>
+      <div style="margin-top:16px;text-align:right">
+        <button class="btn btn-primary" id="obm-next" style="display:none">Next Challenge →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. SPEED MATCH-UP -->
+  <section id="view-match" class="game-view">
+    <div class="card card-wide">
+      <div class="card-top">
+        <span class="tag">ALL 6 SUBJECTS • 265+ SLIDE-VERIFIED PAIRS</span>
+        <span class="unseen-pill" id="match-unseen">Unseen pairs: 0</span>
+      </div>
+      <h2>Speed Match-Up - Connect Each Concept to Its Rule</h2>
+      <p class="sub">Click an item on the left, then its matching rule on the right. Clear the board for +100 XP! Every match or mistake shows the exact course slide.</p>
+      <div class="pills" id="match-modes"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px">
+        <div id="match-status" style="font-weight:700;color:var(--cyan)">0 / 6 pairs matched</div>
+        <button class="btn btn-primary" id="match-reload">↻ New Unseen Board</button>
+      </div>
+      <div class="match-grid">
+        <div class="match-col" id="match-left"></div>
+        <div class="match-col" id="match-right"></div>
+      </div>
+      <div class="feedback" id="match-fb"></div>
+    </div>
+  </section>
+
+  <!-- 7. EXPRESS VIDEOS -->
+  <section id="view-videos" class="game-view">
+    <div class="card card-wide">
+      <span class="tag">LEARN WITHOUT READING • SHORT VIDEOS (5-12 MIN)</span>
+      <h2>Express Video Playlist - English Exam Prep</h2>
+      <p class="sub">Click any topic to open curated YouTube searches in English, then jump straight back into the Arcade.</p>
+      <div class="vid-grid" id="vid-grid"></div>
+    </div>
+  </section>
+</main>
+
+<script src="banks/bank_data_bus.js"></script>
+<script src="banks/bank_data_ia.js"></script>
+<script src="banks/bank_finance.js"></script>
+<script src="banks/bank_fom.js"></script>
+<script src="banks/bank_perf.js"></script>
+<script src="banks/bank_obm.js"></script>
+<script src="banks/generators.js"></script>
+<script>
+const BANKS = window.BBA_BANKS || {};
+const GENS = window.BBA_GENERATORS || { all: [], bySubject: () => [], byId: () => null };
+
+const LS = "arcade_3ybba_en_v1";
+let gState = JSON.parse(localStorage.getItem(LS) || '{"xp":0,"streak":0,"statsByTopic":{},"seenReflexIds":{},"seenMatchIds":{}}');
+if (!gState.statsByTopic) gState.statsByTopic = {};
+if (!gState.seenReflexIds) gState.seenReflexIds = {};
+if (!gState.seenMatchIds) gState.seenMatchIds = {};
+function saveG() { localStorage.setItem(LS, JSON.stringify(gState)); }
+
+function escHtml(s) {
+  return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+function safeFileHref(f) {
+  if (!f) return "";
+  const parts = String(f).split("#");
+  return encodeURI(parts[0]) + (parts[1] ? "#" + parts[1] : "");
+}
+function renderFeedback(el, isOk, headerText, bodyText, ref, file) {
+  el.className = "feedback " + (isOk ? "ok" : "ko");
+  const href = safeFileHref(file);
+  const refHtml = ref
+    ? `<div class="ref-box ${isOk ? "ok" : ""}">
+         <div><strong>📍 Où retrouver cette notion :</strong><br>${escHtml(ref)}</div>
+         ${href ? `<a class="slide-btn" href="${href}" target="_blank" rel="noopener">📖 Ouvrir la slide</a>` : ""}
+       </div>`
+    : "";
+  el.innerHTML = `<div class="fb-body"><strong>${escHtml(headerText)}</strong>\n${escHtml(bodyText)}</div>${refHtml}`;
+}
+
+function getRank(xp) {
+  if (xp < 150) return "🏅 Rookie";
+  if (xp < 400) return "🥉 Challenger (12/20)";
+  if (xp < 800) return "🥈 Solid (14/20)";
+  if (xp < 1400) return "🥇 Honors (15.5/20)";
+  if (xp < 2500) return "💎 Master (16.5+)";
+  return "👑 Top of Class (17+)";
+}
+function updateHud() {
+  document.getElementById("hud-xp").textContent = `⚡ ${gState.xp} XP`;
+  document.getElementById("hud-streak").textContent = `🔥 Streak x${gState.streak}`;
+  document.getElementById("hud-rank").textContent = getRank(gState.xp);
+}
+function award(ok, topic) {
+  const activeView = document.querySelector(".game-view.active")?.id || "general";
+  const key = topic || activeView;
+  if (!gState.statsByTopic[key]) gState.statsByTopic[key] = { ok: 0, total: 0 };
+  gState.statsByTopic[key].total++;
+  if (ok) {
+    gState.statsByTopic[key].ok++;
+    gState.streak++;
+    gState.xp += 15 + Math.min(gState.streak * 3, 30);
+  } else {
+    gState.streak = 0;
+  }
+  saveG();
+  updateHud();
+}
+updateHud();
+
+function drawUnseenItem(pool, seenMap) {
+  if (!pool.length) return null;
+  let unseen = pool.filter(x => !seenMap[x.id]);
+  if (unseen.length === 0) {
+    pool.forEach(x => { delete seenMap[x.id]; });
+    saveG();
+    unseen = pool;
+  }
+  return unseen[Math.floor(Math.random() * unseen.length)];
+}
+
+document.querySelectorAll(".nav-btn").forEach(b => {
+  b.addEventListener("click", () => {
+    document.querySelectorAll(".nav-btn").forEach(x => x.classList.remove("active"));
+    document.querySelectorAll(".game-view").forEach(v => v.classList.remove("active"));
+    b.classList.add("active");
+    document.getElementById("view-" + b.dataset.view).classList.add("active");
+  });
+});
+
+// ======================================================
+// HELPER FOR REFLEX + CALC ARENAS (FINANCE, DATA, OBM)
+// ======================================================
+function initReflexArena(cfg) {
+  let mode = cfg.modes[0].id;
+  let cur = null;
+  let answered = false;
+
+  function buildModes() {
+    const box = document.getElementById(cfg.modesEl);
+    box.innerHTML = "";
+    cfg.modes.forEach(m => {
+      const b = document.createElement("button");
+      b.className = "pill" + (mode === m.id ? " active" : "");
+      b.textContent = m.label;
+      b.onclick = () => { mode = m.id; buildModes(); next(); };
+      box.appendChild(b);
+    });
+  }
+
+  function updateUnseen() {
+    const allPool = cfg.getPool("all");
+    const un = allPool.filter(x => !gState.seenReflexIds[x.id]).length;
+    document.getElementById(cfg.unseenEl).textContent = `Unseen: ${un} / ${allPool.length}`;
+  }
+
+  function next() {
+    answered = false;
+    document.getElementById(cfg.fbEl).className = "feedback";
+    document.getElementById(cfg.fbEl).innerHTML = "";
+    document.getElementById(cfg.hintEl).style.display = "none";
+    document.getElementById(cfg.nextEl).style.display = "none";
+
+    if (mode === "calc" && cfg.getCalcGens().length) {
+      const gens = cfg.getCalcGens();
+      const g = gens[Math.floor(Math.random() * gens.length)];
+      const r = g.run();
+      cur = { kind: "calc", p: r.p, ans: r.ans, hint: r.hint, sol: r.sol, ref: r.ref, file: r.file };
+      document.getElementById(cfg.promptEl).textContent = cur.p;
+      document.getElementById(cfg.btnsEl).style.display = "none";
+      document.getElementById(cfg.calcRowEl).style.display = "flex";
+      document.getElementById(cfg.inputEl).value = "";
+      updateUnseen();
+      return;
+    }
+
+    const pool = cfg.getPool(mode);
+    const item = drawUnseenItem(pool, gState.seenReflexIds);
+    if (!item) {
+      document.getElementById(cfg.promptEl).textContent = "No items in this filter yet.";
+      return;
+    }
+    cur = { kind: "reflex", ...item };
+    document.getElementById(cfg.promptEl).textContent = cur.p;
+    document.getElementById(cfg.calcRowEl).style.display = "none";
+    const row = document.getElementById(cfg.btnsEl);
+    row.style.display = "flex";
+    row.innerHTML = "";
+    cur.opts.forEach((o, i) => {
+      const b = document.createElement("button");
+      b.className = "btn";
+      b.textContent = o;
+      b.onclick = () => {
+        if (answered) return;
+        answered = true;
+        gState.seenReflexIds[cur.id] = true;
+        const ok = i === cur.ans;
+        award(ok, cfg.viewKey);
+        row.querySelectorAll("button").forEach((x, j) => {
+          x.disabled = true;
+          if (j === cur.ans) x.classList.add("btn-green");
+          else if (j === i) x.classList.add("btn-red");
+        });
+        renderFeedback(
+          document.getElementById(cfg.fbEl),
+          ok,
+          ok ? "✅ Spot on! (+XP)" : "❌ Watch the trap!",
+          cur.exp,
+          cur.ref,
+          cur.file
+        );
+        document.getElementById(cfg.nextEl).style.display = "inline-block";
+        updateUnseen();
+      };
+      row.appendChild(b);
+    });
+    updateUnseen();
+  }
+
+  document.getElementById(cfg.checkEl).onclick = () => {
+    if (!cur || cur.kind !== "calc") return;
+    const raw = document.getElementById(cfg.inputEl).value.replace(",", ".");
+    const val = parseFloat(raw);
+    const fb = document.getElementById(cfg.fbEl);
+    if (isNaN(val)) { fb.className = "feedback ko"; fb.textContent = "Enter a number first."; return; }
+    const ok = Math.abs(val - cur.ans) <= Math.max(0.06, Math.abs(cur.ans) * 0.01);
+    award(ok, cfg.viewKey);
+    renderFeedback(
+      fb,
+      ok,
+      ok ? "✅ Nailed it! (+XP)" : `❌ Not quite (your answer: ${val}).`,
+      cur.sol,
+      cur.ref,
+      cur.file
+    );
+    document.getElementById(cfg.nextEl).style.display = "inline-block";
+  };
+  document.getElementById(cfg.hintBtnEl).onclick = () => {
+    if (!cur || cur.kind !== "calc") return;
+    const h = document.getElementById(cfg.hintEl);
+    h.textContent = "💡 Formula: " + cur.hint;
+    h.style.display = "block";
+  };
+  document.getElementById(cfg.nextEl).onclick = next;
+
+  buildModes();
+  next();
+}
+
+// 1. FINANCE ARENA
+const FIN_REFLEX = (BANKS.finance && BANKS.finance.reflex) || [];
+initReflexArena({
+  viewKey: "view-fin",
+  modesEl: "fin-modes",
+  unseenEl: "fin-unseen",
+  promptEl: "fin-prompt",
+  btnsEl: "fin-btns",
+  calcRowEl: "fin-calc-row",
+  inputEl: "fin-input",
+  checkEl: "fin-check",
+  hintBtnEl: "fin-hint-btn",
+  hintEl: "fin-hint",
+  fbEl: "fin-fb",
+  nextEl: "fin-next",
+  modes: [
+    { id: "all", label: "🎲 Mix All" },
+    { id: "tva", label: "French VAT & /1.2" },
+    { id: "is", label: "Corp Tax (476/477 & Prov)" },
+    { id: "ifrs", label: "IFRS vs US GAAP" },
+    { id: "fx", label: "FX (476/477/1515)" },
+    { id: "conso", label: "Consolidation" },
+    { id: "ratios_mni", label: "Ratios & MNI" },
+    { id: "intl_crisis", label: "BEPS, Tax Cases & Crises" },
+    { id: "calc", label: "♾️ Infinite Calc Drills" }
+  ],
+  getPool: m => m === "all" ? FIN_REFLEX : FIN_REFLEX.filter(x => x.m === m),
+  getCalcGens: () => GENS.bySubject("finance")
+});
+
+// 4. DATA & AI LAB
+const DATA_REFLEX = [
+  ...((BANKS.data_bus && BANKS.data_bus.reflex) || []),
+  ...((BANKS.data_ia && BANKS.data_ia.reflex) || [])
+];
+initReflexArena({
+  viewKey: "view-data",
+  modesEl: "data-modes",
+  unseenEl: "data-unseen",
+  promptEl: "data-prompt",
+  btnsEl: "data-btns",
+  calcRowEl: "data-calc-row",
+  inputEl: "data-input",
+  checkEl: "data-check",
+  hintBtnEl: "data-hint-btn",
+  hintEl: "data-hint",
+  fbEl: "data-fb",
+  nextEl: "data-next",
+  modes: [
+    { id: "all", label: "🎲 Mix Data Bus & AI" },
+    { id: "is_bi", label: "IS, Pyramid & Pipelines" },
+    { id: "cloud_reg", label: "Cloud & GDPR/Cloud Act" },
+    { id: "joins_keys", label: "PK/FK & Joins" },
+    { id: "quality_prep", label: "Quality & Tableau Prep" },
+    { id: "stats_explore", label: "Stats & Exploration" },
+    { id: "types_formats", label: "Types & Formats" },
+    { id: "cleaning_null", label: "NULL, ZN & IFNULL" },
+    { id: "analytics_reg", label: "Analytics & Regression" },
+    { id: "dataviz", label: "Data Viz" },
+    { id: "tableau", label: "Tableau Desktop" },
+    { id: "calc", label: "♾️ Infinite Stats/Reg Calc" }
+  ],
+  getPool: m => m === "all" ? DATA_REFLEX : DATA_REFLEX.filter(x => x.m === m),
+  getCalcGens: () => [...GENS.bySubject("data_bus"), ...GENS.bySubject("data_ia")]
+});
+
+// 5. OBM & BIG 5 ARENA
+const OBM_REFLEX = (BANKS.obm && BANKS.obm.reflex) || [];
+initReflexArena({
+  viewKey: "view-obm",
+  modesEl: "obm-modes",
+  unseenEl: "obm-unseen",
+  promptEl: "obm-prompt",
+  btnsEl: "obm-btns",
+  calcRowEl: "obm-calc-row",
+  inputEl: "obm-input",
+  checkEl: "obm-check",
+  hintBtnEl: "obm-hint-btn",
+  hintEl: "obm-hint",
+  fbEl: "obm-fb",
+  nextEl: "obm-next",
+  modes: [
+    { id: "all", label: "🎲 Mix All OBM" },
+    { id: "big5_gma", label: "🔥 Big Five, HEXACO & GMA" },
+    { id: "intro_struct", label: "Approaches & Structure" },
+    { id: "teams", label: "Teams, Loafing & Groupthink" },
+    { id: "motivation", label: "Motivation (VIE, Justice, Locke)" },
+    { id: "leadership", label: "Leadership (4 I's, Judge)" },
+    { id: "stress_emotion", label: "Emotions, PsyCap & Stress" },
+    { id: "calc", label: "♾️ VIE Expectancy Calc" }
+  ],
+  getPool: m => m === "all" ? OBM_REFLEX : OBM_REFLEX.filter(x => x.m === m),
+  getCalcGens: () => GENS.bySubject("obm")
+});
+
+// ======================================================
+// 2. FOM INFINITE DRILLS & SLIDE TRAPS
+// ======================================================
+const FOM_REFLEX = (BANKS.fom && BANKS.fom.reflex) || [];
+const FOM_MODES = [
+  { id: "mix", label: "🎲 Random Calc Mix" },
+  { id: "theory_traps", label: "📚 Slide Theory & Traps (55+)" },
+  { id: "fom_eoq", label: "EOQ (Q* & Z)" },
+  { id: "fom_epq", label: "EPQ" },
+  { id: "fom_periodic_ts", label: "Periodic (T,S)" },
+  { id: "fom_mm1_md1", label: "M/M/1 & M/D/1" },
+  { id: "fom_capacity_util_eff", label: "Capacity Util/Eff" },
+  { id: "fom_toc_shift", label: "TOC Bottleneck" },
+  { id: "fom_littles_law", label: "Little's Law" },
+  { id: "fom_wma", label: "WMA" },
+  { id: "fom_ses", label: "SES" },
+  { id: "fom_holt", label: "Holt Trend" },
+  { id: "fom_errors_season", label: "MAD & Seasonality" },
+  { id: "fom_newsvendor", label: "Newsvendor" },
+  { id: "fom_rop", label: "ROP (Cases 1-3)" },
+  { id: "fom_line_nmin", label: "Line N_min" },
+  { id: "fom_line_eff", label: "Line Efficiency" },
+  { id: "fom_layout_cost", label: "Process Layout" },
+  { id: "fom_mrp", label: "MRP Netting" },
+  { id: "fom_lp_sens", label: "LP Shadow Price" }
+];
+let fomMode = "mix", fomCur = null, fomPaceId = null, fomPaceSec = 0, fomTheoAnswered = false;
+
+function startFomPace() {
+  if (fomPaceId) clearInterval(fomPaceId);
+  fomPaceSec = 0;
+  const el = document.getElementById("fom-pace");
+  const render = () => {
+    const m = String(Math.floor(fomPaceSec / 60)).padStart(2, "0");
+    const s = String(fomPaceSec % 60).padStart(2, "0");
+    el.textContent = `⏱️ ${m}:${s} / 04:30`;
+    el.style.color = fomPaceSec > 270 ? "#f87171" : "#22d3ee";
+  };
+  render();
+  fomPaceId = setInterval(() => { fomPaceSec++; render(); }, 1000);
+}
+function updateFomUnseen() {
+  const un = FOM_REFLEX.filter(x => !gState.seenReflexIds[x.id]).length;
+  document.getElementById("fom-unseen").textContent = `Slide Traps: ${un} / ${FOM_REFLEX.length}`;
+}
+function buildFomModes() {
+  const box = document.getElementById("fom-modes");
+  box.innerHTML = "";
+  FOM_MODES.forEach(m => {
+    const b = document.createElement("button");
+    b.className = "pill" + (fomMode === m.id ? " active" : "");
+    b.textContent = m.label;
+    b.onclick = () => { fomMode = m.id; buildFomModes(); loadFom(); };
+    box.appendChild(b);
+  });
+}
+function loadFom() {
+  document.getElementById("fom-hint").style.display = "none";
+  const fb = document.getElementById("fom-fb");
+  fb.className = "feedback"; fb.innerHTML = "";
+  document.getElementById("fom-theo-next").style.display = "none";
+  updateFomUnseen();
+
+  if (fomMode === "theory_traps") {
+    fomTheoAnswered = false;
+    const item = drawUnseenItem(FOM_REFLEX, gState.seenReflexIds);
+    fomCur = { kind: "theo", ...item };
+    document.getElementById("fom-prompt").textContent = item ? item.p : "No slide traps available.";
+    document.getElementById("fom-calc-row").style.display = "none";
+    const row = document.getElementById("fom-theo-btns");
+    row.style.display = "flex";
+    row.innerHTML = "";
+    if (item) {
+      item.opts.forEach((o, i) => {
+        const b = document.createElement("button");
+        b.className = "btn";
+        b.textContent = o;
+        b.onclick = () => {
+          if (fomTheoAnswered) return;
+          fomTheoAnswered = true;
+          gState.seenReflexIds[item.id] = true;
+          const ok = i === item.ans;
+          award(ok, "view-fom");
+          row.querySelectorAll("button").forEach((x, j) => {
+            x.disabled = true;
+            if (j === item.ans) x.classList.add("btn-green");
+            else if (j === i) x.classList.add("btn-red");
+          });
+          renderFeedback(fb, ok, ok ? "✅ Exact!" : "❌ Trap!", item.exp, item.ref, item.file);
+          document.getElementById("fom-theo-next").style.display = "inline-block";
+          updateFomUnseen();
+        };
+        row.appendChild(b);
+      });
+    }
+    startFomPace();
+    return;
+  }
+
+  document.getElementById("fom-theo-btns").style.display = "none";
+  document.getElementById("fom-calc-row").style.display = "flex";
+  const fomGens = GENS.bySubject("fom");
+  const g = fomMode === "mix" ? fomGens[Math.floor(Math.random() * fomGens.length)] : (GENS.byId(fomMode) || fomGens[0]);
+  const res = g.run();
+  fomCur = { kind: "calc", ...res };
+  document.getElementById("fom-prompt").textContent = fomCur.p;
+  document.getElementById("fom-input").value = "";
+  startFomPace();
+}
+document.getElementById("fom-hint-btn").onclick = () => {
+  if (!fomCur || fomCur.kind !== "calc") return;
+  const h = document.getElementById("fom-hint");
+  h.textContent = "📄 Provided Formula: " + fomCur.hint;
+  h.style.display = "block";
+};
+document.getElementById("fom-check").onclick = () => {
+  if (!fomCur || fomCur.kind !== "calc") return;
+  const raw = document.getElementById("fom-input").value.replace(",", ".");
+  const val = parseFloat(raw);
+  const fb = document.getElementById("fom-fb");
+  if (isNaN(val)) { fb.className = "feedback ko"; fb.textContent = "Enter a number first."; return; }
+  const ok = Math.abs(val - fomCur.ans) <= Math.max(0.06, Math.abs(fomCur.ans) * 0.01);
+  award(ok, "view-fom");
+  renderFeedback(fb, ok, ok ? "✅ Nailed it! (+XP)" : `❌ Not quite (your answer: ${val}).`, fomCur.sol, fomCur.ref, fomCur.file);
+};
+document.getElementById("fom-new").onclick = loadFom;
+document.getElementById("fom-theo-next").onclick = loadFom;
+buildFomModes(); loadFom();
+
+// ======================================================
+// 3. PERFORMANCE MANAGEMENT BOSS
+// ======================================================
+const PERF_REFLEX = (BANKS.perf && BANKS.perf.reflex) || [];
+const PERF_MODES = [
+  { id: "mix", label: "🎲 Mix All" },
+  { id: "pm_sales_var", label: "Sales Variances (F/U)" },
+  { id: "pm_dm_var", label: "DM Variances (F/U)" },
+  { id: "pm_dl_var", label: "DL Variances (F/U)" },
+  { id: "pm_calc_other", label: "♾️ Absorption/Budget/BEP Calc" },
+  { id: "centers_pms", label: "PMS & 5 Centers" },
+  { id: "costing_cvp", label: "Costing & CVP Traps" },
+  { id: "master_budget", label: "Master Budget" },
+  { id: "cash_vat", label: "Cash & VAT Traps" },
+  { id: "variances", label: "Variance Traps" }
+];
+let perfMode = "mix", perfCur = null, perfReflexAnswered = false;
+
+function updatePerfUnseen() {
+  const un = PERF_REFLEX.filter(x => !gState.seenReflexIds[x.id]).length;
+  document.getElementById("perf-unseen").textContent = `Unseen Traps: ${un} / ${PERF_REFLEX.length}`;
+}
+function buildPerfModes() {
+  const box = document.getElementById("perf-modes");
+  box.innerHTML = "";
+  PERF_MODES.forEach(m => {
+    const b = document.createElement("button");
+    b.className = "pill" + (perfMode === m.id ? " active" : "");
+    b.textContent = m.label;
+    b.onclick = () => { perfMode = m.id; buildPerfModes(); loadPerf(); };
+    box.appendChild(b);
+  });
+}
+function loadPerf() {
+  perfReflexAnswered = false;
+  document.getElementById("perf-hint").style.display = "none";
+  const fb = document.getElementById("perf-fb");
+  fb.className = "feedback"; fb.innerHTML = "";
+  updatePerfUnseen();
+
+  let pickedType = perfMode;
+  if (pickedType === "mix") {
+    pickedType = ["pm_sales_var", "pm_dm_var", "pm_dl_var", "pm_calc_other", "reflex"][Math.floor(Math.random() * 5)];
+  }
+
+  if (["pm_sales_var", "pm_dm_var", "pm_dl_var"].includes(pickedType)) {
+    const g = GENS.byId(pickedType);
+    const res = g.run();
+    perfCur = { kind: "var", ...res };
+    document.getElementById("perf-prompt").textContent = perfCur.p;
+    document.getElementById("perf-val").value = "";
+    document.getElementById("perf-var-row").style.display = "flex";
+    document.getElementById("perf-num-row").style.display = "none";
+    document.getElementById("perf-reflex-row").style.display = "none";
+    return;
+  }
+
+  if (pickedType === "pm_calc_other") {
+    const others = ["pm_abs_vs_var", "pm_prod_budget", "pm_bep"].map(id => GENS.byId(id)).filter(Boolean);
+    const g = others[Math.floor(Math.random() * others.length)];
+    const res = g.run();
+    perfCur = { kind: "num", ...res };
+    document.getElementById("perf-prompt").textContent = perfCur.p;
+    document.getElementById("perf-num-val").value = "";
+    document.getElementById("perf-var-row").style.display = "none";
+    document.getElementById("perf-num-row").style.display = "flex";
+    document.getElementById("perf-reflex-row").style.display = "none";
+    return;
+  }
+
+  const pool = pickedType === "reflex" ? PERF_REFLEX : PERF_REFLEX.filter(x => x.m === pickedType);
+  const item = drawUnseenItem(pool.length ? pool : PERF_REFLEX, gState.seenReflexIds);
+  perfCur = { kind: "reflex", ...item };
+  document.getElementById("perf-prompt").textContent = item.p;
+  document.getElementById("perf-var-row").style.display = "none";
+  document.getElementById("perf-num-row").style.display = "none";
+  const row = document.getElementById("perf-reflex-row");
+  row.style.display = "flex";
+  row.innerHTML = "";
+  item.opts.forEach((o, i) => {
+    const b = document.createElement("button");
+    b.className = "btn";
+    b.textContent = o;
+    b.onclick = () => {
+      if (perfReflexAnswered) return;
+      perfReflexAnswered = true;
+      gState.seenReflexIds[item.id] = true;
+      const ok = i === item.ans;
+      award(ok, "view-perf");
+      row.querySelectorAll("button").forEach((x, j) => {
+        x.disabled = true;
+        if (j === item.ans) x.classList.add("btn-green");
+        else if (j === i) x.classList.add("btn-red");
+      });
+      renderFeedback(fb, ok, ok ? "✅ Exact! (+XP)" : "❌ Trap!", item.exp, item.ref, item.file);
+      updatePerfUnseen();
+    };
+    row.appendChild(b);
+  });
+}
+
+function checkPerfVar(chosenSign) {
+  if (!perfCur || perfCur.kind !== "var") return;
+  const raw = document.getElementById("perf-val").value.replace(",", ".");
+  const v = Math.abs(parseFloat(raw));
+  const fb = document.getElementById("perf-fb");
+  if (isNaN(v)) { fb.className = "feedback ko"; fb.textContent = "Enter the euro amount first, then click F or U!"; return; }
+  const ok = Math.abs(v - perfCur.val) <= 1 && chosenSign === perfCur.sign;
+  award(ok, "view-perf");
+  renderFeedback(fb, ok, ok ? "✅ Boom! Amount and sign are right (+XP)" : `❌ Mistake (you answered €${v} ${chosenSign}).`, perfCur.sol, perfCur.ref, perfCur.file);
+}
+document.getElementById("perf-btn-f").onclick = () => checkPerfVar("F");
+document.getElementById("perf-btn-u").onclick = () => checkPerfVar("U");
+document.getElementById("perf-num-check").onclick = () => {
+  if (!perfCur || perfCur.kind !== "num") return;
+  const raw = document.getElementById("perf-num-val").value.replace(",", ".");
+  const v = parseFloat(raw);
+  const fb = document.getElementById("perf-fb");
+  if (isNaN(v)) { fb.className = "feedback ko"; fb.textContent = "Enter a number first."; return; }
+  const ok = Math.abs(v - perfCur.ans) <= Math.max(1, Math.abs(perfCur.ans) * 0.01);
+  award(ok, "view-perf");
+  renderFeedback(fb, ok, ok ? "✅ Correct! (+XP)" : `❌ Mistake (your answer: ${v}).`, perfCur.sol, perfCur.ref, perfCur.file);
+};
+document.getElementById("perf-hint-btn").onclick = () => {
+  if (!perfCur) return;
+  const h = document.getElementById("perf-hint");
+  h.textContent = "💡 Formula: " + perfCur.hint;
+  h.style.display = "block";
+};
+document.getElementById("perf-num-hint-btn").onclick = () => {
+  if (!perfCur) return;
+  const h = document.getElementById("perf-hint");
+  h.textContent = "💡 Formula: " + perfCur.hint;
+  h.style.display = "block";
+};
+document.getElementById("perf-next").onclick = loadPerf;
+buildPerfModes(); loadPerf();
+
+// ======================================================
+// 6. SPEED MATCH-UP (ALL 6 SUBJECTS + SLIDE CITATIONS)
+// ======================================================
+const ALL_MATCH_PAIRS = Object.entries(BANKS).flatMap(([bankKey, b]) =>
+  (b.matchPairs || []).map((p, idx) => {
+    if (Array.isArray(p)) {
+      const m = String(p[0]).match(/\(([^,()]+\.pdf),\s*Slide\s*(\d+)\)/i);
+      const ref = m ? `${m[1]}, Slide ${m[2]}` : "FOM Course Slides";
+      const file = m && bankKey === "fom" ? `../../fom/${m[1]}#page=${m[2]}` : "";
+      return {
+        id: `${bankKey}_mp_${idx}`,
+        s: bankKey,
+        left: p[0],
+        right: p[1],
+        ref,
+        file
+      };
+    }
+    return {
+      ...p,
+      id: p.id || (`${bankKey}_mp_${idx}`),
+      s: p.s || bankKey,
+      left: p.left || p.l || "",
+      right: p.right || p.r || ""
+    };
+  })
+);
+let matchCat = "all", selLeft = null, matchedCnt = 0, currentBoardPairs = [];
+
+function getMatchPool(cat) {
+  if (cat === "all") return ALL_MATCH_PAIRS;
+  if (cat === "obm") return ALL_MATCH_PAIRS.filter(x => x.s === "obm" || x.s === "big5");
+  if (cat === "data") return ALL_MATCH_PAIRS.filter(x => x.s === "data_bus" || x.s === "data_ia");
+  return ALL_MATCH_PAIRS.filter(x => x.s === cat);
+}
+
+function buildMatchModes() {
+  const box = document.getElementById("match-modes");
+  box.innerHTML = "";
+  [
+    ["all", "🎲 Mix All"],
+    ["finance", "💸 Finance"],
+    ["fom", "⚙️ FOM"],
+    ["perf", "📊 Perf Mgmt"],
+    ["data_bus", "💻 Data Business"],
+    ["data_ia", "🤖 Data & AI"],
+    ["obm", "🧠 OBM & Big 5"]
+  ].forEach(([id, lbl]) => {
+    const b = document.createElement("button");
+    b.className = "pill" + (matchCat === id ? " active" : "");
+    b.textContent = lbl;
+    b.onclick = () => { matchCat = id; buildMatchModes(); loadMatch(); };
+    box.appendChild(b);
+  });
+}
+
+function updateMatchUnseen() {
+  const pool = getMatchPool(matchCat);
+  const un = pool.filter(x => !gState.seenMatchIds[x.id]).length;
+  document.getElementById("match-unseen").textContent = `Unseen pairs: ${un} / ${pool.length}`;
+}
+
+function loadMatch() {
+  selLeft = null; matchedCnt = 0;
+  const fb = document.getElementById("match-fb");
+  fb.className = "feedback"; fb.innerHTML = "";
+
+  const pool = getMatchPool(matchCat);
+  let unseen = pool.filter(x => !gState.seenMatchIds[x.id]).sort(() => Math.random() - 0.5);
+  if (unseen.length < 6) {
+    pool.forEach(x => { delete gState.seenMatchIds[x.id]; });
+    saveG();
+    unseen = [...pool].sort(() => Math.random() - 0.5);
+  }
+  currentBoardPairs = unseen.slice(0, Math.min(6, unseen.length));
+  updateMatchUnseen();
+
+  const left = currentBoardPairs.map((p, i) => ({ i, txt: p.left, pair: p })).sort(() => Math.random() - 0.5);
+  const right = currentBoardPairs.map((p, i) => ({ i, txt: p.right, pair: p })).sort(() => Math.random() - 0.5);
+  document.getElementById("match-status").textContent = `0 / ${currentBoardPairs.length} pairs matched`;
+  const lBox = document.getElementById("match-left");
+  const rBox = document.getElementById("match-right");
+  lBox.innerHTML = ""; rBox.innerHTML = "";
+
+  left.forEach(item => {
+    const b = document.createElement("button");
+    b.className = "m-tile";
+    b.textContent = item.txt;
+    b.dataset.id = item.i;
+    b.onclick = () => {
+      if (b.classList.contains("matched")) return;
+      lBox.querySelectorAll(".m-tile").forEach(x => x.classList.remove("selected"));
+      b.classList.add("selected");
+      selLeft = b;
+    };
+    lBox.appendChild(b);
+  });
+
+  right.forEach(item => {
+    const b = document.createElement("button");
+    b.className = "m-tile";
+    b.textContent = item.txt;
+    b.dataset.id = item.i;
+    b.onclick = () => {
+      if (!selLeft || b.classList.contains("matched")) return;
+      const selIdx = parseInt(selLeft.dataset.id, 10);
+      const selPair = currentBoardPairs[selIdx];
+      if (selLeft.dataset.id === b.dataset.id) {
+        selLeft.classList.remove("selected");
+        selLeft.classList.add("matched");
+        b.classList.add("matched");
+        gState.seenMatchIds[selPair.id] = true;
+        selLeft = null;
+        matchedCnt++;
+        award(true, "view-match");
+        document.getElementById("match-status").textContent = matchedCnt === currentBoardPairs.length
+          ? "🎉 Board cleared! (+100 XP bonus)"
+          : `${matchedCnt} / ${currentBoardPairs.length} pairs matched`;
+        if (matchedCnt === currentBoardPairs.length) { gState.xp += 100; saveG(); updateHud(); }
+        renderFeedback(fb, true, `✅ Matched: ${selPair.left}`, selPair.right, selPair.ref, selPair.file);
+        updateMatchUnseen();
+      } else {
+        b.classList.add("err");
+        award(false, "view-match");
+        renderFeedback(
+          fb,
+          false,
+          `❌ Not a match for "${selPair.left}"!`,
+          `Correct rule for "${selPair.left}": ${selPair.right}`,
+          selPair.ref,
+          selPair.file
+        );
+        setTimeout(() => b.classList.remove("err"), 450);
+      }
+    };
+    rBox.appendChild(b);
+  });
+}
+document.getElementById("match-reload").onclick = loadMatch;
+buildMatchModes(); loadMatch();
+
+// ======================================================
+// 7. EXPRESS VIDEOS (ENGLISH)
+// ======================================================
+const VIDEOS = [
+  { subj: "💸 Finance", title: "Foreign Currency Transactions (Spot, Year-End & Settlement)", desc: "How to record FX receivables/payables, unrealized gains/losses, and settlement entries.", q: "foreign currency transactions accounting journal entries year end unrealized gain loss" },
+  { subj: "💸 Finance", title: "Consolidation (Full Consolidation, Goodwill & NCI)", desc: "Voting rights vs ownership %, eliminating subsidiary equity, and calculating Non-Controlling Interests.", q: "consolidated financial statements full consolidation goodwill non controlling interest example" },
+  { subj: "💸 Finance", title: "IFRS vs US GAAP (Inventory, Leases, Provisions & R&D)", desc: "All major exam differences between IFRS and US GAAP explained visually.", q: "IFRS vs US GAAP key differences inventory LIFO leases IFRS 16 provisions R&D" },
+  { subj: "💸 Finance", title: "Transfer Pricing, Arm's Length & BEPS Pillar Two", desc: "How multinationals shift profits and how the 15% global minimum tax works.", q: "transfer pricing arm's length principle OECD BEPS pillar two 15 percent explained" },
+  { subj: "⚙️ FOM", title: "EOQ, EPQ & Quantity Discounts (Inventory Management)", desc: "Wilson EOQ formula, total cost comparisons, and all-units price breaks.", q: "EOQ economic order quantity EPQ quantity discounts example operations management" },
+  { subj: "⚙️ FOM", title: "Newsvendor Model & Safety Stock (ROP)", desc: "Critical Ratio (c_s / (c_s + c_o)) and normal safety stock calculations.", q: "Newsvendor model critical ratio and reorder point safety stock example" },
+  { subj: "⚙️ FOM", title: "Queuing Theory (M/M/1, M/D/1) & Little's Law", desc: "Understanding lambda, mu, Lq, Wq, and why constant service time cuts wait time in half.", q: "M/M/1 queuing theory example Lq Wq Little law operations management" },
+  { subj: "⚙️ FOM", title: "MRP & Linear Programming (Excel Solver Sensitivity)", desc: "MRP table step-by-step + reading Shadow Prices & allowable ranges in Solver.", q: "MRP material requirements planning example and Excel Solver sensitivity report shadow price" },
+  { subj: "📊 Perf Mgmt", title: "Variable Costing vs Absorption Costing", desc: "Why EBIT differs when Production != Sales, plus Cost-Plus Pricing.", q: "Variable costing vs absorption costing example managerial accounting" },
+  { subj: "📊 Perf Mgmt", title: "Master Budget & Cash Budget (Collections, VAT, No Depreciation)", desc: "Building a Cash Budget step-by-step without falling for depreciation traps.", q: "cash budget managerial accounting example collections disbursements" },
+  { subj: "📊 Perf Mgmt", title: "Variance Analysis (Flexible Budget, DM, DL, F vs U)", desc: "Full breakdown of Sales, Direct Materials, and Direct Labor variances.", q: "Flexible budget variance analysis direct materials direct labor favorable unfavorable" },
+  { subj: "💻 Data", title: "SQL Joins (Inner/Left/Right/Full) & Excel Linear Regression", desc: "Visual Joins + interpreting R^2, p-value, and Type I/II errors in Excel.", q: "SQL joins explained visually and Excel linear regression R squared p value" }
+];
+const vGrid = document.getElementById("vid-grid");
+VIDEOS.forEach(v => {
+  const url = "https://www.youtube.com/results?search_query=" + encodeURIComponent(v.q);
+  const el = document.createElement("div");
+  el.className = "vid-card";
+  el.innerHTML = `
+    <div>
+      <span class="tag" style="margin-bottom:8px">${v.subj}</span>
+      <h3>${v.title}</h3>
+      <p style="margin-top:6px">${v.desc}</p>
+    </div>
+    <a class="vid-link" href="${url}" target="_blank" rel="noopener">▶ Watch on YouTube</a>
+  `;
+  vGrid.appendChild(el);
+});
+</script>
+<script src="../sync.js"></script>
+</body>
+</html>
